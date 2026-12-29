@@ -261,6 +261,14 @@ collections:
       - name: benefits_en
         label: სარგებელი (English)
         widget: list
+      - name: duration_ka
+        label: ხანგრძლივობა (ქართული)
+        widget: string
+        required: false
+      - name: duration_en
+        label: ხანგრძლივობა (English)
+        widget: string
+        required: false
       - name: photo
         label: ფოტო
         widget: image
@@ -283,6 +291,53 @@ collections:
           value: kids
         - label: შეთანხმებით
           value: ''
+  - name: services
+    label: სერვისების ოთხი კატეგორია (მთავარი გვერდი)
+    file: content/services.json
+    fields:
+    - name: items
+      label: სერვისების ოთხი კატეგორია (მთავარი გვერდი)
+      widget: list
+      label_singular: კატეგორია
+      summary: '{{title_ka}}'
+      fields:
+      - name: title_ka
+        label: სახელი (ქართული)
+        widget: string
+      - name: title_en
+        label: სახელი (English)
+        widget: string
+      - name: text_ka
+        label: ერთი წინადადება (ქართული)
+        widget: string
+      - name: text_en
+        label: ერთი წინადადება (English)
+        widget: string
+      - name: photo
+        label: ფოტო
+        widget: image
+        hint: ატვირთე დიდი ფოტო, სასურველია 1500 პიქსელზე განიერი.
+      - name: programs
+        label: ვარჯიშები ამ კატეგორიაში
+        widget: select
+        multiple: true
+        options:
+        - label: ინდივიდუალური ვარჯიში
+          value: individual
+        - label: ჯგუფური ვარჯიში
+          value: group
+        - label: დამწყებთა პროგრამა
+          value: beginners
+        - label: ბავშვების აკადემია
+          value: kids
+        - label: გამოცდილი მოთამაშეებისთვის
+          value: advanced
+        - label: მატჩისა და ტაქტიკის ანალიზი
+          value: tactics
+        - label: დისტანციური ვიდეო ანალიზი
+          value: video
+        - label: პაკეტები
+          value: packages
   - name: videos
     label: ვიდეოები
     file: content/videos.json
@@ -393,10 +448,22 @@ collections:
       - name: text_en
         label: ისტორია (English)
         widget: text
+      - name: progress_ka
+        label: რა შეიცვალა (მაგ. რა შეეძლო თავიდან და რა შეუძლია ახლა) (ქართული)
+        widget: string
+        required: false
+      - name: progress_en
+        label: რა შეიცვალა (მაგ. რა შეეძლო თავიდან და რა შეუძლია ახლა) (English)
+        widget: string
+        required: false
       - name: photo
         label: ფოტო
         widget: image
         hint: ატვირთე დიდი ფოტო, სასურველია 1500 პიქსელზე განიერი.
+        required: false
+      - name: video
+        label: ვიდეოს ბმული
+        widget: string
         required: false
   - name: faqs
     label: ხშირი კითხვები
@@ -490,6 +557,14 @@ collections:
         - name: label_en
           label: პასუხი (English)
           widget: string
+        - name: why_ka
+          label: ახსნა შედეგში (ქართული)
+          widget: string
+          required: false
+        - name: why_en
+          label: ახსნა შედეგში (English)
+          widget: string
+          required: false
         - name: best
           label: ყველაზე შესაფერისი ვარჯიში
           widget: select

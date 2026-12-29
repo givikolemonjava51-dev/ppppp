@@ -17,7 +17,9 @@
       "advanced",
       "tactics",
       "video"
-     ]
+     ],
+     "why_ka": "მარტო მოდიხარ, ამიტომ ყველაფერს შენს თამაშზე ვარგებთ.",
+     "why_en": "You're coming alone, so everything is built around your game."
     },
     {
      "label_ka": "მე და ჩემი მეგობრები",
@@ -26,14 +28,18 @@
      "also": [
       "tactics",
       "beginners"
-     ]
+     ],
+     "why_ka": "მეგობრებთან ერთად მოდიხარ, ამიტომ თამაშსაც ერთად ისწავლით.",
+     "why_en": "You're coming with friends, so you'll learn the game together."
     },
     {
      "label_ka": "ჩემი შვილი",
      "label_en": "My child",
      "best": "kids",
      "also": [],
-     "final": true
+     "final": true,
+     "why_ka": "ბავშვებისთვის ცალკე ჯგუფებია, სადაც ვარჯიში ასაკსა და ენერგიაზეა მორგებული.",
+     "why_en": "Children have their own groups, with training that suits their age and energy."
     }
    ]
   },
@@ -52,7 +58,9 @@
       "advanced",
       "tactics",
       "video"
-     ]
+     ],
+     "why_ka": "ჯერ არ გითამაშია, ამიტომ ნულიდან დავიწყებთ. წინასწარი მომზადება არ გჭირდება.",
+     "why_en": "You haven't played yet, so we start from zero. No preparation needed."
     },
     {
      "label_ka": "რამდენჯერმე ვითამაშე",
@@ -64,7 +72,9 @@
      ],
      "skip": [
       "advanced"
-     ]
+     ],
+     "why_ka": "რამდენჯერმე უკვე ითამაშე, ახლა საფუძვლების გამყარების დროა.",
+     "why_en": "You've played a few times, so now is the time to build solid basics."
     },
     {
      "label_ka": "რეგულარულად ვთამაშობ",
@@ -77,7 +87,9 @@
      ],
      "skip": [
       "beginners"
-     ]
+     ],
+     "why_ka": "რეგულარულად თამაშობ, ამიტომ პირდაპირ შენს სუსტ მხარეებზე ვიმუშავებთ.",
+     "why_en": "You play regularly, so we go straight to your weak spots."
     },
     {
      "label_ka": "ტურნირებზეც გამოვდივარ",
@@ -89,7 +101,9 @@
      ],
      "skip": [
       "beginners"
-     ]
+     ],
+     "why_ka": "ტურნირებზე გამოდიხარ, ამიტომ ნამდვილ სამატჩო სიტუაციებზე ვიმუშავებთ.",
+     "why_en": "You play tournaments, so we work on real match situations."
     }
    ]
   },
@@ -104,7 +118,9 @@
      "also": [
       "individual",
       "group"
-     ]
+     ],
+     "why_ka": "სწორად დაწყება გინდა, ამიტომ თავიდანვე სწორ ტექნიკას ისწავლი.",
+     "why_en": "You want to start the right way, so you'll learn good technique from day one."
     },
     {
      "label_ka": "ერთი დარტყმის დახვეწა",
@@ -113,7 +129,9 @@
      "also": [
       "advanced",
       "video"
-     ]
+     ],
+     "why_ka": "ერთი დარტყმის დახვეწა გინდა, ამიტომ მასზე ზუსტ უკუკავშირს მიიღებ.",
+     "why_en": "You want to fix one shot, so you'll get precise feedback on it."
     },
     {
      "label_ka": "მეტი მატჩის მოგება",
@@ -122,7 +140,9 @@
      "also": [
       "advanced",
       "video"
-     ]
+     ],
+     "why_ka": "მეტი მატჩის მოგება გინდა, ამიტომ პოზიციასა და გადაწყვეტილებებზე ვიმუშავებთ.",
+     "why_en": "You want to win more matches, so we work on positioning and decisions."
     },
     {
      "label_ka": "კარგი დრო კარგ კომპანიაში",
@@ -130,7 +150,9 @@
      "best": "group",
      "also": [
       "beginners"
-     ]
+     ],
+     "why_ka": "კარგი დრო გინდა, აქ კი ბევრს ითამაშებ.",
+     "why_en": "You want a good time, and here you'll play a lot."
     }
    ]
   },
@@ -142,21 +164,27 @@
      "label_ka": "ჯერ ერთხელ ვცდი",
      "label_en": "Try it once first",
      "best": "",
-     "also": []
+     "also": [],
+     "why_ka": "ჯერ ერთხელ გინდა ცდა, ამიტომ დაიწყე ერთი ვარჯიშით.",
+     "why_en": "You'd like to try it once, so start with a single session."
     },
     {
      "label_ka": "ყოველ კვირა",
      "label_en": "Every week",
      "best": "",
      "also": [],
-     "weekly": true
+     "weekly": true,
+     "why_ka": "ყოველ კვირა გინდა ვარჯიში, ამიტომ პაკეტი უფრო მომგებიანია.",
+     "why_en": "You want to train every week, so a package is better value."
     },
     {
      "label_ka": "შორიდან, ვიდეოთი",
      "label_en": "Remotely, by video",
      "best": "video",
      "also": [],
-     "final": true
+     "final": true,
+     "why_ka": "შორიდან გინდა ვარჯიში, ამიტომ კორტზე მოსვლა არ დაგჭირდება.",
+     "why_en": "You want to train remotely, so you won't need to come to the court."
     }
    ]
   }

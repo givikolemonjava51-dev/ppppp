@@ -53,13 +53,11 @@ if (cfg) {
   const byHash = () => { const h = location.hash.slice(1), i = $(`[name=what][value="${CSS.escape(h)}"]`, cfg); if (i) { i.checked = true; run(); requestAnimationFrame(() => scrollTo({ top: Math.max(0, scrollY + cfg.getBoundingClientRect().top - 96), behavior: 'instant' })); } };
   cfg.onchange = e => { run(); track('price_pick', { [e.target.name]: e.target.value }); }; run(); byHash(); addEventListener('hashchange', byHash);
 }
-// coaching lanes: one is open, the others wait as strips
-const lanes = $$('.lane');
-lanes.forEach(l => {
-  const open = () => lanes.forEach(x => { x.classList.toggle('on', x === l); $('button', x).setAttribute('aria-expanded', x === l); });
-  let wait; l.onpointerenter = e => { if (e.pointerType === 'mouse') wait = setTimeout(open, 90); }; l.onpointerleave = () => clearTimeout(wait);
-  l.onclick = e => { if (!l.classList.contains('on')) open(); }; $('button', l).onfocus = open;
-});
+// services: opens on a click or a key, never on hover or scroll. On a phone each row opens and closes on its own, so nothing jumps
+const serv = $$('.s1'), one = matchMedia('(min-width:861px)');
+const set = (x, v) => { x.classList.toggle('on', v); $('button', x).setAttribute('aria-expanded', v); };
+serv.forEach(l => { $('button', l).onclick = () => { if (one.matches) serv.forEach(x => set(x, x === l)); else set(l, !l.classList.contains('on')); track('service_open', { n: serv.indexOf(l) + 1 }); }; });
+one.addEventListener('change', () => { if (one.matches && serv.length) { const f = serv.find(x => x.classList.contains('on')) || serv[0]; serv.forEach(x => set(x, x === f)); } });
 
 // 3D court: fetched when the visitor is about to reach it. Without it the same chapters stand on still frames.
 const root = document.documentElement, t3d = $('#t3d');
@@ -95,13 +93,15 @@ if (fq) {
     const [a, b] = Object.keys(pts).filter(k => d.p[k] && (pts[k] > 90 || !no.includes(k))).sort((x, y) => pts[y] - pts[x]), p = d.p[a], level = picks[1] ? '&level=' + d.items[1].o.indexOf(picks[1]) : '';
     track('finder_result', { program: a });
     const pic = el('div', 'ph f-p'), im = el('img'); im.src = p.i; im.alt = ''; pic.append(im);
-    const t = el('div', 'f-r'), row = el('div', 'row'); // one tap: WhatsApp opens with the answers already written
-    const msg = [d.hello + p.t, picks[1] && `${d.exp}: ${picks[1].l}`, picks[2] && `${d.goal}: ${picks[2].l}`].filter(Boolean).join('\n'), go = link('btn', wa(msg), d.book + ' · WhatsApp'); go.target = '_blank'; go.rel = 'noopener';
-    row.append(go, link('more', `${d.contact}?program=${a}${level}`, d.form), link('more', `${d.coaching}#${a}`, d.more));
-    t.append(el('p', 'f-n', d.yours), el('h3', '', p.t), el('p', 'big', p.s), el('p', 'price', p.$), row);
-    if (picks.some(o => o.w)) { const w = el('p', 'f-w', d.wk + ' '); w.append(link('', d.wkH, d.wkA)); t.append(w); }
-    if (b && !picks.some(o => o.f)) { const w = el('p', 'f-w', d.or + ': '); w.append(link('', `${d.coaching}#${b}`, d.p[b].t)); t.append(w); }
-    const again = el('button', 'f-back', d.again); again.type = 'button'; again.onclick = () => { picks = []; ask(true); }; t.append(again);
+    const t = el('div', 'f-r'), weekly = picks.some(o => o.w) && p.k, why = el('ul', 'f-y'), dl = el('dl', 'f-d');
+    picks.filter(o => o.y && (o.w ? p.k : !(o.b || o.a.length) || o.b === a || o.a.includes(a))).forEach(o => why.append(el('li', '', o.y)));
+    const fact = (k, rows) => { const x = el('div'); x.append(el('dt', '', k)); rows.forEach(r => x.append(el('dd', '', r))); dl.append(x); };
+    fact(weekly ? d.packL : d.priceL, weekly ? p.k : p.r); if (p.d) fact(d.durL, [weekly ? d.packD : p.d]);
+    const msg = [d.hello + p.t + (weekly ? ` (${d.packL})` : ''), picks[1] && `${d.exp}: ${picks[1].l}`, picks[2] && `${d.goal}: ${picks[2].l}`].filter(Boolean).join('\n'), go = link('btn big-b', wa(msg), d.book); go.target = '_blank'; go.rel = 'noopener'; // WhatsApp opens with the answers already written
+    go.onclick = () => track('finder_book', { program: a });
+    const foot = el('div', 'f-e'), again = el('button', 'f-back', d.again); again.type = 'button'; again.onclick = () => { picks = []; ask(true); };
+    foot.append(link('', `${d.coaching}#${a}`, d.more)); if (b && !picks.some(o => o.f)) foot.append(link('', `${d.coaching}#${b}`, `${d.or}: ${d.p[b].t}`)); foot.append(again);
+    t.append(el('p', 'f-n', d.yours), el('h3', '', p.t), el('p', 'f-x', p.s), el('h4', '', d.whyL), why, dl, go, el('p', 'f-w', d.waL), foot);
     swap([pic, t], true);
   };
   ask();

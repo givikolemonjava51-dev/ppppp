@@ -19,7 +19,9 @@
     "Feedback on every shot",
     "Flexible times, day or evening",
     "Court, racket and balls included"
-   ]
+   ],
+   "duration_ka": "1 საათი",
+   "duration_en": "1 hour"
   },
   {
    "id": "group",
@@ -40,7 +42,9 @@
     "2 to 4 players",
     "Lower price per person",
     "Plenty of play and communication"
-   ]
+   ],
+   "duration_ka": "1 საათი",
+   "duration_en": "1 hour"
   },
   {
    "id": "beginners",
@@ -61,7 +65,9 @@
     "Starts from zero",
     "You learn the rules while playing",
     "You finish able to play for points"
-   ]
+   ],
+   "duration_ka": "",
+   "duration_en": ""
   },
   {
    "id": "kids",
@@ -82,7 +88,9 @@
     "From age 5",
     "Groups of 2 or 4 children",
     "8 lessons a month"
-   ]
+   ],
+   "duration_ka": "8 გაკვეთილი თვეში",
+   "duration_en": "8 lessons a month"
   },
   {
    "id": "advanced",
@@ -103,7 +111,9 @@
     "Overheads",
     "Positioning and moving to the net",
     "Training at match pace"
-   ]
+   ],
+   "duration_ka": "",
+   "duration_en": ""
   },
   {
    "id": "tactics",
@@ -124,7 +134,9 @@
     "Real situations, taken apart",
     "Coordination as a pair",
     "A clear plan for your next match"
-   ]
+   ],
+   "duration_ka": "",
+   "duration_en": ""
   },
   {
    "id": "video",
@@ -145,7 +157,9 @@
     "Frame-by-frame breakdown",
     "Specific written advice",
     "Ready within 48 hours"
-   ]
+   ],
+   "duration_ka": "პასუხი 48 საათში",
+   "duration_en": "Reply within 48 hours"
   },
   {
    "id": "packages",
@@ -166,7 +180,9 @@
     "8 lessons in one package",
     "A schedule that suits you",
     "1 to 4 players"
-   ]
+   ],
+   "duration_ka": "8 გაკვეთილი, თითო 1 საათი",
+   "duration_en": "8 lessons, 1 hour each"
   }
  ]
 }
