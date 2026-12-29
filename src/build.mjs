@@ -42,8 +42,6 @@ const SEO = {
  pricing: { ka: ['პადელის გაკვეთილის ფასი თბილისში | Padel With Giviko', 'პადელის გაკვეთილების ფასები თბილისში: ერთი გაკვეთილი, რეგულარული ვარჯიში, პაკეტები და სასაჩუქრე ბარათი.'], en: ['Padel lesson prices in Tbilisi | Padel With Giviko', 'Padel lesson prices in Tbilisi: single lessons, regular training, packages and gift cards. Court and equipment included.'] },
  contact: { ka: ['დაჯავშნე პადელის გაკვეთილი თბილისში | Padel With Giviko', 'დაჯავშნე პადელის გაკვეთილი WhatsApp-ით. Padelbade Krtsanisi, თბილისი.'], en: ['Book a padel lesson in Tbilisi | Padel With Giviko', 'Book a padel lesson on WhatsApp. Padelbade Krtsanisi, Tbilisi.'] }
 };
-// Colour options are compared on preview builds only; production always uses the brand palette.
-const PREVIEW = process.env.VERCEL_ENV !== 'production';
 const NAV = ['home', 'coaching', 'about', 'hub', 'community', 'pricing', 'contact'];
 const slug = p => p === 'home' ? '' : p === 'hub' ? 'padel-hub' : p;
 const sitemap = [];
@@ -87,11 +85,11 @@ for (const lang of ['ka', 'en']) {
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
 ${o.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${self}">
 <link rel="alternate" hreflang="ka" href="${ORIGIN + href(s, 'ka')}"><link rel="alternate" hreflang="en" href="${ORIGIN + href(s, 'en')}"><link rel="alternate" hreflang="x-default" href="${ORIGIN + href(s, 'ka')}">`}
-<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#142D25">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#172554">
 <meta property="og:type" content="${o.ogType || 'website'}"><meta property="og:url" content="${self}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${ORIGIN + (o.image || '/og-image.jpg')}"><meta property="og:locale" content="${lang === 'ka' ? 'ka_GE' : 'en_US'}"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600;700&family=Noto+Sans+Georgian:wdth,wght@62.5..100,400..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css"><script>document.documentElement.classList.add('js')</script>${PREVIEW ? '<link rel="stylesheet" href="/palettes.css"><script src="/palettes.js"></script>' : ''}
+<link rel="stylesheet" href="/style.css"><script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=${site.analytics}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${site.analytics}')</script>
 </head>
@@ -167,7 +165,7 @@ ${cta()}`);
 }
 
 fs.cpSync(path.join(ROOT, 'public'), OUT, { recursive: true });
-for (const f of ['style.css', 'app.js', ...(PREVIEW ? ['palettes.css', 'palettes.js'] : [])]) fs.copyFileSync(path.join(ROOT, 'src', f), path.join(OUT, f));
+for (const f of ['style.css', 'app.js']) fs.copyFileSync(path.join(ROOT, 'src', f), path.join(OUT, f));
 fs.mkdirSync(path.join(OUT, 'admin'), { recursive: true });
 fs.copyFileSync(path.join(ROOT, 'node_modules/@sveltia/cms/dist/sveltia-cms.js'), path.join(OUT, 'admin/sveltia-cms.js'));
 if (fs.existsSync(path.join(ROOT, "node_modules/@sveltia/cms/dist/chunks"))) fs.cpSync(path.join(ROOT, "node_modules/@sveltia/cms/dist/chunks"), path.join(OUT, "admin/chunks"), { recursive: true, filter: f => !f.endsWith(".map") });
