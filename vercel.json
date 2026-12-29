@@ -1,24 +1,19 @@
 {
+  "framework": null,
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": false,
-  "rewrites": [
-    { "source": "/ka", "destination": "/" },
-    { "source": "/ka/pricing", "destination": "/pricing" },
-    { "source": "/ka/services", "destination": "/services" },
-    { "source": "/ka/about", "destination": "/about" }
+  "redirects": [
+    { "source": "/ka", "destination": "/", "permanent": true },
+    { "source": "/ka/services", "destination": "/coaching", "permanent": true },
+    { "source": "/ka/:path*", "destination": "/:path*", "permanent": true },
+    { "source": "/services", "destination": "/coaching", "permanent": true },
+    { "source": "/en/services", "destination": "/en/coaching", "permanent": true }
   ],
   "headers": [
-    {
-      "source": "/sitemap.xml",
-      "headers": [
-        { "key": "Content-Type", "value": "application/xml; charset=utf-8" }
-      ]
-    },
-    {
-      "source": "/img/(.*)",
-      "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
-      ]
-    }
+    { "source": "/sitemap.xml", "headers": [{ "key": "Content-Type", "value": "application/xml; charset=utf-8" }] },
+    { "source": "/img/p/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=86400" }] },
+    { "source": "/admin/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }
   ]
 }

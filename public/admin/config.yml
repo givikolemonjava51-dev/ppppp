@@ -1,0 +1,586 @@
+# Sveltia CMS. Categories are listed in content/categories.json; keep the two in step.
+backend:
+  name: github
+  repo: givikolemonjava51-dev/ppppp
+  branch: main
+site_url: https://padelcoach.ge
+logo_url: /favicon.svg
+media_folder: public/img/uploads
+public_folder: /img/uploads
+output:
+  json:
+    indent_size: 1
+collections:
+- name: articles
+  label: სტატიები
+  label_singular: სტატია
+  folder: content/articles
+  create: true
+  extension: json
+  format: json
+  identifier_field: title_en
+  slug: '{{fields.slug}}'
+  summary: '{{title_ka}}'
+  sortable_fields:
+  - date
+  - title_ka
+  fields:
+  - name: title_ka
+    label: სათაური (ქართული)
+    widget: string
+  - name: title_en
+    label: სათაური (English)
+    widget: string
+  - name: slug
+    label: მისამართი ლათინურად
+    widget: string
+    pattern:
+    - ^[a-z0-9-]+$
+    - მხოლოდ პატარა ლათინური ასოები, ციფრები და დეფისი
+    hint: მაგ. first-serve. გამოქვეყნების შემდეგ ნუ შეცვლი.
+  - name: category
+    label: კატეგორია
+    widget: select
+    options:
+    - label: დამწყებთათვის
+      value: beginners
+    - label: ტექნიკა
+      value: technique
+    - label: ტაქტიკა
+      value: tactics
+    - label: ხშირი შეცდომები
+      value: mistakes
+    - label: წესები
+      value: rules
+    - label: ინვენტარი
+      value: equipment
+    - label: მატჩის ანალიზი
+      value: analysis
+    - label: ვარჯიშის რჩევები
+      value: training
+    - label: პადელის კულტურა
+      value: culture
+  - name: image
+    label: ფოტო
+    widget: image
+  - name: date
+    label: თარიღი
+    widget: datetime
+    type: date
+    format: YYYY-MM-DD
+  - name: published
+    label: გამოქვეყნებულია
+    widget: boolean
+    default: true
+  - name: summary_ka
+    label: მოკლე აღწერა (ქართული)
+    widget: text
+  - name: summary_en
+    label: მოკლე აღწერა (English)
+    widget: text
+  - name: body_ka
+    label: ტექსტი (ქართული)
+    widget: markdown
+  - name: body_en
+    label: ტექსტი (English)
+    widget: markdown
+- name: pages
+  label: საიტის შინაარსი
+  files:
+  - name: pricing
+    label: ფასები
+    file: content/pricing.json
+    description: როცა ლარის ფასს ჩაწერ, საიტი მთავარ ფასად ლარს აჩვენებს. კალკულატორი ლარზე გადავა, როცა ოთხივე ფასი შევსებულია.
+    fields:
+    - name: single
+      label: ერთი გაკვეთილი
+      widget: list
+      allow_add: false
+      allow_remove: false
+      allow_reorder: false
+      summary: '{{players}} მოთამაშე'
+      fields:
+      - name: players
+        label: მოთამაშეები
+        widget: number
+        value_type: int
+        min: 0
+        required: true
+      - name: gel
+        label: ფასი ლარში
+        widget: number
+        value_type: int
+        min: 0
+        required: false
+      - name: usd
+        label: ფასი დოლარში
+        widget: number
+        value_type: int
+        min: 0
+        required: false
+    - name: monthly
+      label: რეგულარული პაკეტები
+      widget: list
+      label_singular: პაკეტი
+      summary: '{{title_ka}}'
+      fields:
+      - name: title_ka
+        label: სახელი (ქართული)
+        widget: string
+      - name: title_en
+        label: სახელი (English)
+        widget: string
+      - name: text_ka
+        label: აღწერა (ქართული)
+        widget: text
+      - name: text_en
+        label: აღწერა (English)
+        widget: text
+      - name: gel
+        label: ფასი ლარში
+        widget: number
+        value_type: int
+        min: 0
+        required: false
+      - name: usd
+        label: ფასი დოლარში
+        widget: number
+        value_type: int
+        min: 0
+        required: false
+    - name: video
+      label: ვიდეო ანალიზი
+      widget: object
+      fields:
+      - name: gel
+        label: ფასი ლარში
+        widget: number
+        value_type: int
+        min: 0
+        required: false
+      - name: usd
+        label: ფასი დოლარში
+        widget: number
+        value_type: int
+        min: 0
+        required: false
+    - name: discount_short
+      label: ფასდაკლება 2-3 დღეზე, %
+      widget: number
+      value_type: int
+      min: 0
+      required: true
+    - name: discount_long
+      label: ფასდაკლება 4+ დღეზე, %
+      widget: number
+      value_type: int
+      min: 0
+      required: true
+  - name: programs
+    label: ვარჯიშები
+    file: content/programs.json
+    fields:
+    - name: items
+      label: ვარჯიშები
+      widget: list
+      label_singular: ვარჯიში
+      summary: '{{title_ka}}'
+      fields:
+      - name: id
+        label: ID ლათინურად
+        widget: string
+        pattern:
+        - ^[a-z0-9-]+$
+        - ლათინური ასოები
+      - name: title_ka
+        label: სახელი (ქართული)
+        widget: string
+      - name: title_en
+        label: სახელი (English)
+        widget: string
+      - name: short_ka
+        label: ერთი წინადადება (ქართული)
+        widget: string
+      - name: short_en
+        label: ერთი წინადადება (English)
+        widget: string
+      - name: text_ka
+        label: აღწერა (ქართული)
+        widget: text
+      - name: text_en
+        label: აღწერა (English)
+        widget: text
+      - name: benefits_ka
+        label: სარგებელი (ქართული)
+        widget: list
+      - name: benefits_en
+        label: სარგებელი (English)
+        widget: list
+      - name: photo
+        label: ფოტო
+        widget: image
+      - name: price
+        label: ფასი
+        widget: select
+        required: false
+        default: ''
+        options:
+        - label: ერთი გაკვეთილის ფასი
+          value: single
+        - label: ჯგუფის ფასი ერთ ადამიანზე
+          value: group
+        - label: ვიდეო ანალიზის ფასი
+          value: video
+        - label: პაკეტის ფასდაკლება
+          value: package
+        - label: შეთანხმებით
+          value: ''
+  - name: videos
+    label: ვიდეოები
+    file: content/videos.json
+    fields:
+    - name: items
+      label: ვიდეოები
+      widget: list
+      label_singular: ვიდეო
+      summary: '{{title_ka}}'
+      fields:
+      - name: title_ka
+        label: სათაური (ქართული)
+        widget: string
+      - name: title_en
+        label: სათაური (English)
+        widget: string
+      - name: url
+        label: ბმული (YouTube, Instagram, TikTok)
+        widget: string
+      - name: category
+        label: კატეგორია
+        widget: select
+        options:
+        - label: დამწყებთათვის
+          value: beginners
+        - label: ტექნიკა
+          value: technique
+        - label: ტაქტიკა
+          value: tactics
+        - label: ხშირი შეცდომები
+          value: mistakes
+        - label: წესები
+          value: rules
+        - label: ინვენტარი
+          value: equipment
+        - label: მატჩის ანალიზი
+          value: analysis
+        - label: ვარჯიშის რჩევები
+          value: training
+        - label: პადელის კულტურა
+          value: culture
+      - name: image
+        label: გარეკანი
+        widget: image
+        required: false
+  - name: events
+    label: ღონისძიებები
+    file: content/events.json
+    description: გასული ღონისძიება საიტის შემდეგ განახლებაზე ქრება.
+    fields:
+    - name: items
+      label: ღონისძიებები
+      widget: list
+      label_singular: ღონისძიება
+      summary: '{{date}} {{title_ka}}'
+      fields:
+      - name: title_ka
+        label: სახელი (ქართული)
+        widget: string
+      - name: title_en
+        label: სახელი (English)
+        widget: string
+      - name: date
+        label: თარიღი
+        widget: datetime
+        type: date
+        format: YYYY-MM-DD
+      - name: time
+        label: საათი
+        widget: string
+        required: false
+      - name: place
+        label: ადგილი
+        widget: string
+        required: false
+      - name: text_ka
+        label: აღწერა (ქართული)
+        widget: text
+      - name: text_en
+        label: აღწერა (English)
+        widget: text
+  - name: testimonials
+    label: მოსწავლეების ისტორიები
+    file: content/testimonials.json
+    description: მხოლოდ ნამდვილი ისტორიები, მოსწავლის თანხმობით.
+    fields:
+    - name: items
+      label: მოსწავლეების ისტორიები
+      widget: list
+      label_singular: ისტორია
+      summary: '{{name}}'
+      fields:
+      - name: name
+        label: სახელი
+        widget: string
+      - name: about_ka
+        label: ვინ არის (მაგ. ვარჯიშობს 6 თვეა) (ქართული)
+        widget: string
+        required: false
+      - name: about_en
+        label: ვინ არის (მაგ. ვარჯიშობს 6 თვეა) (English)
+        widget: string
+        required: false
+      - name: text_ka
+        label: ისტორია (ქართული)
+        widget: text
+      - name: text_en
+        label: ისტორია (English)
+        widget: text
+      - name: photo
+        label: ფოტო
+        widget: image
+        required: false
+  - name: faqs
+    label: ხშირი კითხვები
+    file: content/faqs.json
+    fields:
+    - name: items
+      label: ხშირი კითხვები
+      widget: list
+      label_singular: კითხვა
+      summary: '{{q_ka}}'
+      fields:
+      - name: page
+        label: გვერდი
+        widget: select
+        options:
+        - label: კონტაქტი
+          value: home
+        - label: ფასები
+          value: pricing
+      - name: q_ka
+        label: კითხვა (ქართული)
+        widget: string
+      - name: q_en
+        label: კითხვა (English)
+        widget: string
+      - name: a_ka
+        label: პასუხი (ქართული)
+        widget: text
+      - name: a_en
+        label: პასუხი (English)
+        widget: text
+  - name: activities
+    label: საზოგადოების აქტივობები
+    file: content/activities.json
+    fields:
+    - name: items
+      label: საზოგადოების აქტივობები
+      widget: list
+      label_singular: აქტივობა
+      summary: '{{title_ka}}'
+      fields:
+      - name: title_ka
+        label: სახელი (ქართული)
+        widget: string
+      - name: title_en
+        label: სახელი (English)
+        widget: string
+      - name: text_ka
+        label: აღწერა (ქართული)
+        widget: text
+      - name: text_en
+        label: აღწერა (English)
+        widget: text
+  - name: journey
+    label: „იპოვე შენი გზა“
+    file: content/journey.json
+    fields:
+    - name: items
+      label: „იპოვე შენი გზა“
+      widget: list
+      label_singular: ვარიანტი
+      summary: '{{option_ka}}'
+      fields:
+      - name: option_ka
+        label: ვარიანტი (ქართული)
+        widget: string
+      - name: option_en
+        label: ვარიანტი (English)
+        widget: string
+      - name: title_ka
+        label: რეკომენდაცია (ქართული)
+        widget: string
+      - name: title_en
+        label: რეკომენდაცია (English)
+        widget: string
+      - name: text_ka
+        label: ტექსტი (ქართული)
+        widget: text
+      - name: text_en
+        label: ტექსტი (English)
+        widget: text
+      - name: program
+        label: ვარჯიში
+        widget: select
+        options:
+        - label: ინდივიდუალური ვარჯიში
+          value: individual
+        - label: ჯგუფური ვარჯიში
+          value: group
+        - label: დამწყებთა პროგრამა
+          value: beginners
+        - label: ბავშვების ვარჯიში
+          value: kids
+        - label: გამოცდილი მოთამაშის განვითარება
+          value: advanced
+        - label: მატჩისა და ტაქტიკის ანალიზი
+          value: tactics
+        - label: დისტანციური ვიდეო ანალიზი
+          value: video
+        - label: ვარჯიშის პაკეტები
+          value: packages
+      - name: photo
+        label: ფოტო
+        widget: image
+  - name: approach
+    label: როგორ ვმუშაობ
+    file: content/approach.json
+    fields:
+    - name: items
+      label: როგორ ვმუშაობ
+      widget: list
+      label_singular: პუნქტი
+      summary: '{{title_ka}}'
+      fields:
+      - name: title_ka
+        label: სათაური (ქართული)
+        widget: string
+      - name: title_en
+        label: სათაური (English)
+        widget: string
+      - name: text_ka
+        label: ტექსტი (ქართული)
+        widget: text
+      - name: text_en
+        label: ტექსტი (English)
+        widget: text
+  - name: quiz
+    label: ქვიზი
+    file: content/quiz.json
+    fields:
+    - name: title_ka
+      label: სათაური (ქართული)
+      widget: string
+    - name: title_en
+      label: სათაური (English)
+      widget: string
+    - name: text_ka
+      label: ტექსტი (ქართული)
+      widget: string
+    - name: text_en
+      label: ტექსტი (English)
+      widget: string
+    - name: items
+      label: კითხვები
+      widget: list
+      label_singular: კითხვა
+      summary: '{{q_ka}}'
+      fields:
+      - name: q_ka
+        label: კითხვა (ქართული)
+        widget: string
+      - name: q_en
+        label: კითხვა (English)
+        widget: string
+      - name: options_ka
+        label: პასუხები (ქართული)
+        widget: list
+      - name: options_en
+        label: პასუხები (English)
+        widget: list
+      - name: correct
+        label: სწორი პასუხის ნომერი
+        widget: number
+        value_type: int
+        min: 1
+      - name: why_ka
+        label: განმარტება (ქართული)
+        widget: text
+      - name: why_en
+        label: განმარტება (English)
+        widget: text
+  - name: site
+    label: მთავარი ტექსტები და კონტაქტი
+    file: content/site.json
+    fields:
+    - name: hero_title_ka
+      label: მთავარი სათაური (ქართული)
+      widget: string
+    - name: hero_title_en
+      label: მთავარი სათაური (English)
+      widget: string
+    - name: hero_line_ka
+      label: სათაურის მეორე ხაზი (ქართული)
+      widget: string
+    - name: hero_line_en
+      label: სათაურის მეორე ხაზი (English)
+      widget: string
+    - name: hero_text_ka
+      label: მთავარი ტექსტი (ქართული)
+      widget: text
+    - name: hero_text_en
+      label: მთავარი ტექსტი (English)
+      widget: text
+    - name: intro_ka
+      label: გივიკოს წარდგენა (ქართული)
+      widget: text
+    - name: intro_en
+      label: გივიკოს წარდგენა (English)
+      widget: text
+    - name: about_ka
+      label: გივიკოს შესახებ (ქართული)
+      widget: text
+    - name: about_en
+      label: გივიკოს შესახებ (English)
+      widget: text
+    - name: phone
+      label: ტელეფონი
+      widget: string
+    - name: whatsapp
+      label: WhatsApp ნომერი, მხოლოდ ციფრები
+      widget: string
+    - name: instagram
+      label: Instagram, @-ის გარეშე
+      widget: string
+    - name: venue
+      label: კორტის სახელი
+      widget: string
+    - name: address_ka
+      label: მისამართი (ქართული)
+      widget: string
+    - name: address_en
+      label: მისამართი (English)
+      widget: string
+    - name: maps
+      label: Google Maps ბმული
+      widget: string
+    - name: lat
+      label: განედი
+      widget: number
+      value_type: float
+    - name: lng
+      label: გრძედი
+      widget: number
+      value_type: float
+    - name: analytics
+      label: Google Analytics ID
+      widget: string
