@@ -88,29 +88,29 @@
    "price": "group",
    "title_ka": "ჯგუფური ვარჯიში",
    "title_en": "Group lessons",
-   "short_ka": "3-4 მოთამაშე. ისწავლე მეგობრებთან ერთად.",
-   "short_en": "3 or 4 players. Learn together with friends.",
-   "text_ka": "ჯგუფში ბევრს თამაშობ და პადელს სწრაფად იგრძნობ. მოდი მეგობრებთან ან გუნდთან ერთად, გამოცდილება საჭირო არ არის.",
-   "text_en": "In a group you play a lot and get a feel for padel quickly. Come with friends or your team. No experience needed.",
+   "short_ka": "4-კაციანი ჯგუფი, კვირაში 2 ვარჯიში.",
+   "short_en": "Groups of 4, two sessions a week.",
+   "text_ka": "ვვარჯიშობთ 4-კაციან ჯგუფებში, კვირაში 2 დღე. 1-თვიან აბონემენტში 8 გაკვეთილია.",
+   "text_en": "We train in groups of 4, two days a week. The 1-month subscription covers 8 lessons.",
    "benefits_ka": [
-    "3 ან 4 მოთამაშე",
-    "ერთ ადამიანზე ნაკლები ფასი",
+    "4 მოთამაშე ჯგუფში",
+    "კვირაში 2 ვარჯიში, თვეში 8 გაკვეთილი",
     "ბევრი თამაში და კომუნიკაცია"
    ],
    "benefits_en": [
-    "3 or 4 players",
-    "Lower price per person",
+    "4 players in a group",
+    "2 sessions a week, 8 lessons a month",
     "Plenty of play and communication"
    ],
-   "duration_ka": "1 საათი",
-   "duration_en": "1 hour",
+   "duration_ka": "კვირაში 2 დღე, თვეში 8 გაკვეთილი, თითო 1 საათი",
+   "duration_en": "2 days a week, 8 lessons a month, 1 hour each",
    "who_ka": [
-    "3-4 მეგობრისთვის, ვისაც ერთად ვარჯიში უნდა",
-    "მათთვის, ვისაც რეგულარულად, თვიურ ჯგუფში ვარჯიში ურჩევნია"
+    "მათთვის, ვისაც რეგულარულად ვარჯიში უნდა",
+    "მეგობრებისთვის და მათთვისაც, ვისაც საკუთარი ჯგუფი არ ჰყავს"
    ],
    "who_en": [
-    "3 or 4 friends who want to train together",
-    "Anyone who prefers regular training in a monthly group"
+    "Anyone who wants to train regularly",
+    "Friends, and also players without a group of their own"
    ],
    "how_ka": [
     "გათამაშებით ვიწყებთ და ყველას დონეს ვნახავ",

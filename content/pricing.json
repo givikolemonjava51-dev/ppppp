@@ -45,8 +45,8 @@
    "gel": 400,
    "title_ka": "ჯგუფური ვარჯიში",
    "title_en": "Group training",
-   "text_ka": "4 მოთამაშე ჯგუფში. 8 გაკვეთილი, თითო 1 საათი.",
-   "text_en": "4 players in the group. 8 lessons, 1 hour each.",
+   "text_ka": "4-კაციანი ჯგუფი. კვირაში 2 ვარჯიში, სულ 8 გაკვეთილი, თითო 1 საათი.",
+   "text_en": "Group of 4. Two sessions a week, 8 lessons in total, 1 hour each.",
    "program": "group",
    "players": 4
   },

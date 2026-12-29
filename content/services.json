@@ -3,32 +3,24 @@
   {
    "title_ka": "ინდივიდუალური ვარჯიში",
    "title_en": "Individual lessons",
-   "text_ka": "მთელი საათი მხოლოდ შენს თამაშს ეთმობა.",
-   "text_en": "The whole hour goes to your game.",
    "photo": "/img/cut/ready.webp",
    "program": "individual"
   },
   {
    "title_ka": "ვარჯიში წყვილისთვის",
    "title_en": "Lessons for two",
-   "text_ka": "მოდი პარტნიორთან ან მეგობართან ერთად.",
-   "text_en": "Come with your partner or a friend.",
    "photo": "/img/cut/duo.webp",
    "program": "pairs"
   },
   {
    "title_ka": "ჯგუფური ვარჯიში",
    "title_en": "Group lessons",
-   "text_ka": "3-4 მოთამაშე ერთ კორტზე, მეგობრებთან ან გუნდთან ერთად.",
-   "text_en": "3 or 4 players on one court, with friends or your team.",
    "photo": "/img/cut/trio.webp",
    "program": "group"
   },
   {
    "title_ka": "ბავშვების აკადემია",
    "title_en": "Children's academy",
-   "text_ka": "5 წლიდან. ჯერ თამაში, მერე ტექნიკა.",
-   "text_en": "From age 5. Play first, technique second.",
    "photo": "/img/cut/basket.webp",
    "program": "kids"
   }

@@ -81,40 +81,6 @@ if (t3d && root.classList.contains('can3d')) {
   if (root.classList.contains('j3d')) on();
 }
 
-// training finder: four questions, one recommendation
-const fq = $('#fq');
-if (fq) {
-  const d = JSON.parse(fq.dataset.finder); let picks = [];
-  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
-  const link = (cls, href, text) => { const a = el('a', cls, text); a.href = href; return a; };
-  const swap = (nodes, focus) => { const n = el('div', 'f-s'); n.append(...nodes); fq.replaceChildren(n); if (focus) { const h = $('h3', n); h.tabIndex = -1; h.focus({ preventScroll: true }); const r = fq.getBoundingClientRect(); if (r.top < 60 || r.top > innerHeight * .6) scrollTo({ top: scrollY + r.top - 110, behavior: 'instant' }); } };
-  const nav2 = () => { const b = el('button', 'f-back', d.back); b.type = 'button'; b.onclick = () => { picks.pop(); ask(true); }; return b; };
-  const ask = focus => {
-    const i = picks.length, x = d.items[i], n = el('p', 'f-n f-t', `${i + 1} / ${d.items.length}`), ul = el('div', 'f-o');
-    x.o.forEach(o => { const b = el('button', '', o.l); b.type = 'button'; b.onclick = () => { picks.push(o); track('finder_answer', { step: i + 1, answer: o.l }); o.f || picks.length === d.items.length ? result() : ask(true); }; ul.append(b); });
-    n.style.setProperty('--p', i / (d.items.length - 1));
-    swap([n, el('h3', '', x.q), ul, ...(i ? [nav2()] : [])], focus);
-  };
-  const result = () => {
-    const pts = {}, no = picks.flatMap(o => o.n || []); picks.forEach((o, i) => { if (o.b) pts[o.b] = (pts[o.b] || 0) + (o.f ? 99 : [2, 3, 5][i]); // the goal counts most
-      o.a.forEach(k => { pts[k] = (pts[k] || 0) + 1; }); });
-    const [a, b] = Object.keys(pts).filter(k => d.p[k] && (pts[k] > 90 || !no.includes(k))).sort((x, y) => pts[y] - pts[x]), p = d.p[a], level = picks[1] ? '&level=' + d.items[1].o.indexOf(picks[1]) : '';
-    track('finder_result', { program: a });
-    const pic = el('div', 'ph f-p'), im = el('img'); im.src = p.i; im.alt = ''; pic.append(im);
-    const t = el('div', 'f-r'), weekly = picks.some(o => o.w) && p.k, why = el('ul', 'f-y'), dl = el('dl', 'f-d');
-    picks.filter(o => o.y && (o.w ? p.k : !(o.b || o.a.length) || o.b === a || o.a.includes(a))).forEach(o => why.append(el('li', '', o.y)));
-    const fact = (k, rows) => { const x = el('div'); x.append(el('dt', '', k)); rows.forEach(r => x.append(el('dd', '', r))); dl.append(x); };
-    fact(weekly ? d.packL : d.priceL, weekly ? p.k : p.r); if (p.d) fact(d.durL, [weekly ? d.packD : p.d]);
-    const msg = [d.hello + p.t + (weekly ? ` (${d.packL})` : ''), picks[1] && `${d.exp}: ${picks[1].l}`, picks[2] && `${d.goal}: ${picks[2].l}`].filter(Boolean).join('\n'), go = link('btn big-b', wa(msg), d.book); go.target = '_blank'; go.rel = 'noopener'; // WhatsApp opens with the answers already written
-    go.onclick = () => track('finder_book', { program: a });
-    const foot = el('div', 'f-e'), again = el('button', 'f-back', d.again); again.type = 'button'; again.onclick = () => { picks = []; ask(true); };
-    foot.append(link('', `${d.coaching}#${a}`, d.more)); if (b && !picks.some(o => o.f)) foot.append(link('', `${d.coaching}#${b}`, `${d.or}: ${d.p[b].t}`)); foot.append(again);
-    t.append(el('p', 'f-n', d.yours), el('h3', '', p.t), el('p', 'f-x', p.s), el('h4', '', d.whyL), why, dl, go, el('p', 'f-w', d.waL), foot);
-    swap([pic, t], true);
-  };
-  ask();
-}
-
 // forms -> prefilled WhatsApp message
 $$('[data-wa-form]').forEach(f => {
   const q = new URLSearchParams(location.search);
