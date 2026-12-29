@@ -1,0 +1,10 @@
+.git
+.env*
+.claude
+.vercel
+Claude outputs
+.DS_Store
+illustration-transparent.png
+rehab-myths-facts.jpg
+rehab-myths-facts-blue.jpg
+title-transparent.png
