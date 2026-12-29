@@ -197,13 +197,13 @@ collections:
           value: beginners
         - label: ბავშვების აკადემია
           value: kids
-        - label: გამოცდილი მოთამაშის განვითარება
+        - label: გამოცდილი მოთამაშეებისთვის
           value: advanced
         - label: მატჩისა და ტაქტიკის ანალიზი
           value: tactics
         - label: დისტანციური ვიდეო ანალიზი
           value: video
-        - label: ვარჯიშის პაკეტები
+        - label: პაკეტები
           value: packages
     - name: video
       label: ვიდეო ანალიზი
@@ -500,13 +500,13 @@ collections:
             value: beginners
           - label: ბავშვების აკადემია
             value: kids
-          - label: გამოცდილი მოთამაშის განვითარება
+          - label: გამოცდილი მოთამაშეებისთვის
             value: advanced
           - label: მატჩისა და ტაქტიკის ანალიზი
             value: tactics
           - label: დისტანციური ვიდეო ანალიზი
             value: video
-          - label: ვარჯიშის პაკეტები
+          - label: პაკეტები
             value: packages
         - name: also
           label: ასევე შეიძლება მოერგოს
@@ -522,13 +522,13 @@ collections:
             value: beginners
           - label: ბავშვების აკადემია
             value: kids
-          - label: გამოცდილი მოთამაშის განვითარება
+          - label: გამოცდილი მოთამაშეებისთვის
             value: advanced
           - label: მატჩისა და ტაქტიკის ანალიზი
             value: tactics
           - label: დისტანციური ვიდეო ანალიზი
             value: video
-          - label: ვარჯიშის პაკეტები
+          - label: პაკეტები
             value: packages
         - name: skip
           label: ამ პასუხზე არ შესთავაზო
@@ -544,13 +544,13 @@ collections:
             value: beginners
           - label: ბავშვების აკადემია
             value: kids
-          - label: გამოცდილი მოთამაშის განვითარება
+          - label: გამოცდილი მოთამაშეებისთვის
             value: advanced
           - label: მატჩისა და ტაქტიკის ანალიზი
             value: tactics
           - label: დისტანციური ვიდეო ანალიზი
             value: video
-          - label: ვარჯიშის პაკეტები
+          - label: პაკეტები
             value: packages
         - name: final
           label: ამ პასუხზე ქვიზი მაშინვე აჩვენებს შედეგს
@@ -629,13 +629,13 @@ collections:
           value: beginners
         - label: ბავშვების აკადემია
           value: kids
-        - label: გამოცდილი მოთამაშის განვითარება
+        - label: გამოცდილი მოთამაშეებისთვის
           value: advanced
         - label: მატჩისა და ტაქტიკის ანალიზი
           value: tactics
         - label: დისტანციური ვიდეო ანალიზი
           value: video
-        - label: ვარჯიშის პაკეტები
+        - label: პაკეტები
           value: packages
       - name: article
         label: სტატიის მისამართი (slug)
@@ -789,8 +789,11 @@ collections:
     - name: instagram
       label: Instagram, @-ის გარეშე
       widget: string
-    - name: venue
-      label: კორტის სახელი
+    - name: venue_ka
+      label: კორტის სახელი (ქართული)
+      widget: string
+    - name: venue_en
+      label: კორტის სახელი (English)
       widget: string
     - name: address_ka
       label: მისამართი (ქართული)

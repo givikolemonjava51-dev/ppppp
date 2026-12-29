@@ -6,7 +6,7 @@
  "chapters": [
   {
    "id": "learn",
-   "title_ka": "ყველაფერი ჩოგნით იწყება.",
+   "title_ka": "ყველაფერი ჩოგნით იწყება",
    "title_en": "It starts with the racket.",
    "text_ka": "გაიცანი, სანამ კორტზე გახვალ. დაატრიალე და აირჩიე ნაწილი.",
    "text_en": "Get to know it before you step on court. Turn it around and pick a part.",
@@ -21,7 +21,7 @@
      "id": "shape",
      "label_ka": "ფორმა",
      "label_en": "Shape",
-     "text_ka": "დამწყებისთვის საუკეთესოა მრგვალი ჩოგანი. ბალანსი ტართან ახლოსაა, „ტკბილი წერტილი“ კი დიდი, ამიტომ ბურთს უფრო ადვილად მოარტყამ.",
+     "text_ka": "დამწყებისთვის საუკეთესოა მრგვალი ჩოგანი. ბალანსი ტართან ახლოსაა, ოპტიმალური დარტყმის ზონა კი დიდი, ამიტომ ბურთს უფრო ადვილად მოარტყამ.",
      "text_en": "A round racket is the best start. The balance sits close to the handle and the sweet spot is big, so clean contact comes easier."
     },
     {
@@ -44,7 +44,7 @@
   },
   {
    "id": "improve",
-   "title_ka": "ერთი ბურთი, ოთხი პასუხი.",
+   "title_ka": "ერთი ბურთი, ოთხი პასუხი",
    "title_en": "One ball, four answers.",
    "text_ka": "აირჩიე დარტყმა და ნახე, როგორ მიფრინავს ბურთი.",
    "text_en": "Choose a shot and watch where the ball goes.",
@@ -80,7 +80,7 @@
      "id": "smash",
      "label_ka": "სმეში",
      "label_en": "Smash",
-     "text_ka": "მაღალ ბურთზე, ზემოდან. ძლიერი დარტყმის შემდეგ ბურთი იატაკიდან ისე ახტება, რომ უკანა კედელსაც გადაევლება.",
+     "text_ka": "მაღალ ბურთზე, ზემოდან. ძლიერი დარტყმის შემდეგ ბურთი იატაკიდან ისე ახტება, რომ უკანა მინასაც გადაევლება.",
      "text_en": "A high ball, hit from above. Hit it hard enough and it bounces up and over the back wall."
     }
    ],
@@ -89,7 +89,7 @@
   },
   {
    "id": "compete",
-   "title_ka": "წყვილი ერთად მოძრაობს.",
+   "title_ka": "წყვილი ერთად მოძრაობს",
    "title_en": "A pair moves as one.",
    "text_ka": "ქულას ხშირად სწორი ადგილი იგებს. შეცვალე პოზიცია და დააკვირდი სივრცეს.",
    "text_en": "Points are often won by standing in the right place. Change the position and watch the space.",
