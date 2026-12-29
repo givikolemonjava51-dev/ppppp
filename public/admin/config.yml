@@ -63,6 +63,7 @@ collections:
   - name: image
     label: ფოტო
     widget: image
+    hint: 'ამოჭრილი ფიგურა ატვირთე გამჭვირვალე PNG ფაილად: საიტი მას ფერად ფონზე დასვამს.'
   - name: date
     label: თარიღი
     widget: datetime
@@ -219,6 +220,7 @@ collections:
       - name: photo
         label: ფოტო
         widget: image
+        hint: 'ამოჭრილი ფიგურა ატვირთე გამჭვირვალე PNG ფაილად: საიტი მას ფერად ფონზე დასვამს.'
       - name: price
         label: ფასი
         widget: select
@@ -279,6 +281,7 @@ collections:
       - name: image
         label: გარეკანი
         widget: image
+        hint: 'ამოჭრილი ფიგურა ატვირთე გამჭვირვალე PNG ფაილად: საიტი მას ფერად ფონზე დასვამს.'
         required: false
   - name: events
     label: ღონისძიებები
@@ -347,6 +350,7 @@ collections:
       - name: photo
         label: ფოტო
         widget: image
+        hint: 'ამოჭრილი ფიგურა ატვირთე გამჭვირვალე PNG ფაილად: საიტი მას ფერად ფონზე დასვამს.'
         required: false
   - name: faqs
     label: ხშირი კითხვები
@@ -451,6 +455,7 @@ collections:
       - name: photo
         label: ფოტო
         widget: image
+        hint: 'ამოჭრილი ფიგურა ატვირთე გამჭვირვალე PNG ფაილად: საიტი მას ფერად ფონზე დასვამს.'
   - name: approach
     label: როგორ ვმუშაობ
     file: content/approach.json

@@ -1,0 +1,8 @@
+/* Preview only: colour options to compare with the brand palette. */
+[data-colors=orange]{--dark:#0E1836;--paper:#F4F6FB;--accent:#FF6B35;--carbon:#0B1126;--mute:#8FA6D0;--soft:#3F4B6B;--mid:#2F5FA7;--on-mid:#F4F6FB;--on-accent:#0E1836;--accent-ink:#FF8A5E;--on-dark-2:#CFD8EA}
+[data-colors=purple]{--dark:#1F3D2B;--paper:#E8DCC4;--accent:#8B5CF6;--carbon:#16261C;--mute:#A9A488;--soft:#3F5143;--mid:#D3C3A0;--on-mid:#1F3D2B;--on-accent:#FFFFFF;--accent-ink:#C9B5FF;--on-dark-2:#E2D9C4}
+[data-colors=electric]{--dark:#172554;--paper:#F5F5EF;--accent:#DDFB42;--carbon:#16191F;--mute:#9DAEEB;--soft:#434C6B;--mid:#3455F5;--on-mid:#FFFFFF;--on-accent:#172554;--accent-ink:#DDFB42;--on-dark-2:#D3DAF2}
+.colors{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;display:flex;gap:4px;padding:5px;background:#fff;border:1px solid #0003;border-radius:999px;font:600 .82rem/1 Inter,"Noto Sans Georgian",sans-serif;color:#171917}
+.colors button{display:flex;align-items:center;gap:8px;border:0;background:none;border-radius:999px;min-height:42px;padding:0 13px;cursor:pointer;white-space:nowrap;color:inherit}
+.colors button[aria-pressed=true]{background:#e9e9e4}.colors i{display:flex}.colors i b{width:15px;height:15px;border-radius:50%;margin-left:-5px;border:1px solid #fff}.colors i b:first-child{margin:0}
+@media(max-width:600px){.colors{left:12px;transform:none;bottom:20px}.colors button{padding:0 9px;font-size:.78rem}.colors i b{width:12px;height:12px}}
