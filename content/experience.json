@@ -1,0 +1,28 @@
+{
+"stage_ka": "შენი პადელის გზა",
+"stage_en": "Your padel journey",
+"chapters": [
+{"id": "learn", "word_ka": "ისწავლე", "word_en": "Learn", "title_ka": "ყველაფერი ჩოგნით იწყება.", "title_en": "It starts with the racket.", "text_ka": "გაიცანი, სანამ კორტზე გახვალ. დაატრიალე და აირჩიე ნაწილი.", "text_en": "Get to know it before you step on court. Turn it around and pick a part.", "cta_ka": "დაჯავშნე პირველი გაკვეთილი", "cta_en": "Book a first lesson", "program": "beginners", "article": "choose-a-racket", "link_ka": "როგორ ავირჩიო ჩოგანი", "link_en": "How to choose a racket",
+"items": [
+{"id": "shape", "label_ka": "ფორმა", "label_en": "Shape", "text_ka": "დამწყებისთვის საუკეთესოა მრგვალი ჩოგანი. ბალანსი ტართან ახლოსაა, „ტკბილი წერტილი“ კი დიდი, ამიტომ ბურთს უფრო ადვილად მოარტყამ.", "text_en": "A round racket is the best start. The balance sits close to the handle and the sweet spot is big, so clean contact comes easier."},
+{"id": "holes", "label_ka": "ზედაპირი", "label_en": "Face", "text_ka": "სიმები აქ არ არის. ზედაპირი მყარია და ნახვრეტებიანი, ჩოგნის სიგრძე კი 45,5 სანტიმეტრს არ აღემატება.", "text_en": "There are no strings. The face is solid with drilled holes, and the whole racket is never longer than 45.5 cm."},
+{"id": "strap", "label_ka": "თასმა", "label_en": "Wrist strap", "text_ka": "თამაშისას თასმა მაჯაზე უნდა გეკეთოს. ეს წესია: ჩოგანი რომც გაგისხლტეს, არავის მოხვდება.", "text_en": "It stays on your wrist while you play. That is a rule: if the racket slips, nobody gets hit."}
+]},
+{"id": "improve", "word_ka": "განვითარდი", "word_en": "Improve", "title_ka": "ერთი ბურთი, ოთხი პასუხი.", "title_en": "One ball, four answers.", "text_ka": "აირჩიე დარტყმა და ნახე, როგორ მიფრინავს ბურთი.", "text_en": "Choose a shot and watch where the ball goes.", "cta_ka": "ივარჯიშე ჩემთან", "cta_en": "Train with me", "program": "individual", "article": "forehand-volley", "link_ka": "წაიკითხე ვოლეს შესახებ", "link_en": "Read about the volley",
+"items": [
+{"id": "volley", "label_ka": "ვოლე", "label_en": "Volley", "text_ka": "ბადესთან, ჰაერშივე. მოკლე მოძრაობა და ღრმა, დაბალი ბურთი, რომელიც უკანა მინიდან თითქმის აღარ ამოდის.", "text_en": "At the net, out of the air. A short move and a deep, low ball that barely comes up off the back glass."},
+{"id": "lob", "label_ka": "ლობი", "label_en": "Lob", "text_ka": "მაღლა და ღრმად, მეტოქეების თავზე. მათ უკან დახევა უწევთ, შენ კი ბადესთან მისვლას ასწრებ.", "text_en": "High and deep, over your opponents' heads. They have to run back, and you get time to take the net."},
+{"id": "glass", "label_ka": "მინიდან", "label_en": "Off the glass", "text_ka": "ჯერ იატაკი, მერე მინა, მერე შენი დარტყმა. ნუ იჩქარებ, ბურთი თავად დაგიბრუნდება.", "text_en": "Floor first, then glass, then you. Don't rush it: the ball comes back to you."},
+{"id": "smash", "label_ka": "სმეში", "label_en": "Smash", "text_ka": "მაღალ ბურთზე, ზემოდან. ძლიერი დარტყმის შემდეგ ბურთი იატაკიდან ისე ახტება, რომ უკანა კედელსაც გადაევლება.", "text_en": "A high ball, hit from above. Hit it hard enough and it bounces up and over the back wall."}
+]},
+{"id": "compete", "word_ka": "იასპარეზე", "word_en": "Compete", "title_ka": "წყვილი ერთად მოძრაობს.", "title_en": "A pair moves as one.", "text_ka": "ქულას ხშირად სწორი ადგილი იგებს. შეცვალე პოზიცია და დააკვირდი სივრცეს.", "text_en": "Points are often won by standing in the right place. Change the position and watch the space.", "cta_ka": "ისწავლე ტაქტიკა", "cta_en": "Learn tactics", "program": "tactics", "article": "win-the-net", "link_ka": "როგორ დავიკავოთ ბადე", "link_en": "How to win the net",
+"items": [
+{"id": "net", "label_ka": "შეტევა", "label_en": "Attack", "text_ka": "ორივე ბადესთან. სივრცეს წინ კეტავთ და მეტოქეს დროს ართმევთ.", "text_en": "Both at the net. You close the space in front and take time away from the other pair."},
+{"id": "back", "label_ka": "დაცვა", "label_en": "Defend", "text_ka": "ორივე უკან. ბურთს მინიდან იღებთ და კარგი ლობით ბადისკენ გზას იხსნით.", "text_en": "Both at the back. You take the ball off the glass, then open the way to the net with a good lob."},
+{"id": "split", "label_ka": "ხშირი შეცდომა", "label_en": "Common mistake", "text_ka": "ერთი წინ, მეორე უკან. შუაში სივრცე იხსნება და ბურთიც სწორედ იქ მოდის.", "text_en": "One up, one back. A gap opens in the middle, and that is exactly where the ball goes."}
+]},
+{"id": "connect", "word_ka": "გაერთიანდი", "word_en": "Connect", "title_ka": "პადელს ოთხი ადამიანი სჭირდება.", "title_en": "Padel takes four.", "text_ka": "მოდი მარტო, წყვილით ან მთელი კომპანიით. მომწერე შენი დონე და ვნახოთ, ვისთან ითამაშებ.", "text_en": "Come alone, as a pair or with your whole group. Tell me your level and we'll see who you could play with.", "cta_ka": "შემოგვიერთდი", "cta_en": "Join us", "program": "", "article": "americano-mexicano", "link_ka": "რა არის ამერიკანო", "link_en": "What is an Americano", "items": []}
+],
+"last_word_ka": "ისიამოვნე",
+"last_word_en": "Enjoy"
+}

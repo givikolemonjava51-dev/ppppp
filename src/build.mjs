@@ -1,5 +1,6 @@
 // Static site generator: content/*.json + src/* -> dist/. Georgian lives at /, English at /en.
-import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'; import { marked } from 'marked';
+import fs from 'node:fs'; import { build as esbuild } from 'esbuild';
+import path from 'node:path'; import { fileURLToPath } from 'node:url'; import { marked } from 'marked';
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), OUT = path.join(ROOT, 'dist'), ORIGIN = 'https://padelcoach.ge';
 const J = f => JSON.parse(fs.readFileSync(path.join(ROOT, 'content', f + '.json'), 'utf8'));
 const site = J('site'), pricing = J('pricing'), quiz = J('quiz');
@@ -46,6 +47,8 @@ const NAV = ['home', 'coaching', 'about', 'hub', 'community', 'pricing', 'contac
 const slug = p => p === 'home' ? '' : p === 'hub' ? 'padel-hub' : p;
 const sitemap = [];
 fs.mkdirSync(OUT, { recursive: true });
+// Decides before first paint whether this visitor gets the 3D court. Reduced motion, data saver and weak devices get the still version.
+const GATE = `<script>(function(d){var s;try{s=localStorage.getItem('court3d')}catch(e){}var n=navigator,c=n.connection||{},m=function(q){return matchMedia(q).matches},weak=m('(prefers-reduced-motion:reduce)')||c.saveData||/2g|3g/.test(c.effectiveType||'')||(n.deviceMemory&&n.deviceMemory<3)||(n.hardwareConcurrency&&n.hardwareConcurrency<4);if(window.WebGL2RenderingContext){d.classList.add('can3d');if(s==='1'||(s!=='0'&&!weak))d.classList.add('j3d')}})(document.documentElement)</script>`;
 
 for (const lang of ['ka', 'en']) {
  const u = UI[lang], t = (o, k) => o[k + '_' + lang] || o[k + '_en'] || o[k + '_ka'] || '', T = (o, k) => esc(t(o, k));
@@ -89,16 +92,16 @@ ${o.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" 
 <meta property="og:type" content="${o.ogType || 'website'}"><meta property="og:url" content="${self}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${ORIGIN + (o.image || '/og-image.jpg')}"><meta property="og:locale" content="${lang === 'ka' ? 'ka_GE' : 'en_US'}"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600;700&family=Noto+Sans+Georgian:wdth,wght@62.5..100,400..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css"><script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="/style.css"><script>document.documentElement.classList.add('js')</script>${o.home ? GATE : ''}
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=${site.analytics}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${site.analytics}')</script>
 </head>
-<body data-wa="${site.whatsapp}">
+<body data-wa="${site.whatsapp}"${o.home ? ` class="home" data-words="${esc(JSON.stringify(Object.fromEntries(XP.map(x => [x.id, x.word]))))}"` : ''}>
 <a class="skip" href="#main">${u.skip}</a>
-<header class="nav"><div class="nav-inner"><a class="brand" href="${to('home')}" aria-label="Padel With Giviko">${LOGO}</a><nav id="nav">${nav}</nav><div class="nav-actions"><a class="lang" href="${href(o.noindex ? '' : s, other)}" hreflang="${other}" lang="${other}" aria-label="${u.lang}">${u.langShort}</a>${btn(to('contact'), `<span class="full">${u.book}</span><span class="short">${u.bookShort}</span>`, 'solid')}<button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="${u.menu}"><i></i><i></i></button></div></div></header>
+<header class="nav"><div class="nav-inner"><a class="brand" href="${to('home')}">${LOGO}</a><nav id="nav" aria-label="${u.menu}">${nav}</nav><div class="nav-actions"><a class="lang" href="${href(o.noindex ? '' : s, other)}" hreflang="${other}" lang="${other}" aria-label="${u.langShort}, ${u.lang}">${u.langShort}</a>${btn(to('contact'), `<span class="full">${u.book}</span><span class="short">${u.bookShort}</span>`, 'solid')}<button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="${u.menu}"><i></i><i></i></button></div></div></header>
 <main id="main">${body}</main>
-<footer class="site-footer"><div class="wrap"><div class="foot"><div class="brand brand-lg">${LOGO}</div><nav>${nav}</nav><div class="foot-c"><a href="tel:+${site.whatsapp}">${esc(site.phone)}</a><a href="${esc(wa(u.waHello))}" target="_blank" rel="noopener">WhatsApp</a><a href="https://instagram.com/${esc(site.instagram)}" target="_blank" rel="noopener">@${esc(site.instagram)}</a></div></div></div></footer>
-<a class="float-wa" href="${esc(wa(u.waHello))}" target="_blank" rel="noopener" aria-label="WhatsApp">${WA_ICON}</a>
+<footer class="site-footer"><div class="wrap"><div class="foot"><div class="brand brand-lg">${LOGO}</div><nav aria-label="${lang === 'ka' ? 'ქვედა მენიუ' : 'Footer'}">${nav}</nav><div class="foot-c"><a href="tel:+${site.whatsapp}">${esc(site.phone)}</a><a href="${esc(wa(u.waHello))}" target="_blank" rel="noopener">WhatsApp</a><a href="https://instagram.com/${esc(site.instagram)}" target="_blank" rel="noopener">@${esc(site.instagram)}</a></div></div></div></footer>
+<aside aria-label="${lang === 'ka' ? 'სწრაფი კავშირი' : 'Quick contact'}"><a class="float-wa" href="${esc(wa(u.waHello))}" target="_blank" rel="noopener" aria-label="WhatsApp">${WA_ICON}</a></aside>
 <script src="/app.js" defer></script>
 </body></html>`;
   const f = path.join(OUT, (href(s) === '/' ? '/index' : href(s) === '/en' ? '/en/index' : href(s)) + '.html');
@@ -107,22 +110,28 @@ ${o.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" 
  }
 
  /* home */
- const P5 = { ka: ['ისწავლე', 'განვითარდი', 'იასპარეზე', 'გაერთიანდი', 'ისიამოვნე'], en: ['Learn', 'Improve', 'Compete', 'Connect', 'Enjoy'] }[lang];
+ const xp = J('experience'), KIND = { learn: 'part', improve: 'shot', compete: 'form' };
+ const XP = [...xp.chapters.map(c => ({ id: c.id, word: T(c, 'word') })), { id: 'enjoy', word: T(xp, 'last_word') }];
+ // Still frames of the same court: shown first, and kept wherever the 3D version is not used.
+ const still = (n, eager) => `<picture class="still"><source media="(max-width:860px)" srcset="/img/still/${n}-m.webp"><img src="/img/still/${n}.webp" alt="" width="1920" height="1080"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"></picture>`;
  const latest = [...videos.slice(0, 1).map(vcard), ...articles.slice(0, videos.length ? 2 : 3).map((a, i) => card(a, i + 1))];
  page('home', '', `
-<section class="hero"><div class="hero-bar" aria-hidden="true"><span>PADEL WITH GIVIKO · TBILISI</span></div><div class="hero-bar right" aria-hidden="true"><span lang="ka">პადელი გივიკოსთან</span></div>
-<svg class="hero-line" viewBox="0 0 1200 700" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M560 720C600 420 760 60 1230 90" vector-effect="non-scaling-stroke"/></svg>
-<div class="wrap hero-grid"><div class="hero-copy"><h1><span class="h-big">${T(site, 'hero_title')}</span> <span class="h-sub">${T(site, 'hero_line')}</span></h1><p class="lead">${T(site, 'hero_text')}</p><div class="row">${btn('#journey', u.cta1, 'lime')}${btn(to('coaching'), u.cta2, 'line')}</div></div>
-<div class="hero-figure"><span class="blur" aria-hidden="true"></span><img src="/img/giviko-cutout.webp" width="541" height="754" alt="${lang === 'ka' ? 'გივიკო, პადელის მწვრთნელი, ჩოგნით ხელში' : 'Giviko, padel coach, holding a racket'}" fetchpriority="high"></div></div></section>
-<div class="band"><div class="wrap principles">${P5.map(x => `<div>${x}</div>`).join('')}</div></div>
-<section id="journey"><div class="wrap"><div class="sh"><h2>${u.journeyH}</h2><p>${u.journeyP}</p></div>
-<div class="journey"><div class="j-tabs" role="tablist" aria-label="${u.journeyH}">${journey.map((j, i) => `<button role="tab" type="button" id="jt${i}" aria-controls="jp${i}" aria-selected="${!i}"${i ? ' tabindex="-1"' : ''}>${T(j, 'option')}</button>`).join('')}</div>
-<div class="j-panels">${journey.map((j, i) => `<div role="tabpanel" id="jp${i}" aria-labelledby="jt${i}"${i ? ' hidden' : ''}>${pic(j.photo, '', { n: [0, 3, 2, 0, 3][i % 5] })}<div class="j-txt"><h3>${T(j, 'title')}</h3><p>${T(j, 'text')}</p><div class="row">${btn(to('contact') + '?program=' + j.program, u.book, 'lime')}${btn(to('coaching') + '#' + j.program, u.more, 'line')}</div></div></div>`).join('')}</div></div></div></section>
+<div class="stage" aria-hidden="true"><canvas id="court"></canvas></div>
+<nav class="trail" aria-label="${T(xp, 'stage')}">${XP.map((c, i) => `<a href="#${c.id}"><i>${i + 1}</i><span>${c.word}</span></a>`).join('')}<button type="button" id="t3d" aria-pressed="true" data-on="${lang === 'ka' ? '3D კორტის გამორთვა' : 'Turn the 3D court off'}" data-off="${lang === 'ka' ? '3D კორტის ჩართვა' : 'Turn the 3D court on'}" hidden>3D</button></nav>
+<section class="ch hero" id="top" data-ch="0">${still(0, 1)}<div class="ch-in"><div class="wrap"><h1><span class="h-big" data-px="-.16">${T(site, 'hero_title')}</span><span class="h-sub">${T(site, 'hero_line')}</span></h1>
+<div class="hero-figure"><img src="/img/giviko-cutout.webp" width="541" height="754" alt="${lang === 'ka' ? 'გივიკო, პადელის მწვრთნელი, ჩოგნით ხელში' : 'Giviko, padel coach, holding a racket'}" fetchpriority="high"></div>
+<div class="hero-copy"><p class="lead">${T(site, 'hero_text')}</p><div class="row">${btn(to('contact'), u.book, 'lime')}${btn('#journey', u.journeyH, 'line')}</div></div></div></div></section>
+<section class="ch start" id="journey" data-ch="1">${still(1)}<div class="ch-in"><div class="wrap"><div class="ch-t"><h2 data-split>${u.journeyH}</h2><p class="ch-p">${u.journeyP}</p>
+<div class="j-tabs" role="tablist" aria-label="${u.journeyH}" aria-orientation="vertical">${journey.map((j, i) => `<button role="tab" type="button" id="jt${i}" aria-controls="jp${i}" aria-selected="${!i}" data-kind="start" data-v="${i}"${i ? ' tabindex="-1"' : ''}><i>${i + 1}</i>${T(j, 'option')}</button>`).join('')}</div>
+<div class="j-panels">${journey.map((j, i) => `<div role="tabpanel" id="jp${i}" aria-labelledby="jt${i}"${i ? ' class="off"' : ''}><h3>${T(j, 'title')}</h3><p>${T(j, 'text')}</p><div class="row">${btn(to('contact') + '?program=' + j.program, u.book, 'lime')}${btn(to('coaching') + '#' + j.program, u.more, 'line')}</div></div>`).join('')}</div></div></div></div></section>
+${xp.chapters.map((c, i) => `<section class="ch ${c.id}" id="${c.id}" data-ch="${i + 2}">${still(i + 2)}<div class="ch-in"><div class="wrap">${c.id === 'learn' ? '<div class="grab" aria-hidden="true"></div>' : ''}<div class="ch-t"><p class="ch-w"><i>${i + 1}</i>${T(c, 'word')}</p><h2 data-split>${T(c, 'title')}</h2><p class="ch-p">${T(c, 'text')}</p>
+${c.items.length ? `<div class="opts" role="group" aria-label="${T(c, 'title')}">${c.items.map((x, n) => `<button type="button" aria-pressed="${!n}" data-kind="${KIND[c.id]}" data-v="${x.id}">${T(x, 'label')}</button>`).join('')}</div><div class="says" aria-live="polite">${c.items.map((x, n) => `<p${n ? ' class="off"' : ''} data-for="${x.id}">${T(x, 'text')}</p>`).join('')}</div>` : ''}
+<div class="row">${btn(c.program ? to('contact') + '?program=' + c.program : to('community'), T(c, 'cta'), 'lime')}${c.article ? `<a class="more" href="${href('padel-hub/' + c.article)}">${T(c, 'link')}</a>` : ''}</div></div></div></div></section>`).join('\n')}
 <section class="programs"><div class="wrap"><div class="sh"><h2>${u.programsH}</h2><p>${u.programsP}</p></div><div class="p-list">${programs.map(p => `<a href="${to('coaching')}#${p.id}"><h3>${T(p, 'title')}</h3><p>${T(p, 'short')}</p>${icon('arrow-right')}</a>`).join('')}</div></div></section>
 <section class="meet"><div class="wrap split">${pic('/img/cut/giviko.webp', lang === 'ka' ? 'გივიკო ლემონჯავა კორტზე' : 'Giviko Lemonjava on court', { c: 'portrait', n: 3 })}<div data-reveal><h2>${u.meetH}</h2><p class="big">${T(site, 'intro')}</p><p>${esc(t(site, 'about').split('\n\n')[0])}</p>${btn(to('about'), u.meetA, 'line')}</div></div></section>
-<section class="stories"><div class="wrap"><div class="sh"><h2>${u.storiesH}</h2>${testimonials.length ? '' : `<p>${u.storiesP}</p>`}</div>${testimonials.length ? `<div class="t-grid">${testimonials.map(x => `<figure>${x.photo ? `<div class="ph">${img(x.photo, x.name)}</div>` : ''}<blockquote>${T(x, 'text')}</blockquote><figcaption><b>${esc(x.name)}</b> ${T(x, 'about')}</figcaption></figure>`).join('')}</div>` : `<div class="strip">${['step', 'smash', 'lunge', 'watch'].map((f, n) => pic(`/img/cut/${f}.webp`, lang === 'ka' ? 'მოთამაშე პადელის ვარჯიშზე' : 'Player at padel training', { n: n + 1 })).join('')}</div>`}<div class="row">${btn(wa(u.waStory), u.storiesCta, 'line')}</div></div></section>
+<section class="stories"><div class="wrap"><div class="sh"><h2>${u.storiesH}</h2>${testimonials.length ? '' : `<p>${u.storiesP}</p>`}</div>${testimonials.length ? `<div class="t-grid">${testimonials.map(x => `<figure>${x.photo ? `<div class="ph">${img(x.photo, x.name)}</div>` : ''}<blockquote>${T(x, 'text')}</blockquote><figcaption><b>${esc(x.name)}</b> ${T(x, 'about')}</figcaption></figure>`).join('')}</div>` : `<div class="strip" tabindex="0" role="group" aria-label="${u.storiesH}">${['step', 'smash', 'lunge', 'watch'].map((f, n) => pic(`/img/cut/${f}.webp`, lang === 'ka' ? 'მოთამაშე პადელის ვარჯიშზე' : 'Player at padel training', { n: n + 1 })).join('')}</div>`}<div class="row">${btn(wa(u.waStory), u.storiesCta, 'line')}</div></div></section>
 <section class="latest"><div class="wrap"><div class="sh sh-row"><h2>${u.latestH}</h2>${btn(to('hub'), u.latestA, 'line')}</div><div class="cards">${latest.join('')}</div></div></section>
-${cta()}`);
+<section class="ch enjoy" id="enjoy" data-ch="6">${still(6)}<div class="ch-in"><div class="wrap"><div class="ch-t"><p class="ch-w"><i>5</i>${T(xp, 'last_word')}</p><h2 data-split>${u.finalH}</h2><p class="ch-p">${u.finalP}</p><div class="row">${btn(to('contact'), u.book, 'lime')}${btn(wa(u.waHello), WA_ICON + 'WhatsApp', 'line')}</div></div></div></div></section>`, { home: 1 });
 
  /* coaching */
  page('coaching', 'coaching', head(u.coachingH, u.coachingP, 'hit', 'forest', `<nav class="jump">${programs.map(p => `<a href="#${p.id}">${T(p, 'title')}</a>`).join('')}</nav>`) + `<section><div class="wrap prog">${programs.map((p, i) => { const [a, b] = price(p); return `<article id="${p.id}">${pic(p.photo, t(p, 'title'), { n: i })}<div class="prog-t"><h2>${T(p, 'title')}</h2><p>${T(p, 'text')}</p><ul>${t(p, 'benefits').map(x => `<li>${esc(x)}</li>`).join('')}</ul><div class="prog-b"><p class="price"><b>${a}</b> ${b}</p>${btn(to('contact') + '?program=' + p.id, u.bookThis, 'solid')}</div></div></article>`; }).join('')}</div></section>${cta()}`,
@@ -165,6 +174,7 @@ ${cta()}`);
 }
 
 fs.cpSync(path.join(ROOT, 'public'), OUT, { recursive: true });
+await esbuild({ entryPoints: [path.join(ROOT, 'src/journey/main.js')], bundle: true, minify: true, format: 'esm', target: 'es2020', legalComments: 'none', outfile: path.join(OUT, 'journey.js') });
 for (const f of ['style.css', 'app.js']) fs.copyFileSync(path.join(ROOT, 'src', f), path.join(OUT, f));
 fs.mkdirSync(path.join(OUT, 'admin'), { recursive: true });
 fs.copyFileSync(path.join(ROOT, 'node_modules/@sveltia/cms/dist/sveltia-cms.js'), path.join(OUT, 'admin/sveltia-cms.js'));

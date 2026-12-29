@@ -16,13 +16,46 @@ $$('[data-reveal]').forEach(el => io.observe(el));
 // WhatsApp clicks as conversions
 document.addEventListener('click', e => { const a = e.target.closest('a[href^="https://wa.me"]'); if (a) track('whatsapp_click', { page: location.pathname }); });
 
+// buttons that change what the court shows (they swap the text on their own if the 3D court is off)
+const tell = b => document.dispatchEvent(new CustomEvent('court:pick', { detail: { kind: b.dataset.kind, v: b.dataset.v } }));
+
 // journey finder
 const tabs = $$('.j-tabs button');
-const pick = (i, focus) => { tabs.forEach((t, n) => { t.setAttribute('aria-selected', n === i); t.tabIndex = n === i ? 0 : -1; $('#jp' + n).hidden = n !== i; }); if (focus) tabs[i].focus(); };
+const pick = (i, focus) => { tabs.forEach((t, n) => { t.setAttribute('aria-selected', n === i); t.tabIndex = n === i ? 0 : -1; $('#jp' + n).classList.toggle('off', n !== i); }); tell(tabs[i]); if (focus) tabs[i].focus({ preventScroll: true }); };
 tabs.forEach((t, i) => {
-  t.onclick = () => { pick(i); track('journey_select', { option: i }); if (matchMedia('(max-width:860px)').matches) $('.j-panels').scrollIntoView({ block: 'nearest' }); };
+  t.onclick = () => { pick(i); track('journey_select', { option: i }); };
   t.onkeydown = e => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); pick((i + d + tabs.length) % tabs.length, true); } };
 });
+$$('.opts[role=group]').forEach(g => $$('button', g).forEach(b => b.onclick = () => {
+  $$('button', g).forEach(x => x.setAttribute('aria-pressed', x === b));
+  $$('p', g.nextElementSibling).forEach(p => p.classList.toggle('off', p.dataset.for !== b.dataset.v)); tell(b); track('court_explore', { kind: b.dataset.kind, item: b.dataset.v });
+}));
+
+// chapter markers follow whichever chapter crosses the middle of the screen
+const trail = $('.trail');
+if (trail) {
+  const links = $$('a', trail), all = $$('main>section');
+  const mid = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const n = +(e.target.dataset.ch ?? -1) - 2; trail.classList.toggle('dim', !e.target.dataset.ch); if (!e.target.dataset.ch) return;
+    links.forEach((a, i) => { a.classList.toggle('done', i < n); i === n ? a.setAttribute('aria-current', 'step') : a.removeAttribute('aria-current'); });
+  }), { rootMargin: '-50% 0px -50% 0px' });
+  all.forEach(s => mid.observe(s));
+}
+
+// 3D court: fetched once the page itself is ready. Without it the same chapters stand on still frames.
+const root = document.documentElement, t3d = $('#t3d');
+if (t3d && root.classList.contains('can3d')) {
+  let end = null;
+  const keep = change => { const c = $$('.ch').find(x => x.getBoundingClientRect().bottom > innerHeight * .4), y = c && c.getBoundingClientRect().top; change(); if (c && scrollY > 10) { const n = c.getBoundingClientRect().top; scrollBy({ top: n - Math.max(y, -40), behavior: 'instant' }); } };
+  const show = () => { const on = root.classList.contains('j3d'); t3d.setAttribute('aria-pressed', on); t3d.setAttribute('aria-label', t3d.dataset[on ? 'on' : 'off']); t3d.title = t3d.dataset[on ? 'on' : 'off']; };
+  const off = () => keep(() => { root.classList.remove('live', 'j3d'); end?.(); end = null; show(); });
+  const on = () => import('/journey.js').then(m => m.start({ fail: off })).then(f => { end = f || null; }).catch(off);
+  const save = v => { try { localStorage.setItem('court3d', v); } catch (e) {} };
+  t3d.hidden = false; show();
+  t3d.onclick = () => { if (root.classList.contains('j3d')) { save('0'); off(); } else { save('1'); location.reload(); } };
+  if (root.classList.contains('j3d')) { const go = () => (window.requestIdleCallback || setTimeout)(on, { timeout: 1200 }); document.readyState === 'complete' ? go() : addEventListener('load', go); }
+}
 
 // forms -> prefilled WhatsApp message
 $$('[data-wa-form]').forEach(f => {

@@ -456,6 +456,117 @@ collections:
         label: ფოტო
         widget: image
         hint: 'ამოჭრილი ფიგურა ატვირთე გამჭვირვალე PNG ფაილად: საიტი მას ფერად ფონზე დასვამს.'
+  - name: experience
+    label: პადელის გზა (მთავარი გვერდი)
+    file: content/experience.json
+    fields:
+    - name: stage_ka
+      label: გზის სახელი (ქართული)
+      widget: string
+    - name: stage_en
+      label: გზის სახელი (English)
+      widget: string
+    - name: chapters
+      label: თავები
+      widget: list
+      allow_add: false
+      allow_remove: false
+      allow_reorder: false
+      summary: '{{word_ka}}'
+      fields:
+      - name: id
+        label: ID
+        widget: hidden
+      - name: word_ka
+        label: თავის სახელი (ქართული)
+        widget: string
+      - name: word_en
+        label: თავის სახელი (English)
+        widget: string
+      - name: title_ka
+        label: სათაური (ქართული)
+        widget: string
+      - name: title_en
+        label: სათაური (English)
+        widget: string
+      - name: text_ka
+        label: ტექსტი (ქართული)
+        widget: text
+      - name: text_en
+        label: ტექსტი (English)
+        widget: text
+      - name: cta_ka
+        label: ღილაკი (ქართული)
+        widget: string
+      - name: cta_en
+        label: ღილაკი (English)
+        widget: string
+      - name: program
+        label: ვარჯიში, რომელზეც ღილაკი მიდის
+        widget: select
+        required: false
+        default: ''
+        options:
+        - label: საზოგადოების გვერდი
+          value: ''
+        - label: ინდივიდუალური ვარჯიში
+          value: individual
+        - label: ჯგუფური ვარჯიში
+          value: group
+        - label: დამწყებთა პროგრამა
+          value: beginners
+        - label: ბავშვების ვარჯიში
+          value: kids
+        - label: გამოცდილი მოთამაშის განვითარება
+          value: advanced
+        - label: მატჩისა და ტაქტიკის ანალიზი
+          value: tactics
+        - label: დისტანციური ვიდეო ანალიზი
+          value: video
+        - label: ვარჯიშის პაკეტები
+          value: packages
+      - name: article
+        label: სტატიის მისამართი (slug)
+        widget: string
+        required: false
+      - name: link_ka
+        label: სტატიის ბმულის ტექსტი (ქართული)
+        widget: string
+        required: false
+      - name: link_en
+        label: სტატიის ბმულის ტექსტი (English)
+        widget: string
+        required: false
+      - name: items
+        label: არჩევანი კორტზე
+        widget: list
+        required: false
+        allow_add: false
+        allow_remove: false
+        allow_reorder: false
+        summary: '{{label_ka}}'
+        fields:
+        - name: id
+          label: ID
+          widget: hidden
+        - name: label_ka
+          label: ღილაკი (ქართული)
+          widget: string
+        - name: label_en
+          label: ღილაკი (English)
+          widget: string
+        - name: text_ka
+          label: ტექსტი (ქართული)
+          widget: text
+        - name: text_en
+          label: ტექსტი (English)
+          widget: text
+    - name: last_word_ka
+      label: ბოლო თავის სახელი (ქართული)
+      widget: string
+    - name: last_word_en
+      label: ბოლო თავის სახელი (English)
+      widget: string
   - name: approach
     label: როგორ ვმუშაობ
     file: content/approach.json
