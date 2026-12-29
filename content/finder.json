@@ -12,25 +12,33 @@
      "label_ka": "მხოლოდ მე",
      "label_en": "Just me",
      "best": "individual",
-     "also": [
-      "beginners",
-      "advanced",
-      "tactics",
-      "video"
-     ],
+     "also": [],
      "why_ka": "მარტო მოდიხარ, ამიტომ ყველაფერს შენს თამაშზე ვარგებთ.",
      "why_en": "You're coming alone, so everything is built around your game."
     },
     {
-     "label_ka": "მე და ჩემი მეგობრები",
-     "label_en": "Me and my friends",
-     "best": "group",
-     "also": [
-      "tactics",
-      "beginners"
+     "label_ka": "ორნი ვართ",
+     "label_en": "Two of us",
+     "best": "pairs",
+     "also": [],
+     "skip": [
+      "individual",
+      "group"
      ],
+     "why_ka": "ორნი მოდიხართ, ამიტომ ერთ გუნდად თამაშს ისწავლით.",
+     "why_en": "There are two of you, so you'll learn to play as one team."
+    },
+    {
+     "label_ka": "3-4 მეგობარი",
+     "label_en": "3 or 4 friends",
+     "best": "group",
+     "also": [],
      "why_ka": "მეგობრებთან ერთად მოდიხარ, ამიტომ თამაშსაც ერთად ისწავლით.",
-     "why_en": "You're coming with friends, so you'll learn the game together."
+     "why_en": "You're coming with friends, so you'll learn the game together.",
+     "skip": [
+      "individual",
+      "pairs"
+     ]
     },
     {
      "label_ka": "ჩემი შვილი",
@@ -50,58 +58,32 @@
     {
      "label_ka": "ჯერ არ მითამაშია",
      "label_en": "Never",
-     "best": "beginners",
-     "also": [
-      "group"
-     ],
-     "skip": [
-      "advanced",
-      "tactics",
-      "video"
-     ],
+     "best": "",
+     "also": [],
      "why_ka": "ჯერ არ გითამაშია, ამიტომ ნულიდან დავიწყებთ. წინასწარი მომზადება არ გჭირდება.",
      "why_en": "You haven't played yet, so we start from zero. No preparation needed."
     },
     {
      "label_ka": "რამდენჯერმე ვითამაშე",
      "label_en": "A few times",
-     "best": "beginners",
-     "also": [
-      "individual",
-      "group"
-     ],
-     "skip": [
-      "advanced"
-     ],
+     "best": "",
+     "also": [],
      "why_ka": "რამდენჯერმე უკვე ითამაშე, ახლა საფუძვლების გამყარების დროა.",
      "why_en": "You've played a few times, so now is the time to build solid basics."
     },
     {
      "label_ka": "რეგულარულად ვთამაშობ",
      "label_en": "I play regularly",
-     "best": "individual",
-     "also": [
-      "group",
-      "tactics",
-      "advanced"
-     ],
-     "skip": [
-      "beginners"
-     ],
+     "best": "",
+     "also": [],
      "why_ka": "რეგულარულად თამაშობ, ამიტომ პირდაპირ შენს სუსტ მხარეებზე ვიმუშავებთ.",
      "why_en": "You play regularly, so we go straight to your weak spots."
     },
     {
      "label_ka": "ტურნირებზეც გამოვდივარ",
      "label_en": "I play tournaments",
-     "best": "advanced",
-     "also": [
-      "tactics",
-      "video"
-     ],
-     "skip": [
-      "beginners"
-     ],
+     "best": "",
+     "also": [],
      "why_ka": "ტურნირებზე გამოდიხარ, ამიტომ ნამდვილ სამატჩო სიტუაციებზე ვიმუშავებთ.",
      "why_en": "You play tournaments, so we work on real match situations."
     }
@@ -114,33 +96,24 @@
     {
      "label_ka": "სწორად დაწყება",
      "label_en": "To start the right way",
-     "best": "beginners",
-     "also": [
-      "individual",
-      "group"
-     ],
+     "best": "",
+     "also": [],
      "why_ka": "სწორად დაწყება გინდა, ამიტომ თავიდანვე სწორ ტექნიკას ისწავლი.",
      "why_en": "You want to start the right way, so you'll learn good technique from day one."
     },
     {
      "label_ka": "ერთი დარტყმის დახვეწა",
      "label_en": "To fix one shot",
-     "best": "individual",
-     "also": [
-      "advanced",
-      "video"
-     ],
+     "best": "",
+     "also": [],
      "why_ka": "ერთი დარტყმის დახვეწა გინდა, ამიტომ მასზე ზუსტ უკუკავშირს მიიღებ.",
      "why_en": "You want to fix one shot, so you'll get precise feedback on it."
     },
     {
      "label_ka": "მეტი მატჩის მოგება",
      "label_en": "To win more matches",
-     "best": "tactics",
-     "also": [
-      "advanced",
-      "video"
-     ],
+     "best": "",
+     "also": [],
      "why_ka": "მეტი მატჩის მოგება გინდა, ამიტომ პოზიციასა და გადაწყვეტილებებზე ვიმუშავებთ.",
      "why_en": "You want to win more matches, so we work on positioning and decisions."
     },
@@ -149,7 +122,7 @@
      "label_en": "A good time in good company",
      "best": "group",
      "also": [
-      "beginners"
+      "pairs"
      ],
      "why_ka": "კარგი დრო გინდა, აქ კი ბევრს ითამაშებ.",
      "why_en": "You want a good time, and here you'll play a lot."
@@ -176,15 +149,6 @@
      "weekly": true,
      "why_ka": "ყოველ კვირა გინდა ვარჯიში, ამიტომ პაკეტი უფრო მომგებიანია.",
      "why_en": "You want to train every week, so a package is better value."
-    },
-    {
-     "label_ka": "შორიდან, ვიდეოთი",
-     "label_en": "Remotely, by video",
-     "best": "video",
-     "also": [],
-     "final": true,
-     "why_ka": "შორიდან გინდა ვარჯიში, ამიტომ კორტზე მოსვლა არ დაგჭირდება.",
-     "why_en": "You want to train remotely, so you won't need to come to the court."
     }
    ]
   }

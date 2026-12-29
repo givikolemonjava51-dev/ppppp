@@ -111,11 +111,17 @@ collections:
     - name: unit_one_en
       label: 'წარწერა ფასთან: 1 მოთამაშე (English)'
       widget: string
+    - name: unit_two_ka
+      label: 'წარწერა ფასთან: 2 მოთამაშე (ქართული)'
+      widget: string
+    - name: unit_two_en
+      label: 'წარწერა ფასთან: 2 მოთამაშე (English)'
+      widget: string
     - name: unit_group_ka
-      label: 'წარწერა ფასთან: 2, 3 და 4 მოთამაშე (მთელ ჯგუფზე თუ ერთ ადამიანზე) (ქართული)'
+      label: 'წარწერა ფასთან: 3 და 4 მოთამაშე (მთელ ჯგუფზე თუ ერთ ადამიანზე) (ქართული)'
       widget: string
     - name: unit_group_en
-      label: 'წარწერა ფასთან: 2, 3 და 4 მოთამაშე (მთელ ჯგუფზე თუ ერთ ადამიანზე) (English)'
+      label: 'წარწერა ფასთან: 3 და 4 მოთამაშე (მთელ ჯგუფზე თუ ერთ ადამიანზე) (English)'
       widget: string
     - name: unit_month_ka
       label: 'წარწერა ფასთან: თვიური ჯგუფი (ქართული)'
@@ -197,30 +203,12 @@ collections:
         options:
         - label: ინდივიდუალური ვარჯიში
           value: individual
+        - label: ვარჯიში წყვილისთვის
+          value: pairs
         - label: ჯგუფური ვარჯიში
           value: group
-        - label: დამწყებთა პროგრამა
-          value: beginners
         - label: ბავშვების აკადემია
           value: kids
-        - label: გამოცდილი მოთამაშეებისთვის
-          value: advanced
-        - label: მატჩისა და ტაქტიკის ანალიზი
-          value: tactics
-        - label: დისტანციური ვიდეო ანალიზი
-          value: video
-        - label: პაკეტები
-          value: packages
-    - name: video
-      label: ვიდეო ანალიზი
-      widget: object
-      fields:
-      - name: gel
-        label: ფასი, ₾
-        widget: number
-        value_type: int
-        min: 0
-        required: false
   - name: programs
     label: ვარჯიშები
     file: content/programs.json
@@ -279,26 +267,24 @@ collections:
         required: false
         default: ''
         options:
-        - label: ერთი გაკვეთილის ფასი
+        - label: ინდივიდუალურის ფასი
           value: single
-        - label: ჯგუფის ფასი ერთ ადამიანზე
+        - label: წყვილის ფასი
+          value: pairs
+        - label: ჯგუფის ფასი
           value: group
-        - label: ვიდეო ანალიზის ფასი
-          value: video
-        - label: პაკეტის ფასი
-          value: package
         - label: ბავშვების აკადემიის ფასი
           value: kids
-        - label: შეთანხმებით
+        - label: ფასის გარეშე
           value: ''
   - name: services
-    label: სერვისების ოთხი კატეგორია (მთავარი გვერდი)
+    label: ვარჯიშების ქარდები (მთავარი გვერდი)
     file: content/services.json
     fields:
     - name: items
-      label: სერვისების ოთხი კატეგორია (მთავარი გვერდი)
+      label: ვარჯიშების ქარდები (მთავარი გვერდი)
       widget: list
-      label_singular: კატეგორია
+      label_singular: ქარდი
       summary: '{{title_ka}}'
       fields:
       - name: title_ka
@@ -307,14 +293,6 @@ collections:
       - name: title_en
         label: სახელი (English)
         widget: string
-      - name: note_ka
-        label: წარწერა ქარდზე (ცარიელზე საწყისი ფასი გამოჩნდება) (ქართული)
-        widget: string
-        required: false
-      - name: note_en
-        label: წარწერა ქარდზე (ცარიელზე საწყისი ფასი გამოჩნდება) (English)
-        widget: string
-        required: false
       - name: text_ka
         label: ერთი წინადადება (ქართული)
         widget: string
@@ -325,27 +303,18 @@ collections:
         label: ფოტო
         widget: image
         hint: ატვირთე დიდი ფოტო, სასურველია 1500 პიქსელზე განიერი.
-      - name: programs
-        label: ვარჯიშები ამ კატეგორიაში
+      - name: program
+        label: ვარჯიში
         widget: select
-        multiple: true
         options:
         - label: ინდივიდუალური ვარჯიში
           value: individual
+        - label: ვარჯიში წყვილისთვის
+          value: pairs
         - label: ჯგუფური ვარჯიში
           value: group
-        - label: დამწყებთა პროგრამა
-          value: beginners
         - label: ბავშვების აკადემია
           value: kids
-        - label: გამოცდილი მოთამაშეებისთვის
-          value: advanced
-        - label: მატჩისა და ტაქტიკის ანალიზი
-          value: tactics
-        - label: დისტანციური ვიდეო ანალიზი
-          value: video
-        - label: პაკეტები
-          value: packages
   - name: videos
     label: ვიდეოები
     file: content/videos.json
@@ -583,20 +552,12 @@ collections:
             value: ''
           - label: ინდივიდუალური ვარჯიში
             value: individual
+          - label: ვარჯიში წყვილისთვის
+            value: pairs
           - label: ჯგუფური ვარჯიში
             value: group
-          - label: დამწყებთა პროგრამა
-            value: beginners
           - label: ბავშვების აკადემია
             value: kids
-          - label: გამოცდილი მოთამაშეებისთვის
-            value: advanced
-          - label: მატჩისა და ტაქტიკის ანალიზი
-            value: tactics
-          - label: დისტანციური ვიდეო ანალიზი
-            value: video
-          - label: პაკეტები
-            value: packages
         - name: also
           label: ასევე შეიძლება მოერგოს
           widget: select
@@ -605,20 +566,12 @@ collections:
           options:
           - label: ინდივიდუალური ვარჯიში
             value: individual
+          - label: ვარჯიში წყვილისთვის
+            value: pairs
           - label: ჯგუფური ვარჯიში
             value: group
-          - label: დამწყებთა პროგრამა
-            value: beginners
           - label: ბავშვების აკადემია
             value: kids
-          - label: გამოცდილი მოთამაშეებისთვის
-            value: advanced
-          - label: მატჩისა და ტაქტიკის ანალიზი
-            value: tactics
-          - label: დისტანციური ვიდეო ანალიზი
-            value: video
-          - label: პაკეტები
-            value: packages
         - name: skip
           label: ამ პასუხზე არ შესთავაზო
           widget: select
@@ -627,20 +580,12 @@ collections:
           options:
           - label: ინდივიდუალური ვარჯიში
             value: individual
+          - label: ვარჯიში წყვილისთვის
+            value: pairs
           - label: ჯგუფური ვარჯიში
             value: group
-          - label: დამწყებთა პროგრამა
-            value: beginners
           - label: ბავშვების აკადემია
             value: kids
-          - label: გამოცდილი მოთამაშეებისთვის
-            value: advanced
-          - label: მატჩისა და ტაქტიკის ანალიზი
-            value: tactics
-          - label: დისტანციური ვიდეო ანალიზი
-            value: video
-          - label: პაკეტები
-            value: packages
         - name: final
           label: ამ პასუხზე ქვიზი მაშინვე აჩვენებს შედეგს
           widget: boolean
@@ -712,20 +657,12 @@ collections:
           value: ''
         - label: ინდივიდუალური ვარჯიში
           value: individual
+        - label: ვარჯიში წყვილისთვის
+          value: pairs
         - label: ჯგუფური ვარჯიში
           value: group
-        - label: დამწყებთა პროგრამა
-          value: beginners
         - label: ბავშვების აკადემია
           value: kids
-        - label: გამოცდილი მოთამაშეებისთვის
-          value: advanced
-        - label: მატჩისა და ტაქტიკის ანალიზი
-          value: tactics
-        - label: დისტანციური ვიდეო ანალიზი
-          value: video
-        - label: პაკეტები
-          value: packages
       - name: article
         label: სტატიის მისამართი (slug)
         widget: string

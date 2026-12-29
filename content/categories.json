@@ -1,11 +1,11 @@
 {"items":[
-{"id":"beginners","title_ka":"დამწყებთათვის","title_en":"Padel for beginners","program":"beginners"},
+{"id":"beginners","title_ka":"დამწყებთათვის","title_en":"Padel for beginners","program":"individual"},
 {"id":"technique","title_ka":"ტექნიკა","title_en":"Technique and tutorials","program":"individual"},
-{"id":"tactics","title_ka":"ტაქტიკა","title_en":"Tactics and strategy","program":"tactics"},
+{"id":"tactics","title_ka":"ტაქტიკა","title_en":"Tactics and strategy","program":"pairs"},
 {"id":"mistakes","title_ka":"ხშირი შეცდომები","title_en":"Common mistakes","program":"individual"},
-{"id":"rules","title_ka":"წესები","title_en":"Padel rules","program":"beginners"},
-{"id":"equipment","title_ka":"ინვენტარი","title_en":"Equipment and rackets","program":"beginners"},
-{"id":"analysis","title_ka":"მატჩის ანალიზი","title_en":"Match analysis","program":"video"},
-{"id":"training","title_ka":"ვარჯიშის რჩევები","title_en":"Training tips","program":"packages"},
+{"id":"rules","title_ka":"წესები","title_en":"Padel rules","program":"individual"},
+{"id":"equipment","title_ka":"ინვენტარი","title_en":"Equipment and rackets","program":"individual"},
+{"id":"analysis","title_ka":"მატჩის ანალიზი","title_en":"Match analysis","program":"individual"},
+{"id":"training","title_ka":"ვარჯიშის რჩევები","title_en":"Training tips","program":"individual"},
 {"id":"culture","title_ka":"პადელის კულტურა","title_en":"Padel culture","program":"group"}
 ]}
