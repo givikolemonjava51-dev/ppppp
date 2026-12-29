@@ -1,0 +1,164 @@
+{
+ "title_ka": "რომელი ვარჯიში გჭირდება?",
+ "title_en": "Which training fits you?",
+ "text_ka": "ოთხი მოკლე კითხვა და გეტყვი, საიდან დაიწყო.",
+ "text_en": "Four short questions and I'll tell you where to start.",
+ "items": [
+  {
+   "q_ka": "ვინ ივარჯიშებს?",
+   "q_en": "Who is it for?",
+   "options": [
+    {
+     "label_ka": "მხოლოდ მე",
+     "label_en": "Just me",
+     "best": "individual",
+     "also": [
+      "beginners",
+      "advanced",
+      "tactics",
+      "video"
+     ]
+    },
+    {
+     "label_ka": "მე და ჩემი მეგობრები",
+     "label_en": "Me and my friends",
+     "best": "group",
+     "also": [
+      "tactics",
+      "beginners"
+     ]
+    },
+    {
+     "label_ka": "ჩემი შვილი",
+     "label_en": "My child",
+     "best": "kids",
+     "also": [],
+     "final": true
+    }
+   ]
+  },
+  {
+   "q_ka": "როგორია შენი გამოცდილება?",
+   "q_en": "How much have you played?",
+   "options": [
+    {
+     "label_ka": "ჯერ არ მითამაშია",
+     "label_en": "Never",
+     "best": "beginners",
+     "also": [
+      "group"
+     ],
+     "skip": [
+      "advanced",
+      "tactics",
+      "video"
+     ]
+    },
+    {
+     "label_ka": "რამდენჯერმე ვითამაშე",
+     "label_en": "A few times",
+     "best": "beginners",
+     "also": [
+      "individual",
+      "group"
+     ],
+     "skip": [
+      "advanced"
+     ]
+    },
+    {
+     "label_ka": "რეგულარულად ვთამაშობ",
+     "label_en": "I play regularly",
+     "best": "individual",
+     "also": [
+      "group",
+      "tactics",
+      "advanced"
+     ],
+     "skip": [
+      "beginners"
+     ]
+    },
+    {
+     "label_ka": "ტურნირებზეც გამოვდივარ",
+     "label_en": "I play tournaments",
+     "best": "advanced",
+     "also": [
+      "tactics",
+      "video"
+     ],
+     "skip": [
+      "beginners"
+     ]
+    }
+   ]
+  },
+  {
+   "q_ka": "რა გინდა ყველაზე მეტად?",
+   "q_en": "What do you want most?",
+   "options": [
+    {
+     "label_ka": "სწორად დაწყება",
+     "label_en": "To start the right way",
+     "best": "beginners",
+     "also": [
+      "individual",
+      "group"
+     ]
+    },
+    {
+     "label_ka": "ერთი დარტყმის დახვეწა",
+     "label_en": "To fix one shot",
+     "best": "individual",
+     "also": [
+      "advanced",
+      "video"
+     ]
+    },
+    {
+     "label_ka": "მეტი მატჩის მოგება",
+     "label_en": "To win more matches",
+     "best": "tactics",
+     "also": [
+      "advanced",
+      "video"
+     ]
+    },
+    {
+     "label_ka": "კარგი დრო კარგ კომპანიაში",
+     "label_en": "A good time in good company",
+     "best": "group",
+     "also": [
+      "beginners"
+     ]
+    }
+   ]
+  },
+  {
+   "q_ka": "როგორ გირჩევნია ვარჯიში?",
+   "q_en": "How would you like to train?",
+   "options": [
+    {
+     "label_ka": "ჯერ ერთხელ ვცდი",
+     "label_en": "Try it once first",
+     "best": "",
+     "also": []
+    },
+    {
+     "label_ka": "ყოველ კვირა",
+     "label_en": "Every week",
+     "best": "",
+     "also": [],
+     "weekly": true
+    },
+    {
+     "label_ka": "შორიდან, ვიდეოთი",
+     "label_en": "Remotely, by video",
+     "best": "video",
+     "also": [],
+     "final": true
+    }
+   ]
+  }
+ ]
+}

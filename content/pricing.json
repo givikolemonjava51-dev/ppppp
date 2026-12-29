@@ -1,10 +1,64 @@
 {
- "discount_short":10,"discount_long":15,
- "single":[{"players":1,"gel":null,"usd":70},{"players":2,"gel":null,"usd":90},{"players":3,"gel":null,"usd":120},{"players":4,"gel":null,"usd":160}],
- "video":{"gel":null,"usd":45},
- "monthly":[
-  {"gel":null,"usd":null,"title_ka":"კვირაში ერთხელ","title_en":"Once a week","text_ka":"მშვიდი ტემპი: სტაბილურად ვითარდები და ფორმას ინარჩუნებ.","text_en":"A calm pace: you keep improving and stay in shape."},
-  {"gel":null,"usd":null,"title_ka":"კვირაში ორჯერ","title_en":"Twice a week","text_ka":"ერთი ვარჯიში ტექნიკისთვის, მეორე თამაშისთვის.","text_en":"One session for technique, one for the game."},
-  {"gel":null,"usd":null,"title_ka":"კვირაში სამჯერ","title_en":"Three times a week","text_ka":"მათთვის, ვინც ტურნირისთვის ემზადება.","text_en":"For players preparing to compete."}
- ]
+ "day_hours": "8:00-18:00",
+ "eve_hours": "18:00-24:00",
+ "pack_lessons": 8,
+ "single": [
+  {
+   "players": 1,
+   "day": 130,
+   "eve": 150,
+   "pack_day": 880,
+   "pack_eve": 1040
+  },
+  {
+   "players": 2,
+   "day": 180,
+   "eve": 200,
+   "pack_day": 1280,
+   "pack_eve": 1440
+  },
+  {
+   "players": 3,
+   "day": 240,
+   "eve": 240,
+   "pack_day": 1760,
+   "pack_eve": 1760
+  },
+  {
+   "players": 4,
+   "day": 320,
+   "eve": 320,
+   "pack_day": 2400,
+   "pack_eve": 2400
+  }
+ ],
+ "monthly": [
+  {
+   "gel": 400,
+   "title_ka": "ჯგუფური ვარჯიში",
+   "title_en": "Group training",
+   "text_ka": "4 მოთამაშე ჯგუფში. 8 გაკვეთილი, თითო 1 საათი.",
+   "text_en": "4 players in the group. 8 lessons, 1 hour each.",
+   "program": "group"
+  },
+  {
+   "gel": 320,
+   "title_ka": "ბავშვების აკადემია, ოთხეული",
+   "title_en": "Children's academy, group of 4",
+   "text_ka": "4 მოსწავლე ჯგუფში, დღის საათებში. 8 გაკვეთილი.",
+   "text_en": "4 students in the group, daytime. 8 lessons.",
+   "program": "kids"
+  },
+  {
+   "gel": 640,
+   "title_ka": "ბავშვების აკადემია, წყვილი",
+   "title_en": "Children's academy, group of 2",
+   "text_ka": "2 მოსწავლე ჯგუფში. 8 გაკვეთილი.",
+   "text_en": "2 students in the group. 8 lessons.",
+   "program": "kids"
+  }
+ ],
+ "video": {
+  "gel": null
+ }
 }

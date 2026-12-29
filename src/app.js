@@ -11,56 +11,75 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.conta
 
 // reveal
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
-$$('[data-reveal]').forEach(el => io.observe(el));
+$$('[data-reveal],[data-mask]').forEach(el => io.observe(el));
+
+// the picture you click becomes the picture of the next page (cross-document view transition)
+document.addEventListener('click', e => { const a = e.target.closest('.ix,.lead-a'), p = a && $('.ph', a); if (p && !e.metaKey && !e.ctrlKey) { $$('.shot').forEach(x => x.classList.remove('shot')); p.classList.add('shot'); } });
 
 // WhatsApp clicks as conversions
 document.addEventListener('click', e => { const a = e.target.closest('a[href^="https://wa.me"]'); if (a) track('whatsapp_click', { page: location.pathname }); });
 
-// buttons that change what the court shows (they swap the text on their own if the 3D court is off)
-const tell = b => document.dispatchEvent(new CustomEvent('court:pick', { detail: { kind: b.dataset.kind, v: b.dataset.v } }));
+// header: out of the way going down, back as soon as you go up
+const bar = $('.nav'); let y0 = scrollY;
+addEventListener('scroll', () => { const y = scrollY; bar.classList.toggle('top', y < 40); if (Math.abs(y - y0) > 6) { bar.classList.toggle('away', y > y0 && y > 300 && !nav.classList.contains('open') && !bar.contains(document.activeElement?.matches(':focus-visible') ? document.activeElement : null)); y0 = y; } }, { passive: true });
+bar.classList.toggle('top', scrollY < 40);
 
-// journey finder
-const tabs = $$('.j-tabs button');
-const pick = (i, focus) => { tabs.forEach((t, n) => { t.setAttribute('aria-selected', n === i); t.tabIndex = n === i ? 0 : -1; $('#jp' + n).classList.toggle('off', n !== i); }); tell(tabs[i]); if (focus) tabs[i].focus({ preventScroll: true }); };
-tabs.forEach((t, i) => {
-  t.onclick = () => { pick(i); track('journey_select', { option: i }); };
-  t.onkeydown = e => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); pick((i + d + tabs.length) % tabs.length, true); } };
-});
+// buttons that change what the court shows (they swap the text on their own if the 3D court is off)
 $$('.opts[role=group]').forEach(g => $$('button', g).forEach(b => b.onclick = () => {
   $$('button', g).forEach(x => x.setAttribute('aria-pressed', x === b));
-  $$('p', g.nextElementSibling).forEach(p => p.classList.toggle('off', p.dataset.for !== b.dataset.v)); tell(b); track('court_explore', { kind: b.dataset.kind, item: b.dataset.v });
+  $$('p', g.nextElementSibling).forEach(p => p.classList.toggle('off', p.dataset.for !== b.dataset.v));
+  document.dispatchEvent(new CustomEvent('court:pick', { detail: { kind: b.dataset.kind, v: b.dataset.v } })); track('court_explore', { kind: b.dataset.kind, item: b.dataset.v });
 }));
 
-// chapter markers follow whichever chapter crosses the middle of the screen
-const trail = $('.trail');
-if (trail) {
-  const links = $$('a', trail), all = $$('main>section');
-  const mid = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return;
-    const n = +(e.target.dataset.ch ?? -1) - 2; trail.classList.toggle('dim', !e.target.dataset.ch); if (!e.target.dataset.ch) return;
-    links.forEach((a, i) => { a.classList.toggle('done', i < n); i === n ? a.setAttribute('aria-current', 'step') : a.removeAttribute('aria-current'); });
-  }), { rootMargin: '-50% 0px -50% 0px' });
-  all.forEach(s => mid.observe(s));
-}
-
-// 3D court: fetched once the page itself is ready. Without it the same chapters stand on still frames.
+// 3D court: fetched when the visitor is about to reach it. Without it the same chapters stand on still frames.
 const root = document.documentElement, t3d = $('#t3d');
 if (t3d && root.classList.contains('can3d')) {
-  let end = null;
-  const keep = change => { const c = $$('.ch').find(x => x.getBoundingClientRect().bottom > innerHeight * .4), y = c && c.getBoundingClientRect().top; change(); if (c && scrollY > 10) { const n = c.getBoundingClientRect().top; scrollBy({ top: n - Math.max(y, -40), behavior: 'instant' }); } };
-  const show = () => { const on = root.classList.contains('j3d'); t3d.setAttribute('aria-pressed', on); t3d.setAttribute('aria-label', t3d.dataset[on ? 'on' : 'off']); t3d.title = t3d.dataset[on ? 'on' : 'off']; };
+  let end = null; const box = $('.court');
+  const keep = change => { const c = $$('main>:not(.court),.ch').find(x => x.getBoundingClientRect().bottom > innerHeight * .4), y = c && c.getBoundingClientRect().top; change(); if (c && scrollY > 10) scrollBy({ top: c.getBoundingClientRect().top - y, behavior: 'instant' }); document.dispatchEvent(new Event('layout')); };
+  const show = () => { const on = root.classList.contains('j3d'); t3d.setAttribute('aria-pressed', on); t3d.setAttribute('aria-label', '3D: ' + t3d.dataset[on ? 'on' : 'off']); t3d.title = t3d.dataset[on ? 'on' : 'off']; };
   const off = () => keep(() => { root.classList.remove('live', 'j3d'); end?.(); end = null; show(); });
-  const on = () => import('/journey.js').then(m => m.start({ fail: off })).then(f => { end = f || null; }).catch(off);
+  const on = () => { const w = new IntersectionObserver(es => { if (!es.some(e => e.isIntersecting)) return; w.disconnect(); import('/journey.js').then(m => { end = m.start({ fail: off }) || null; }).catch(off); }, { rootMargin: '150% 0px' }); w.observe(box); };
   const save = v => { try { localStorage.setItem('court3d', v); } catch (e) {} };
   t3d.hidden = false; show();
-  t3d.onclick = () => { if (root.classList.contains('j3d')) { save('0'); off(); } else { save('1'); location.reload(); } };
-  if (root.classList.contains('j3d')) { const go = () => (window.requestIdleCallback || setTimeout)(on, { timeout: 1200 }); document.readyState === 'complete' ? go() : addEventListener('load', go); }
+  t3d.onclick = () => { if (root.classList.contains('j3d')) { save('0'); off(); } else { save('1'); keep(() => { root.classList.add('j3d'); show(); }); on(); } };
+  if (root.classList.contains('j3d')) on();
+}
+
+// training finder: four questions, one recommendation
+const fq = $('#fq');
+if (fq) {
+  const d = JSON.parse(fq.dataset.finder); let picks = [];
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  const link = (cls, href, text) => { const a = el('a', cls, text); a.href = href; return a; };
+  const swap = (nodes, focus) => { const n = el('div', 'f-s'); n.append(...nodes); fq.replaceChildren(n); if (focus) { const h = $('h3', n); h.tabIndex = -1; h.focus({ preventScroll: true }); const r = fq.getBoundingClientRect(); if (r.top < 60 || r.top > innerHeight * .6) scrollTo({ top: scrollY + r.top - 110, behavior: 'instant' }); } };
+  const nav2 = () => { const b = el('button', 'f-back', d.back); b.type = 'button'; b.onclick = () => { picks.pop(); ask(true); }; return b; };
+  const ask = focus => {
+    const i = picks.length, x = d.items[i], n = el('p', 'f-n', `${i + 1} / ${d.items.length}`), ul = el('div', 'f-o');
+    x.o.forEach(o => { const b = el('button', '', o.l); b.type = 'button'; b.onclick = () => { picks.push(o); track('finder_answer', { step: i + 1, answer: o.l }); o.f || picks.length === d.items.length ? result() : ask(true); }; ul.append(b); });
+    swap([n, el('h3', '', x.q), ul, ...(i ? [nav2()] : [])], focus);
+  };
+  const result = () => {
+    const pts = {}, no = picks.flatMap(o => o.n || []); picks.forEach((o, i) => { if (o.b) pts[o.b] = (pts[o.b] || 0) + (o.f ? 99 : [2, 3, 5][i]); // the goal counts most
+      o.a.forEach(k => { pts[k] = (pts[k] || 0) + 1; }); });
+    const [a, b] = Object.keys(pts).filter(k => d.p[k] && (pts[k] > 90 || !no.includes(k))).sort((x, y) => pts[y] - pts[x]), p = d.p[a], level = picks[1] ? '&level=' + d.items[1].o.indexOf(picks[1]) : '';
+    track('finder_result', { program: a });
+    const pic = el('div', 'ph f-p'), im = el('img'); im.src = p.i; im.alt = ''; pic.append(im);
+    const t = el('div', 'f-r'), row = el('div', 'row'); // one tap: WhatsApp opens with the answers already written
+    const msg = [d.hello + p.t, picks[1] && `${d.exp}: ${picks[1].l}`, picks[2] && `${d.goal}: ${picks[2].l}`].filter(Boolean).join('\n'), go = link('btn lime', wa(msg), d.book + ' · WhatsApp'); go.target = '_blank'; go.rel = 'noopener';
+    row.append(go, link('more', `${d.contact}?program=${a}${level}`, d.form), link('more', `${d.coaching}#${a}`, d.more));
+    t.append(el('p', 'f-n', d.yours), el('h3', '', p.t), el('p', 'big', p.s), el('p', 'price', p.$), row);
+    if (picks.some(o => o.w)) { const w = el('p', 'f-w', d.wk + ' '); w.append(link('', d.wkH, d.wkA)); t.append(w); }
+    if (b && !picks.some(o => o.f)) { const w = el('p', 'f-w', d.or + ': '); w.append(link('', `${d.coaching}#${b}`, d.p[b].t)); t.append(w); }
+    const again = el('button', 'f-back', d.again); again.type = 'button'; again.onclick = () => { picks = []; ask(true); }; t.append(again);
+    swap([pic, t], true);
+  };
+  ask();
 }
 
 // forms -> prefilled WhatsApp message
 $$('[data-wa-form]').forEach(f => {
   const q = new URLSearchParams(location.search);
-  $$('[data-param]', f).forEach(s => { const o = [...s.options].find(o => o.dataset.id === q.get(s.dataset.param)); if (o) o.selected = true; });
+  $$('[data-param]', f).forEach(s => { const o = [...s.options].find(o => o.dataset.id === q.get(s.dataset.param)); if (o) { o.selected = true; const x = s.closest('details'); if (x) x.open = true; } });
   f.onsubmit = e => {
     e.preventDefault();
     const d = new FormData(f), lines = [...new Set(d.keys())].map(k => [k.replace(/[?:]$/, ''), d.getAll(k).filter(Boolean).join(', ')]).filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`);
@@ -73,7 +92,7 @@ $$('[data-wa-form]').forEach(f => {
 // hub search and filter
 const grid = $('#grid');
 if (grid) {
-  const input = $('#q'), chips = $$('.chips button'), cards = $$('.card', grid);
+  const input = $('#q'), chips = $$('.chips button'), cards = $$('.ix', grid);
   let cat = new URLSearchParams(location.search).get('c') || '';
   if (!chips.some(c => c.dataset.f === cat)) cat = '';
   const run = () => {
@@ -110,15 +129,3 @@ if (quiz) {
   $('button', quiz).onclick = start;
 }
 
-// package calculator
-const calc = $('#calc');
-if (calc) {
-  const c = JSON.parse(calc.dataset.calc), out = k => $(`[data-o=${k}]`, calc), money = n => c.c === '₾' ? `${Math.round(n)} ₾` : `$${Math.round(n)}`; let days = 4;
-  const run = () => {
-    const n = +$('[name=n]:checked', calc).value, h = +$('[name=h]:checked', calc).value, full = c.p.find(p => p[0] === n)[1] * days * h, total = Math.round(full * (1 - (days > 3 ? c.b : c.a) / 100));
-    $('output', calc).textContent = days; out('t').textContent = money(total); out('w').textContent = money(full); out('s').textContent = money(full - total);
-    out('b').href = wa(`${c.hello}\n\n${c.l[0]}: ${n}\n${c.l[1]}: ${days}\n${c.l[2]}: ${h}\n${c.l[3]}: ${money(total)}`);
-  };
-  $$('[data-d]', calc).forEach(b => b.onclick = () => { days = Math.min(21, Math.max(2, days + +b.dataset.d)); run(); });
-  calc.onchange = run; run();
-}

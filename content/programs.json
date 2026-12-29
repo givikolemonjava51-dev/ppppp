@@ -1,10 +1,172 @@
-{"items":[
-{"id": "individual", "photo": "/img/cut/hit.webp", "price": "single", "title_ka": "ინდივიდუალური ვარჯიში", "title_en": "Individual lessons", "short_ka": "ერთი მოთამაშე, ერთი მწვრთნელი, შენზე მორგებული გეგმა.", "short_en": "One player, one coach, a plan built around you.", "text_ka": "მთელი საათი მხოლოდ შენს თამაშს ეთმობა. ყველაზე მოკლე გზაა, თუ კონკრეტული დარტყმის გასწორება ან ნულიდან სწრაფად დაწყება გინდა.", "text_en": "The whole hour goes to your game. It's the shortest route if you want to fix a particular shot or get started quickly.", "benefits_ka": ["უკუკავშირი ყოველ დარტყმაზე", "მოქნილი დრო, დღისით თუ საღამოს", "კორტი, ჩოგანი და ბურთები ფასში შედის"], "benefits_en": ["Feedback on every shot", "Flexible times, day or evening", "Court, racket and balls included"]},
-{"id": "group", "photo": "/img/cut/explain.webp", "price": "group", "title_ka": "ჯგუფური ვარჯიში", "title_en": "Group lessons", "short_ka": "2-4 მოთამაშე. ისწავლე მეგობრებთან ერთად.", "short_en": "2 to 4 players. Learn together with friends.", "text_ka": "პადელი წყვილების თამაშია და ჯგუფში ეს მალევე იგრძნობა. მოდი მეგობრებთან, წყვილთან ან გუნდთან ერთად, გამოცდილება საჭირო არ არის.", "text_en": "Padel is a doubles game and a group shows you that quickly. Come with friends, your partner or your team. No experience needed.", "benefits_ka": ["2-დან 4 მოთამაშემდე", "ერთ ადამიანზე ნაკლები ფასი", "ბევრი თამაში და კომუნიკაცია"], "benefits_en": ["2 to 4 players", "Lower price per person", "Plenty of play and communication"]},
-{"id": "beginners", "photo": "/img/cut/grip.webp", "price": "", "title_ka": "დამწყებთა პროგრამა", "title_en": "Beginner program", "short_ka": "ჩოგნის დაჭერიდან პირველ ნამდვილ თამაშამდე.", "short_en": "From holding the racket to your first real game.", "text_ka": "ეტაპობრივად გავივლით საფუძვლებს: მოჭერა, მზადყოფნის პოზიცია, დარტყმები, მოწოდება, მინასთან თამაში და წესები.", "text_en": "We go through the basics step by step: grip, ready position, groundstrokes, serve, playing off the glass and the rules.", "benefits_ka": ["ნულიდან, წინასწარი მომზადების გარეშე", "წესები თამაშისას ისწავლება", "ბოლოს თავად ითამაშებ ქულებზე"], "benefits_en": ["Starts from zero", "You learn the rules while playing", "You finish able to play for points"]},
-{"id": "kids", "photo": "/img/cut/basket.webp", "price": "", "title_ka": "ბავშვების ვარჯიში", "title_en": "Children's coaching", "short_ka": "5 წლიდან. მოძრაობა, კოორდინაცია და ბევრი თამაში.", "short_en": "From age 5. Movement, coordination and lots of play.", "text_ka": "ბავშვებისთვის პადელი ჯერ თამაშია, მერე ტექნიკა. ვარჯიში მათ ასაკსა და ენერგიაზეა მორგებული.", "text_en": "For children padel is a game first and technique second. Sessions are shaped around their age and energy.", "benefits_ka": ["5 წლის ასაკიდან", "მოკლე, მრავალფეროვანი სავარჯიშოები", "ინვენტარი ადგილზეა"], "benefits_en": ["From age 5", "Short, varied drills", "Equipment provided"]},
-{"id": "advanced", "photo": "/img/cut/backhand.webp", "price": "", "title_ka": "გამოცდილი მოთამაშის განვითარება", "title_en": "Advanced player development", "short_ka": "ბანდეხა, ვიბორა, მინა და გადაწყვეტილების სიჩქარე.", "short_en": "Bandeja, víbora, glass play and faster decisions.", "text_ka": "უკვე თამაშობ და გინდა, რომ შემდეგ დონეზე გადახვიდე. ვმუშაობთ იმ დარტყმებსა და გადაწყვეტილებებზე, რომლებიც მჭიდრო მატჩს წყვეტს.", "text_en": "You already play and want the next level. We work on the shots and decisions that settle close matches.", "benefits_ka": ["თავს ზემოთ დარტყმები", "პოზიცია და გადასვლა ბადესთან", "ვარჯიში მაღალ ტემპში"], "benefits_en": ["Overheads", "Positioning and moving to the net", "Training at match pace"]},
-{"id": "tactics", "photo": "/img/cut/smash.webp", "price": "", "title_ka": "მატჩისა და ტაქტიკის ანალიზი", "title_en": "Match and tactical analysis", "short_ka": "გაიგე, რატომ იგებ ან აგებ ქულას.", "short_en": "Understand why you win or lose the point.", "text_ka": "ვარჩევთ შენს თამაშს: სად დგახარ, როდის უტევ, როგორ მოძრაობ პარტნიორთან ერთად. შემდეგ იმავე სიტუაციებს კორტზე ვიმეორებთ.", "text_en": "We break down your game: where you stand, when you attack, how you move with your partner. Then we replay those situations on court.", "benefits_ka": ["კონკრეტული სიტუაციების გარჩევა", "წყვილის კოორდინაცია", "მკაფიო გეგმა შემდეგი მატჩისთვის"], "benefits_en": ["Real situations, taken apart", "Coordination as a pair", "A clear plan for your next match"]},
-{"id": "video", "photo": "/img/cut/watch.webp", "price": "video", "title_ka": "დისტანციური ვიდეო ანალიზი", "title_en": "Remote video analysis", "short_ka": "გამომიგზავნე ვიდეო, მიიღე გარჩევა 48 საათში.", "short_en": "Send me a video, get a breakdown within 48 hours.", "text_ka": "კორტზე ერთად ყოფნა საჭირო არ არის. გამომიგზავნე ვარჯიშის ან მატჩის ჩანაწერი და მიიღე წერილობითი რჩევები.", "text_en": "No need to be on court together. Send a clip of a drill or a match and get written advice.", "benefits_ka": ["კადრ-კადრად გარჩევა", "წერილობითი, კონკრეტული რჩევები", "მზადაა 48 საათში"], "benefits_en": ["Frame-by-frame breakdown", "Specific written advice", "Ready within 48 hours"]},
-{"id": "packages", "photo": "/img/cut/racket.webp", "price": "package", "title_ka": "ვარჯიშის პაკეტები", "title_en": "Training packages", "short_ka": "რეგულარული ვარჯიში უკეთეს ფასად.", "short_en": "Regular training at a better price.", "text_ka": "შედეგი რეგულარობას მოაქვს. აირჩიე სიხშირე და ჯგუფის ზომა, პაკეტში ერთი გაკვეთილი უფრო იაფი გამოდის.", "text_en": "Progress comes from regular practice. Choose how often and with how many people. Each lesson costs less inside a package.", "benefits_ka": ["10-15% ფასდაკლება რამდენიმე დღეზე", "შენზე მორგებული განრიგი", "1-დან 4 მოთამაშემდე"], "benefits_en": ["10 to 15% off for several days", "A schedule that suits you", "1 to 4 players"]}
-]}
+{
+ "items": [
+  {
+   "id": "individual",
+   "photo": "/img/ph/side.webp",
+   "price": "single",
+   "title_ka": "ინდივიდუალური ვარჯიში",
+   "title_en": "Individual lessons",
+   "short_ka": "ერთი მოთამაშე, ერთი მწვრთნელი, შენზე მორგებული გეგმა.",
+   "short_en": "One player, one coach, a plan built around you.",
+   "text_ka": "მთელი საათი მხოლოდ შენს თამაშს ეთმობა. ყველაზე მოკლე გზაა, თუ კონკრეტული დარტყმის გასწორება ან ნულიდან სწრაფად დაწყება გინდა.",
+   "text_en": "The whole hour goes to your game. It's the shortest route if you want to fix a particular shot or get started quickly.",
+   "benefits_ka": [
+    "უკუკავშირი ყოველ დარტყმაზე",
+    "მოქნილი დრო, დღისით თუ საღამოს",
+    "კორტი, ჩოგანი და ბურთები ფასში შედის"
+   ],
+   "benefits_en": [
+    "Feedback on every shot",
+    "Flexible times, day or evening",
+    "Court, racket and balls included"
+   ]
+  },
+  {
+   "id": "group",
+   "photo": "/img/ph/group.webp",
+   "price": "group",
+   "title_ka": "ჯგუფური ვარჯიში",
+   "title_en": "Group lessons",
+   "short_ka": "2-4 მოთამაშე. ისწავლე მეგობრებთან ერთად.",
+   "short_en": "2 to 4 players. Learn together with friends.",
+   "text_ka": "პადელი წყვილების თამაშია და ჯგუფში ეს მალევე იგრძნობა. მოდი მეგობრებთან, წყვილთან ან გუნდთან ერთად, გამოცდილება საჭირო არ არის.",
+   "text_en": "Padel is a doubles game and a group shows you that quickly. Come with friends, your partner or your team. No experience needed.",
+   "benefits_ka": [
+    "2-დან 4 მოთამაშემდე",
+    "ერთ ადამიანზე ნაკლები ფასი",
+    "ბევრი თამაში და კომუნიკაცია"
+   ],
+   "benefits_en": [
+    "2 to 4 players",
+    "Lower price per person",
+    "Plenty of play and communication"
+   ]
+  },
+  {
+   "id": "beginners",
+   "photo": "/img/ph/stretch.webp",
+   "price": "",
+   "title_ka": "დამწყებთა პროგრამა",
+   "title_en": "Beginner program",
+   "short_ka": "ჩოგნის დაჭერიდან პირველ ნამდვილ თამაშამდე.",
+   "short_en": "From holding the racket to your first real game.",
+   "text_ka": "ეტაპობრივად გავივლით საფუძვლებს: მოჭერა, მზადყოფნის პოზიცია, დარტყმები, მოწოდება, მინასთან თამაში და წესები.",
+   "text_en": "We go through the basics step by step: grip, ready position, groundstrokes, serve, playing off the glass and the rules.",
+   "benefits_ka": [
+    "ნულიდან, წინასწარი მომზადების გარეშე",
+    "წესები თამაშისას ისწავლება",
+    "ბოლოს თავად ითამაშებ ქულებზე"
+   ],
+   "benefits_en": [
+    "Starts from zero",
+    "You learn the rules while playing",
+    "You finish able to play for points"
+   ]
+  },
+  {
+   "id": "kids",
+   "photo": "/img/ph/basket.webp",
+   "price": "kids",
+   "title_ka": "ბავშვების აკადემია",
+   "title_en": "Children's academy",
+   "short_ka": "5 წლიდან. მოძრაობა, კოორდინაცია და ბევრი თამაში.",
+   "short_en": "From age 5. Movement, coordination and lots of play.",
+   "text_ka": "ბავშვებისთვის პადელი ჯერ თამაშია, მერე ტექნიკა. ვარჯიში მათ ასაკსა და ენერგიაზეა მორგებული.",
+   "text_en": "For children padel is a game first and technique second. Sessions are shaped around their age and energy.",
+   "benefits_ka": [
+    "5 წლის ასაკიდან",
+    "ჯგუფში 2 ან 4 ბავშვი",
+    "თვეში 8 გაკვეთილი"
+   ],
+   "benefits_en": [
+    "From age 5",
+    "Groups of 2 or 4 children",
+    "8 lessons a month"
+   ]
+  },
+  {
+   "id": "advanced",
+   "photo": "/img/ph/reach.webp",
+   "price": "",
+   "title_ka": "გამოცდილი მოთამაშის განვითარება",
+   "title_en": "Advanced player development",
+   "short_ka": "ბანდეხა, ვიბორა, მინა და გადაწყვეტილების სიჩქარე.",
+   "short_en": "Bandeja, víbora, glass play and faster decisions.",
+   "text_ka": "უკვე თამაშობ და გინდა, რომ შემდეგ დონეზე გადახვიდე. ვმუშაობთ იმ დარტყმებსა და გადაწყვეტილებებზე, რომლებიც მჭიდრო მატჩს წყვეტს.",
+   "text_en": "You already play and want the next level. We work on the shots and decisions that settle close matches.",
+   "benefits_ka": [
+    "თავს ზემოთ დარტყმები",
+    "პოზიცია და გადასვლა ბადესთან",
+    "ვარჯიში მაღალ ტემპში"
+   ],
+   "benefits_en": [
+    "Overheads",
+    "Positioning and moving to the net",
+    "Training at match pace"
+   ]
+  },
+  {
+   "id": "tactics",
+   "photo": "/img/ph/night.webp",
+   "price": "",
+   "title_ka": "მატჩისა და ტაქტიკის ანალიზი",
+   "title_en": "Match and tactical analysis",
+   "short_ka": "გაიგე, რატომ იგებ ან აგებ ქულას.",
+   "short_en": "Understand why you win or lose the point.",
+   "text_ka": "ვარჩევთ შენს თამაშს: სად დგახარ, როდის უტევ, როგორ მოძრაობ პარტნიორთან ერთად. შემდეგ იმავე სიტუაციებს კორტზე ვიმეორებთ.",
+   "text_en": "We break down your game: where you stand, when you attack, how you move with your partner. Then we replay those situations on court.",
+   "benefits_ka": [
+    "კონკრეტული სიტუაციების გარჩევა",
+    "წყვილის კოორდინაცია",
+    "მკაფიო გეგმა შემდეგი მატჩისთვის"
+   ],
+   "benefits_en": [
+    "Real situations, taken apart",
+    "Coordination as a pair",
+    "A clear plan for your next match"
+   ]
+  },
+  {
+   "id": "video",
+   "photo": "/img/ph/watch.webp",
+   "price": "video",
+   "title_ka": "დისტანციური ვიდეო ანალიზი",
+   "title_en": "Remote video analysis",
+   "short_ka": "გამომიგზავნე ვიდეო, მიიღე გარჩევა 48 საათში.",
+   "short_en": "Send me a video, get a breakdown within 48 hours.",
+   "text_ka": "კორტზე ერთად ყოფნა საჭირო არ არის. გამომიგზავნე ვარჯიშის ან მატჩის ჩანაწერი და მიიღე წერილობითი რჩევები.",
+   "text_en": "No need to be on court together. Send a clip of a drill or a match and get written advice.",
+   "benefits_ka": [
+    "კადრ-კადრად გარჩევა",
+    "წერილობითი, კონკრეტული რჩევები",
+    "მზადაა 48 საათში"
+   ],
+   "benefits_en": [
+    "Frame-by-frame breakdown",
+    "Specific written advice",
+    "Ready within 48 hours"
+   ]
+  },
+  {
+   "id": "packages",
+   "photo": "/img/ph/rackets.webp",
+   "price": "package",
+   "title_ka": "ვარჯიშის პაკეტები",
+   "title_en": "Training packages",
+   "short_ka": "რეგულარული ვარჯიში უკეთეს ფასად.",
+   "short_en": "Regular training at a better price.",
+   "text_ka": "შედეგი რეგულარობას მოაქვს. პაკეტში 8 ვარჯიშია და თითო უფრო იაფი გამოდის.",
+   "text_en": "Progress comes from regular practice. A package holds 8 lessons and each one costs less.",
+   "benefits_ka": [
+    "8 ვარჯიში ერთ პაკეტში",
+    "შენზე მორგებული განრიგი",
+    "1-დან 4 მოთამაშემდე"
+   ],
+   "benefits_en": [
+    "8 lessons in one package",
+    "A schedule that suits you",
+    "1 to 4 players"
+   ]
+  }
+ ]
+}

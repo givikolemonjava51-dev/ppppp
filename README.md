@@ -9,5 +9,5 @@ Static site in Georgian (`/`) and English (`/en`), built from JSON content.
 
 `npm install && npm run build` writes the site to `dist/`.
 
-Prices: set `gel` in `content/pricing.json` and GEL becomes the main price. Until then the USD price is shown.
+Prices: `content/pricing.json`, all in GEL (day and evening, 8-lesson packages, monthly groups). Every page reads them from there.
 Never add invented prices or testimonials.

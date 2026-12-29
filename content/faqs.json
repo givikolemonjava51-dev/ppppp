@@ -1,12 +1,74 @@
-{"items":[
-{"page":"home","q_ka":"საჭიროა პადელის გამოცდილება?","q_en":"Do I need padel experience?","a_ka":"არა. სრულიად დამწყებიც მოდის და პირველივე გაკვეთილზე თამაშობს.","a_en":"No. Complete beginners are welcome and play in their very first lesson."},
-{"page":"home","q_ka":"უნდა მოვიტანო ჩოგანი?","q_en":"Do I need to bring a racket?","a_ka":"არა. ჩოგანი და ბურთები ფასში შედის.","a_en":"No. Rackets and balls are included."},
-{"page":"home","q_ka":"რა ჩავიცვა?","q_en":"What should I wear?","a_ka":"კომფორტული სპორტული ტანსაცმელი და დახურული სპორტული ფეხსაცმელი.","a_en":"Comfortable sportswear and closed athletic shoes."},
-{"page":"home","q_ka":"რომელი ასაკიდან შეუძლიათ ბავშვებს ვარჯიში?","q_en":"From what age can children train?","a_ka":"5 წლიდან.","a_en":"From age 5."},
-{"page":"home","q_ka":"რა ხდება, თუ წვიმს?","q_en":"What happens if it rains?","a_ka":"კრწანისის კორტები დახურულია, ამიტომ წვიმა გაკვეთილს ხელს არ უშლის.","a_en":"The Krtsanisi courts are indoor, so rain doesn't affect the lesson."},
-{"page":"home","q_ka":"ინგლისურად ატარებ გაკვეთილს?","q_en":"Do you teach in English?","a_ka":"დიახ, გაკვეთილს ვატარებ ქართულად და ინგლისურად.","a_en":"Yes, lessons are in English or Georgian."},
-{"page":"pricing","q_ka":"ფასი ერთ ადამიანზეა თუ მთელ ჯგუფზე?","q_en":"Is the price per person or per group?","a_ka":"მითითებული ფასი მთელ ჯგუფზეა, 1-საათიან გაკვეთილზე. ქვემოთ ერთი ადამიანის წილი წერია.","a_en":"The price shown is for the whole group, for a 1-hour lesson. The share per person is written underneath."},
-{"page":"pricing","q_ka":"კორტი და ინვენტარი ცალკე იხდება?","q_en":"Are court and equipment charged separately?","a_ka":"არა, ორივე ფასში შედის.","a_en":"No, both are included."},
-{"page":"pricing","q_ka":"რამდენ ხანს მოქმედებს სასაჩუქრე ბარათი?","q_en":"How long is a gift card valid?","a_ka":"6 თვის განმავლობაში, კერძო და ჯგუფურ გაკვეთილებზე.","a_en":"For 6 months, for private or group lessons."},
-{"page":"pricing","q_ka":"შემიძლია ხვალისთვის დავჯავშნო?","q_en":"Can I book for tomorrow?","a_ka":"დიახ, თუ თავისუფალი დროა. მომწერე WhatsApp-ზე და დაგიდასტურებ.","a_en":"Yes, if a slot is free. Message me on WhatsApp and I'll confirm."}
-]}
+{
+ "items": [
+  {
+   "page": "home",
+   "q_ka": "საჭიროა პადელის გამოცდილება?",
+   "q_en": "Do I need padel experience?",
+   "a_ka": "არა. სრულიად დამწყებიც მოდის და პირველივე გაკვეთილზე თამაშობს.",
+   "a_en": "No. Complete beginners are welcome and play in their very first lesson."
+  },
+  {
+   "page": "home",
+   "q_ka": "უნდა მოვიტანო ჩოგანი?",
+   "q_en": "Do I need to bring a racket?",
+   "a_ka": "არა. ჩოგანი და ბურთები ფასში შედის.",
+   "a_en": "No. Rackets and balls are included."
+  },
+  {
+   "page": "home",
+   "q_ka": "რა ჩავიცვა?",
+   "q_en": "What should I wear?",
+   "a_ka": "კომფორტული სპორტული ტანსაცმელი და დახურული სპორტული ფეხსაცმელი.",
+   "a_en": "Comfortable sportswear and closed athletic shoes."
+  },
+  {
+   "page": "home",
+   "q_ka": "რომელი ასაკიდან შეუძლიათ ბავშვებს ვარჯიში?",
+   "q_en": "From what age can children train?",
+   "a_ka": "5 წლიდან.",
+   "a_en": "From age 5."
+  },
+  {
+   "page": "home",
+   "q_ka": "რა ხდება, თუ წვიმს?",
+   "q_en": "What happens if it rains?",
+   "a_ka": "კრწანისის კორტები დახურულია, ამიტომ წვიმა გაკვეთილს ხელს არ უშლის.",
+   "a_en": "The Krtsanisi courts are indoor, so rain doesn't affect the lesson."
+  },
+  {
+   "page": "home",
+   "q_ka": "ინგლისურად ატარებ გაკვეთილს?",
+   "q_en": "Do you teach in English?",
+   "a_ka": "დიახ, გაკვეთილს ვატარებ ქართულად და ინგლისურად.",
+   "a_en": "Yes, lessons are in English or Georgian."
+  },
+  {
+   "page": "pricing",
+   "q_ka": "ფასი ერთ ადამიანზეა თუ მთელ ჯგუფზე?",
+   "q_en": "Is the price per person or per group?",
+   "a_ka": "1-საათიანი ვარჯიშისა და 8-ვარჯიშიანი პაკეტის ფასი ყველა მოთამაშეზე ერთადაა. თვიური ჯგუფისა და ბავშვების აკადემიის ფასი ერთ მოსწავლეზეა.",
+   "a_en": "Prices for a 1-hour lesson and for the 8-lesson package cover all players together. Monthly group and children's academy prices are per student."
+  },
+  {
+   "page": "pricing",
+   "q_ka": "კორტი და ინვენტარი ცალკე იხდება?",
+   "q_en": "Are court and equipment charged separately?",
+   "a_ka": "არა, ორივე ფასში შედის.",
+   "a_en": "No, both are included."
+  },
+  {
+   "page": "pricing",
+   "q_ka": "რამდენ ხანს მოქმედებს სასაჩუქრე ბარათი?",
+   "q_en": "How long is a gift card valid?",
+   "a_ka": "6 თვის განმავლობაში, კერძო და ჯგუფურ გაკვეთილებზე.",
+   "a_en": "For 6 months, for private or group lessons."
+  },
+  {
+   "page": "pricing",
+   "q_ka": "შემიძლია ხვალისთვის დავჯავშნო?",
+   "q_en": "Can I book for tomorrow?",
+   "a_ka": "დიახ, თუ თავისუფალი დროა. მომწერე WhatsApp-ზე და დაგიდასტურებ.",
+   "a_en": "Yes, if a slot is free. Message me on WhatsApp and I'll confirm."
+  }
+ ]
+}

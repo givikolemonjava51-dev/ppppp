@@ -63,7 +63,7 @@ collections:
   - name: image
     label: ფოტო
     widget: image
-    hint: 'ამოჭრილი ფიგურა ატვირთე გამჭვირვალე PNG ფაილად: საიტი მას ფერად ფონზე დასვამს.'
+    hint: ატვირთე დიდი ფოტო, სასურველია 1500 პიქსელზე განიერი.
   - name: date
     label: თარიღი
     widget: datetime
@@ -91,10 +91,22 @@ collections:
   - name: pricing
     label: ფასები
     file: content/pricing.json
-    description: როცა ლარის ფასს ჩაწერ, საიტი მთავარ ფასად ლარს აჩვენებს. კალკულატორი ლარზე გადავა, როცა ოთხივე ფასი შევსებულია.
+    description: ყველა ფასი ლარშია. შეცვლი აქ და საიტზე ყველგან შეიცვლება.
     fields:
+    - name: day_hours
+      label: დღის საათები
+      widget: string
+    - name: eve_hours
+      label: საღამოს საათები
+      widget: string
+    - name: pack_lessons
+      label: ვარჯიშების რაოდენობა პაკეტში
+      widget: number
+      value_type: int
+      min: 0
+      required: true
     - name: single
-      label: ერთი გაკვეთილი
+      label: გაკვეთილი და პაკეტი
       widget: list
       allow_add: false
       allow_remove: false
@@ -107,22 +119,34 @@ collections:
         value_type: int
         min: 0
         required: true
-      - name: gel
-        label: ფასი ლარში
+      - name: day
+        label: 1 საათი, დღე, ₾
         widget: number
         value_type: int
         min: 0
-        required: false
-      - name: usd
-        label: ფასი დოლარში
+        required: true
+      - name: eve
+        label: 1 საათი, საღამო, ₾
         widget: number
         value_type: int
         min: 0
-        required: false
+        required: true
+      - name: pack_day
+        label: პაკეტი, დღე, ₾
+        widget: number
+        value_type: int
+        min: 0
+        required: true
+      - name: pack_eve
+        label: პაკეტი, საღამო, ₾
+        widget: number
+        value_type: int
+        min: 0
+        required: true
     - name: monthly
-      label: რეგულარული პაკეტები
+      label: თვიური ჯგუფები
       widget: list
-      label_singular: პაკეტი
+      label_singular: ჯგუფი
       summary: '{{title_ka}}'
       fields:
       - name: title_ka
@@ -138,45 +162,41 @@ collections:
         label: აღწერა (English)
         widget: text
       - name: gel
-        label: ფასი ლარში
+        label: ფასი თვეში, ₾
         widget: number
         value_type: int
         min: 0
-        required: false
-      - name: usd
-        label: ფასი დოლარში
-        widget: number
-        value_type: int
-        min: 0
-        required: false
+        required: true
+      - name: program
+        label: ვარჯიში
+        widget: select
+        options:
+        - label: ინდივიდუალური ვარჯიში
+          value: individual
+        - label: ჯგუფური ვარჯიში
+          value: group
+        - label: დამწყებთა პროგრამა
+          value: beginners
+        - label: ბავშვების აკადემია
+          value: kids
+        - label: გამოცდილი მოთამაშის განვითარება
+          value: advanced
+        - label: მატჩისა და ტაქტიკის ანალიზი
+          value: tactics
+        - label: დისტანციური ვიდეო ანალიზი
+          value: video
+        - label: ვარჯიშის პაკეტები
+          value: packages
     - name: video
       label: ვიდეო ანალიზი
       widget: object
       fields:
       - name: gel
-        label: ფასი ლარში
+        label: ფასი, ₾
         widget: number
         value_type: int
         min: 0
         required: false
-      - name: usd
-        label: ფასი დოლარში
-        widget: number
-        value_type: int
-        min: 0
-        required: false
-    - name: discount_short
-      label: ფასდაკლება 2-3 დღეზე, %
-      widget: number
-      value_type: int
-      min: 0
-      required: true
-    - name: discount_long
-      label: ფასდაკლება 4+ დღეზე, %
-      widget: number
-      value_type: int
-      min: 0
-      required: true
   - name: programs
     label: ვარჯიშები
     file: content/programs.json
@@ -220,7 +240,7 @@ collections:
       - name: photo
         label: ფოტო
         widget: image
-        hint: 'ამოჭრილი ფიგურა ატვირთე გამჭვირვალე PNG ფაილად: საიტი მას ფერად ფონზე დასვამს.'
+        hint: ატვირთე დიდი ფოტო, სასურველია 1500 პიქსელზე განიერი.
       - name: price
         label: ფასი
         widget: select
@@ -233,8 +253,10 @@ collections:
           value: group
         - label: ვიდეო ანალიზის ფასი
           value: video
-        - label: პაკეტის ფასდაკლება
+        - label: პაკეტის ფასი
           value: package
+        - label: ბავშვების აკადემიის ფასი
+          value: kids
         - label: შეთანხმებით
           value: ''
   - name: videos
@@ -281,7 +303,7 @@ collections:
       - name: image
         label: გარეკანი
         widget: image
-        hint: 'ამოჭრილი ფიგურა ატვირთე გამჭვირვალე PNG ფაილად: საიტი მას ფერად ფონზე დასვამს.'
+        hint: ატვირთე დიდი ფოტო, სასურველია 1500 პიქსელზე განიერი.
         required: false
   - name: events
     label: ღონისძიებები
@@ -350,7 +372,7 @@ collections:
       - name: photo
         label: ფოტო
         widget: image
-        hint: 'ამოჭრილი ფიგურა ატვირთე გამჭვირვალე PNG ფაილად: საიტი მას ფერად ფონზე დასვამს.'
+        hint: ატვირთე დიდი ფოტო, სასურველია 1500 პიქსელზე განიერი.
         required: false
   - name: faqs
     label: ხშირი კითხვები
@@ -404,85 +426,139 @@ collections:
       - name: text_en
         label: აღწერა (English)
         widget: text
-  - name: journey
-    label: „იპოვე შენი გზა“
-    file: content/journey.json
+  - name: finder
+    label: რომელი ვარჯიში გჭირდება (ქვიზი)
+    file: content/finder.json
     fields:
+    - name: title_ka
+      label: სათაური (ქართული)
+      widget: string
+    - name: title_en
+      label: სათაური (English)
+      widget: string
+    - name: text_ka
+      label: ტექსტი (ქართული)
+      widget: string
+    - name: text_en
+      label: ტექსტი (English)
+      widget: string
     - name: items
-      label: „იპოვე შენი გზა“
+      label: კითხვები
       widget: list
-      label_singular: ვარიანტი
-      summary: '{{option_ka}}'
+      label_singular: კითხვა
+      summary: '{{q_ka}}'
       fields:
-      - name: option_ka
-        label: ვარიანტი (ქართული)
+      - name: q_ka
+        label: კითხვა (ქართული)
         widget: string
-      - name: option_en
-        label: ვარიანტი (English)
+      - name: q_en
+        label: კითხვა (English)
         widget: string
-      - name: title_ka
-        label: რეკომენდაცია (ქართული)
-        widget: string
-      - name: title_en
-        label: რეკომენდაცია (English)
-        widget: string
-      - name: text_ka
-        label: ტექსტი (ქართული)
-        widget: text
-      - name: text_en
-        label: ტექსტი (English)
-        widget: text
-      - name: program
-        label: ვარჯიში
-        widget: select
-        options:
-        - label: ინდივიდუალური ვარჯიში
-          value: individual
-        - label: ჯგუფური ვარჯიში
-          value: group
-        - label: დამწყებთა პროგრამა
-          value: beginners
-        - label: ბავშვების ვარჯიში
-          value: kids
-        - label: გამოცდილი მოთამაშის განვითარება
-          value: advanced
-        - label: მატჩისა და ტაქტიკის ანალიზი
-          value: tactics
-        - label: დისტანციური ვიდეო ანალიზი
-          value: video
-        - label: ვარჯიშის პაკეტები
-          value: packages
-      - name: photo
-        label: ფოტო
-        widget: image
-        hint: 'ამოჭრილი ფიგურა ატვირთე გამჭვირვალე PNG ფაილად: საიტი მას ფერად ფონზე დასვამს.'
+      - name: options
+        label: პასუხები
+        widget: list
+        label_singular: პასუხი
+        summary: '{{label_ka}}'
+        fields:
+        - name: label_ka
+          label: პასუხი (ქართული)
+          widget: string
+        - name: label_en
+          label: პასუხი (English)
+          widget: string
+        - name: best
+          label: ყველაზე შესაფერისი ვარჯიში
+          widget: select
+          required: false
+          default: ''
+          options:
+          - label: არ მოქმედებს
+            value: ''
+          - label: ინდივიდუალური ვარჯიში
+            value: individual
+          - label: ჯგუფური ვარჯიში
+            value: group
+          - label: დამწყებთა პროგრამა
+            value: beginners
+          - label: ბავშვების აკადემია
+            value: kids
+          - label: გამოცდილი მოთამაშის განვითარება
+            value: advanced
+          - label: მატჩისა და ტაქტიკის ანალიზი
+            value: tactics
+          - label: დისტანციური ვიდეო ანალიზი
+            value: video
+          - label: ვარჯიშის პაკეტები
+            value: packages
+        - name: also
+          label: ასევე შეიძლება მოერგოს
+          widget: select
+          required: false
+          multiple: true
+          options:
+          - label: ინდივიდუალური ვარჯიში
+            value: individual
+          - label: ჯგუფური ვარჯიში
+            value: group
+          - label: დამწყებთა პროგრამა
+            value: beginners
+          - label: ბავშვების აკადემია
+            value: kids
+          - label: გამოცდილი მოთამაშის განვითარება
+            value: advanced
+          - label: მატჩისა და ტაქტიკის ანალიზი
+            value: tactics
+          - label: დისტანციური ვიდეო ანალიზი
+            value: video
+          - label: ვარჯიშის პაკეტები
+            value: packages
+        - name: skip
+          label: ამ პასუხზე არ შესთავაზო
+          widget: select
+          required: false
+          multiple: true
+          options:
+          - label: ინდივიდუალური ვარჯიში
+            value: individual
+          - label: ჯგუფური ვარჯიში
+            value: group
+          - label: დამწყებთა პროგრამა
+            value: beginners
+          - label: ბავშვების აკადემია
+            value: kids
+          - label: გამოცდილი მოთამაშის განვითარება
+            value: advanced
+          - label: მატჩისა და ტაქტიკის ანალიზი
+            value: tactics
+          - label: დისტანციური ვიდეო ანალიზი
+            value: video
+          - label: ვარჯიშის პაკეტები
+            value: packages
+        - name: final
+          label: ამ პასუხზე ქვიზი მაშინვე აჩვენებს შედეგს
+          widget: boolean
+          required: false
+          default: false
+        - name: weekly
+          label: შედეგში პაკეტის ფასდაკლებაც გამოჩნდეს
+          widget: boolean
+          required: false
+          default: false
   - name: experience
-    label: პადელის გზა (მთავარი გვერდი)
+    label: 3D კორტი (მთავარი გვერდი)
     file: content/experience.json
     fields:
-    - name: stage_ka
-      label: გზის სახელი (ქართული)
-      widget: string
-    - name: stage_en
-      label: გზის სახელი (English)
-      widget: string
     - name: chapters
       label: თავები
       widget: list
       allow_add: false
       allow_remove: false
       allow_reorder: false
-      summary: '{{word_ka}}'
+      summary: '{{title_ka}}'
       fields:
       - name: id
         label: ID
         widget: hidden
-      - name: word_ka
-        label: თავის სახელი (ქართული)
-        widget: string
-      - name: word_en
-        label: თავის სახელი (English)
-        widget: string
       - name: title_ka
         label: სათაური (ქართული)
         widget: string
@@ -515,7 +591,7 @@ collections:
           value: group
         - label: დამწყებთა პროგრამა
           value: beginners
-        - label: ბავშვების ვარჯიში
+        - label: ბავშვების აკადემია
           value: kids
         - label: გამოცდილი მოთამაშის განვითარება
           value: advanced
@@ -561,12 +637,6 @@ collections:
         - name: text_en
           label: ტექსტი (English)
           widget: text
-    - name: last_word_ka
-      label: ბოლო თავის სახელი (ქართული)
-      widget: string
-    - name: last_word_en
-      label: ბოლო თავის სახელი (English)
-      widget: string
   - name: approach
     label: როგორ ვმუშაობ
     file: content/approach.json
@@ -656,6 +726,12 @@ collections:
     - name: hero_text_en
       label: მთავარი ტექსტი (English)
       widget: text
+    - name: statement_ka
+      label: დიდი წინადადება მთავარ გვერდზე (ქართული)
+      widget: string
+    - name: statement_en
+      label: დიდი წინადადება მთავარ გვერდზე (English)
+      widget: string
     - name: intro_ka
       label: გივიკოს წარდგენა (ქართული)
       widget: text
