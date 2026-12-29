@@ -307,6 +307,14 @@ collections:
       - name: title_en
         label: სახელი (English)
         widget: string
+      - name: note_ka
+        label: წარწერა ქარდზე (ცარიელზე საწყისი ფასი გამოჩნდება) (ქართული)
+        widget: string
+        required: false
+      - name: note_en
+        label: წარწერა ქარდზე (ცარიელზე საწყისი ფასი გამოჩნდება) (English)
+        widget: string
+        required: false
       - name: text_ka
         label: ერთი წინადადება (ქართული)
         widget: string

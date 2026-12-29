@@ -53,11 +53,17 @@ if (cfg) {
   const byHash = () => { const h = location.hash.slice(1), i = $(`[name=what][value="${CSS.escape(h)}"]`, cfg); if (i) { i.checked = true; run(); requestAnimationFrame(() => scrollTo({ top: Math.max(0, scrollY + cfg.getBoundingClientRect().top - 96), behavior: 'instant' })); } };
   cfg.onchange = e => { run(); track('price_pick', { [e.target.name]: e.target.value }); }; run(); byHash(); addEventListener('hashchange', byHash);
 }
-// services: opens on a click or a key, never on hover or scroll. On a phone each row opens and closes on its own, so nothing jumps
-const serv = $$('.s1'), one = matchMedia('(min-width:861px)');
-const set = (x, v) => { x.classList.toggle('on', v); $('button', x).setAttribute('aria-expanded', v); };
-serv.forEach(l => { $('button', l).onclick = () => { if (one.matches) serv.forEach(x => set(x, x === l)); else set(l, !l.classList.contains('on')); track('service_open', { n: serv.indexOf(l) + 1 }); }; });
-one.addEventListener('change', () => { if (one.matches && serv.length) { const f = serv.find(x => x.classList.contains('on')) || serv[0]; serv.forEach(x => set(x, x === f)); } });
+// service cards: choose one and its details appear under the row. The chosen card stays where the finger is
+const kb = $$('.k button');
+kb.forEach(b => { b.onclick = () => {
+  const y = b.getBoundingClientRect().top, open = b.getAttribute('aria-expanded') !== 'true';
+  kb.forEach(x => { const on = x === b && open; x.setAttribute('aria-expanded', on); $('#' + x.getAttribute('aria-controls')).classList.toggle('on', on); });
+  scrollBy({ top: b.getBoundingClientRect().top - y, behavior: 'instant' });
+  if (!open) return;
+  const p = $('#' + b.getAttribute('aria-controls')), low = p.getBoundingClientRect().bottom + 24 - innerHeight;
+  if (low > 0) scrollBy({ top: Math.min(low, b.getBoundingClientRect().top - 80), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'instant' : 'smooth' });
+  track('service_open', { n: kb.indexOf(b) + 1 });
+}; });
 
 // 3D court: fetched when the visitor is about to reach it. Without it the same chapters stand on still frames.
 const root = document.documentElement, t3d = $('#t3d');

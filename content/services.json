@@ -3,9 +3,11 @@
   {
    "title_ka": "ინდივიდუალური ვარჯიში",
    "title_en": "Individual lessons",
+   "note_ka": "",
+   "note_en": "",
    "text_ka": "მთელი საათი მხოლოდ შენს თამაშს ეთმობა.",
    "text_en": "The whole hour goes to your game.",
-   "photo": "/img/ph/lesson.webp",
+   "photo": "/img/cut/forehand.webp",
    "programs": [
     "individual",
     "packages"
@@ -14,9 +16,11 @@
   {
    "title_ka": "ჯგუფური ვარჯიში",
    "title_en": "Group lessons",
+   "note_ka": "",
+   "note_en": "",
    "text_ka": "მოდი მეგობრებთან, წყვილთან ან გუნდთან ერთად.",
    "text_en": "Come with friends, your partner or your team.",
-   "photo": "/img/ph/stretch.webp",
+   "photo": "/img/cut/trio.webp",
    "programs": [
     "group"
    ]
@@ -24,9 +28,11 @@
   {
    "title_ka": "სასწავლო პროგრამები",
    "title_en": "Training programs",
-   "text_ka": "დამწყებებისთვის, გამოცდილებისთვის და ბავშვებისთვის.",
-   "text_en": "For beginners, experienced players and children.",
-   "photo": "/img/ph/ready.webp",
+   "note_ka": "შენი დონისა და ასაკისთვის",
+   "note_en": "For your level and age",
+   "text_ka": "ვისთვის არის ვარჯიში?",
+   "text_en": "Who is the training for?",
+   "photo": "/img/cut/ready.webp",
    "programs": [
     "beginners",
     "advanced",
@@ -36,9 +42,11 @@
   {
    "title_ka": "თამაშის ანალიზი",
    "title_en": "Game analysis",
-   "text_ka": "გაარკვიე, სად კარგავ ქულებს, კორტზე ან ვიდეოთი.",
-   "text_en": "Find out where you lose points, on court or by video.",
-   "photo": "/img/ph/night.webp",
+   "note_ka": "კორტზე ან ვიდეოთი",
+   "note_en": "On court or by video",
+   "text_ka": "გაარკვიე, სად კარგავ ქულებს.",
+   "text_en": "Find out where you lose points.",
+   "photo": "/img/cut/racket.webp",
    "programs": [
     "tactics",
     "video"
