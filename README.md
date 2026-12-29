@@ -9,5 +9,5 @@ Static site in Georgian (`/`) and English (`/en`), built from JSON content.
 
 `npm install && npm run build` writes the site to `dist/`.
 
-Prices: `content/pricing.json`, all in GEL (day and evening, 8-lesson packages, monthly groups). Every page reads them from there.
+Prices: `content/pricing.json`, all in GEL (day and evening, 8-lesson packages, monthly groups). Every page reads them from there. On `/pricing` they feed the configurator and the table under it.
 Never add invented prices or testimonials.

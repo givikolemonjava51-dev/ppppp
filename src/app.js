@@ -10,7 +10,7 @@ nav.onclick = e => e.target.closest('a') && menu(false);
 addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { menu(false); burger.focus(); } });
 
 // reveal
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -4% 0px' });
 $$('[data-reveal],[data-mask],[data-split]').forEach(el => io.observe(el));
 
 // the picture you click becomes the picture of the next page (cross-document view transition)
@@ -36,13 +36,30 @@ $$('[role=tablist]').forEach(list => {
   const bs = $$('[role=tab]', list), court = !!list.closest('.court');
   const pickTab = (b, focus) => { bs.forEach(x => { const on = x === b, p = document.getElementById(x.getAttribute('aria-controls')); x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; court ? p.toggleAttribute('data-off', !on) : p.hidden = !on; }); if (focus) b.focus(); if (court) document.dispatchEvent(new CustomEvent('court:tab', { detail: bs.indexOf(b) })); };
   bs.forEach((b, i) => { b.onclick = () => { pickTab(b); track('tab_open', { tab: b.id.slice(2) }); }; b.onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); pickTab(bs[(i + d + bs.length) % bs.length], true); } }; });
-  const byHash = () => bs.find(b => b.getAttribute('aria-controls') === location.hash.slice(1)); pickTab(byHash() || bs[0]);
-  if (!court) { addEventListener('hashchange', () => { const b = byHash(); if (b) pickTab(b); }); if (byHash()) requestAnimationFrame(() => scrollTo({ top: Math.max(0, scrollY + list.getBoundingClientRect().top - 110), behavior: 'instant' })); }
+  pickTab(bs[0]);
 });
-// the chosen price goes into the button under it
-$$('.panel').forEach(p => { const run = () => { const i = $('input:checked', p); if (!i) return; $('.take strong', p).textContent = i.dataset.line + ', ' + $('.num', i.parentElement).textContent.replace('₾', ' ₾'); $('.take span', p).textContent = i.dataset.note; $('.take .btn', p).href = i.dataset.wa; }; p.onchange = run; run(); });
-// coaching list: the photograph follows the pointer or the keyboard
-const sp = $$('.serv-p .ph'); $$('.serv-l a').forEach(a => a.onpointerenter = a.onfocus = () => sp.forEach((x, i) => x.classList.toggle('on', i === +a.dataset.n)));
+// price configurator: three choices, one price, one button
+const cfg = $('.cfg');
+if (cfg) {
+  const O = JSON.parse(cfg.dataset.cfg), val = n => $(`[name=${n}]:checked`, cfg).value, out = $('.c-out', cfg);
+  const run = () => {
+    const what = val('what'), k = what === 'month' ? 'month-' + val('month') : `${what}-${val('who')}-${val('when')}`, o = O[k];
+    $$('[data-for]', cfg).forEach(f => { f.hidden = !f.dataset.for.split(' ').includes(what); });
+    $('.c-any', cfg).hidden = !o.any; $('.c-when', cfg).classList.toggle('same', !!o.any); cfg.classList.toggle('eve', what !== 'month' && !o.any && val('when') === 'eve');
+    $('.c-line', cfg).textContent = o.line; $('.c-n strong', cfg).textContent = o.n; $('.c-note', cfg).textContent = o.note; $('.cfg-r .btn', cfg).href = o.wa;
+    $$('.c-court circle', cfg).forEach((c, i) => c.classList.toggle('on', [0, 2, 3, 1].indexOf(i) < o.players));
+    out.classList.remove('go'); void out.offsetWidth; out.classList.add('go');
+  };
+  const byHash = () => { const h = location.hash.slice(1), i = $(`[name=what][value="${CSS.escape(h)}"]`, cfg); if (i) { i.checked = true; run(); requestAnimationFrame(() => scrollTo({ top: Math.max(0, scrollY + cfg.getBoundingClientRect().top - 96), behavior: 'instant' })); } };
+  cfg.onchange = e => { run(); track('price_pick', { [e.target.name]: e.target.value }); }; run(); byHash(); addEventListener('hashchange', byHash);
+}
+// coaching lanes: one is open, the others wait as strips
+const lanes = $$('.lane');
+lanes.forEach(l => {
+  const open = () => lanes.forEach(x => { x.classList.toggle('on', x === l); $('button', x).setAttribute('aria-expanded', x === l); });
+  let wait; l.onpointerenter = e => { if (e.pointerType === 'mouse') wait = setTimeout(open, 90); }; l.onpointerleave = () => clearTimeout(wait);
+  l.onclick = e => { if (!l.classList.contains('on')) open(); }; $('button', l).onfocus = open;
+});
 
 // 3D court: fetched when the visitor is about to reach it. Without it the same chapters stand on still frames.
 const root = document.documentElement, t3d = $('#t3d');
@@ -67,8 +84,9 @@ if (fq) {
   const swap = (nodes, focus) => { const n = el('div', 'f-s'); n.append(...nodes); fq.replaceChildren(n); if (focus) { const h = $('h3', n); h.tabIndex = -1; h.focus({ preventScroll: true }); const r = fq.getBoundingClientRect(); if (r.top < 60 || r.top > innerHeight * .6) scrollTo({ top: scrollY + r.top - 110, behavior: 'instant' }); } };
   const nav2 = () => { const b = el('button', 'f-back', d.back); b.type = 'button'; b.onclick = () => { picks.pop(); ask(true); }; return b; };
   const ask = focus => {
-    const i = picks.length, x = d.items[i], n = el('p', 'f-n', `${i + 1} / ${d.items.length}`), ul = el('div', 'f-o');
+    const i = picks.length, x = d.items[i], n = el('p', 'f-n f-t', `${i + 1} / ${d.items.length}`), ul = el('div', 'f-o');
     x.o.forEach(o => { const b = el('button', '', o.l); b.type = 'button'; b.onclick = () => { picks.push(o); track('finder_answer', { step: i + 1, answer: o.l }); o.f || picks.length === d.items.length ? result() : ask(true); }; ul.append(b); });
+    n.style.setProperty('--p', i / (d.items.length - 1));
     swap([n, el('h3', '', x.q), ul, ...(i ? [nav2()] : [])], focus);
   };
   const result = () => {

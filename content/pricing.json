@@ -45,7 +45,8 @@
    "title_en": "Group training",
    "text_ka": "4 მოთამაშე ჯგუფში. 8 გაკვეთილი, თითო 1 საათი.",
    "text_en": "4 players in the group. 8 lessons, 1 hour each.",
-   "program": "group"
+   "program": "group",
+   "players": 4
   },
   {
    "gel": 320,
@@ -53,7 +54,8 @@
    "title_en": "Children's academy, group of 4",
    "text_ka": "4 მოსწავლე ჯგუფში, დღის საათებში. 8 გაკვეთილი.",
    "text_en": "4 students in the group, daytime. 8 lessons.",
-   "program": "kids"
+   "program": "kids",
+   "players": 4
   },
   {
    "gel": 640,
@@ -61,7 +63,8 @@
    "title_en": "Children's academy, group of 2",
    "text_ka": "2 მოსწავლე ჯგუფში. 8 გაკვეთილი.",
    "text_en": "2 students in the group. 8 lessons.",
-   "program": "kids"
+   "program": "kids",
+   "players": 2
   }
  ],
  "video": {

@@ -185,6 +185,12 @@ collections:
         value_type: int
         min: 0
         required: true
+      - name: players
+        label: რამდენი მოთამაშეა ჯგუფში
+        widget: number
+        value_type: int
+        min: 0
+        required: true
       - name: program
         label: ვარჯიში
         widget: select
@@ -649,6 +655,10 @@ collections:
         label: სტატიის ბმულის ტექსტი (English)
         widget: string
         required: false
+      - name: photo
+        label: ფოტო
+        widget: image
+        hint: ატვირთე დიდი ფოტო, სასურველია 1500 პიქსელზე განიერი.
       - name: items
         label: არჩევანი კორტზე
         widget: list

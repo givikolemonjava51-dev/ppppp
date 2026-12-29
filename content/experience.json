@@ -40,7 +40,8 @@
     }
    ],
    "label_ka": "ჩოგანი",
-   "label_en": "Racket"
+   "label_en": "Racket",
+   "photo": "/img/ph/rackets.webp"
   },
   {
    "id": "improve",
@@ -85,7 +86,8 @@
     }
    ],
    "label_ka": "დარტყმები",
-   "label_en": "Shots"
+   "label_en": "Shots",
+   "photo": "/img/ph/hit.webp"
   },
   {
    "id": "compete",
@@ -123,7 +125,8 @@
     }
    ],
    "label_ka": "ტაქტიკა",
-   "label_en": "Tactics"
+   "label_en": "Tactics",
+   "photo": "/img/ph/court.webp"
   }
  ]
 }
