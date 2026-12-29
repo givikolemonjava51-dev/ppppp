@@ -21,7 +21,25 @@
     "Court, racket and balls included"
    ],
    "duration_ka": "1 საათი",
-   "duration_en": "1 hour"
+   "duration_en": "1 hour",
+   "who_ka": [
+    "დამწყებისთვის, ვისაც თავიდანვე სწორი ტექნიკა უნდა",
+    "მოთამაშისთვის, ვისაც კონკრეტული დარტყმის დახვეწა უნდა"
+   ],
+   "who_en": [
+    "Beginners who want good technique from day one",
+    "Players who want to fix a particular shot"
+   ],
+   "how_ka": [
+    "მარტივი გათამაშებით ვიწყებთ და ვნახავ, რა გამოგდის უკვე",
+    "ერთ ან ორ მთავარ საკითხს ვირჩევთ და ვიმეორებთ",
+    "ნასწავლს თამაშის სიტუაციაში ვცდით"
+   ],
+   "how_en": [
+    "We start with easy rallies and I see what already works",
+    "We pick one or two key things and repeat them",
+    "We try them out in a real game situation"
+   ]
   },
   {
    "id": "pairs",
@@ -44,7 +62,25 @@
     "Court, rackets and balls included"
    ],
    "duration_ka": "1 საათი",
-   "duration_en": "1 hour"
+   "duration_en": "1 hour",
+   "who_ka": [
+    "პარტნიორებისთვის, ვინც მატჩებს ერთად თამაშობს",
+    "ორი მეგობრისთვის, ვისაც ერთად სწავლა უნდა"
+   ],
+   "who_en": [
+    "Partners who play matches together",
+    "Two friends who want to learn together"
+   ],
+   "how_ka": [
+    "გათამაშებით ვიწყებთ და ვნახავ, როგორ თამაშობთ ერთად",
+    "ვსწავლობთ, როდის მიდიხართ ბადესთან და როდის იცავთ თავს მინასთან",
+    "ნასწავლს თამაშის სიტუაციაში ვცდით"
+   ],
+   "how_en": [
+    "We start with rallies and I see how you play together",
+    "You learn when to take the net and when to defend at the glass",
+    "We try it out in a real game situation"
+   ]
   },
   {
    "id": "group",
@@ -67,7 +103,25 @@
     "Plenty of play and communication"
    ],
    "duration_ka": "1 საათი",
-   "duration_en": "1 hour"
+   "duration_en": "1 hour",
+   "who_ka": [
+    "3-4 მეგობრისთვის, ვისაც ერთად ვარჯიში უნდა",
+    "მათთვის, ვისაც რეგულარულად, თვიურ ჯგუფში ვარჯიში ურჩევნია"
+   ],
+   "who_en": [
+    "3 or 4 friends who want to train together",
+    "Anyone who prefers regular training in a monthly group"
+   ],
+   "how_ka": [
+    "გათამაშებით ვიწყებთ და ყველას დონეს ვნახავ",
+    "ერთ თემაზე ვვარჯიშობთ და თითოეულს თავის რჩევას ვაძლევ",
+    "ბოლოს ერთად ვთამაშობთ"
+   ],
+   "how_en": [
+    "We start with rallies and I see everyone's level",
+    "We work on one topic and each player gets their own advice",
+    "We finish by playing together"
+   ]
   },
   {
    "id": "kids",
@@ -90,7 +144,25 @@
     "8 lessons a month"
    ],
    "duration_ka": "8 გაკვეთილი თვეში",
-   "duration_en": "8 lessons a month"
+   "duration_en": "8 lessons a month",
+   "who_ka": [
+    "ბავშვებისთვის 5 წლიდან",
+    "მათთვისაც, ვისაც ჩოგანი ჯერ არ სჭერია"
+   ],
+   "who_en": [
+    "Children from age 5",
+    "Also for those who have never held a racket"
+   ],
+   "how_ka": [
+    "მოძრაობითა და ბურთით თამაშით ვიწყებთ",
+    "კოორდინაციასა და პირველ დარტყმებს თამაშით ვსწავლობთ",
+    "ბოლოს ბავშვები ერთად თამაშობენ"
+   ],
+   "how_en": [
+    "We start with movement and ball games",
+    "Children learn coordination and first shots through play",
+    "They finish by playing together"
+   ]
   }
  ]
 }

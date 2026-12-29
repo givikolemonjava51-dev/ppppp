@@ -53,17 +53,19 @@ if (cfg) {
   const byHash = () => { const h = location.hash.slice(1), i = $(`[name=what][value="${CSS.escape(h)}"]`, cfg); if (i) { i.checked = true; run(); requestAnimationFrame(() => scrollTo({ top: Math.max(0, scrollY + cfg.getBoundingClientRect().top - 96), behavior: 'instant' })); } };
   cfg.onchange = e => { run(); track('price_pick', { [e.target.name]: e.target.value }); }; run(); byHash(); addEventListener('hashchange', byHash);
 }
-// service cards: choose one and its details appear under the row. The chosen card stays where the finger is
-const kb = $$('.k button');
-kb.forEach(b => { b.onclick = () => {
-  const y = b.getBoundingClientRect().top, open = b.getAttribute('aria-expanded') !== 'true';
-  kb.forEach(x => { const on = x === b && open; x.setAttribute('aria-expanded', on); $('#' + x.getAttribute('aria-controls')).classList.toggle('on', on); });
-  scrollBy({ top: b.getBoundingClientRect().top - y, behavior: 'instant' });
-  if (!open) return;
-  const p = $('#' + b.getAttribute('aria-controls')), low = p.getBoundingClientRect().bottom + 24 - innerHeight;
-  if (low > 0) scrollBy({ top: Math.min(low, b.getBoundingClientRect().top - 80), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'instant' : 'smooth' });
-  track('service_open', { n: kb.indexOf(b) + 1 });
-}; });
+// service cards: a card opens a window with everything about that training. Close button, Esc, a click outside and the phone's back button all close it
+const kd = $$('.kd');
+if (kd.length && kd[0].showModal) {
+  const sync = () => { const id = history.state?.k; kd.forEach(d => { if (d.id !== id && d.open) d.close(); else if (d.id === id && !d.open) { d.showModal(); $('.kd-b', d).scrollTop = 0; } }); };
+  let leaving = false, next = null; // the way back takes a moment: a card pressed meanwhile waits for it
+  const show = id => { if (leaving) { next = id; return; } history.pushState({ k: id }, ''); sync(); };
+  $$('[data-k]').forEach((a, i) => { a.onclick = e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); show(a.dataset.k); track('service_open', { n: i + 1 }); }; });
+  kd.forEach(d => {
+    d.onclick = e => { if (e.target === d || e.target.closest('.kd-x')) d.close(); };
+    d.addEventListener('close', () => { if (history.state?.k === d.id) { leaving = true; history.back(); }; });
+  });
+  addEventListener('popstate', () => { leaving = false; sync(); if (next) { const id = next; next = null; show(id); } }); if (history.state?.k) sync();
+}
 
 // 3D court: fetched when the visitor is about to reach it. Without it the same chapters stand on still frames.
 const root = document.documentElement, t3d = $('#t3d');
