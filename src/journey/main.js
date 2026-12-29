@@ -6,20 +6,12 @@ export function start({ fail }) {
   const root = document.documentElement, canvas = document.getElementById('court'), box = canvas.closest('.court'), chapters = [...box.querySelectorAll('.ch')], phone = matchMedia('(pointer:coarse)').matches || innerWidth < 860;
   let stage; try { stage = createStage(canvas, { lite: phone }); } catch (e) { return fail(); }
 
-  // chapters taller than the screen stick by their bottom edge, so nothing is ever cut off
-  const fit = () => { chapters.forEach(c => { const i = c.querySelector('.ch-in'); i.style.top = Math.min(0, innerHeight - i.offsetHeight) + 'px'; }); stage.resize(canvas.clientWidth, canvas.clientHeight); };
-  fit(); let wide = innerWidth, tall = innerHeight; const onSize = () => { if (phone && innerWidth === wide && Math.abs(innerHeight - tall) < 120) return; wide = innerWidth; tall = innerHeight; fit(); }; addEventListener('resize', onSize);
+  const fit = () => stage.resize(canvas.clientWidth, canvas.clientHeight); fit(); addEventListener('resize', fit);
 
-  // progress: 0 on the way in, 1, 2 and 3 are the chapters, fractions are the camera moves between them
-  let goalP = 0, goalQ = 0, p = null, seen = false;
-  const read = () => {
-    const H = innerHeight, b = box.getBoundingClientRect(); seen = b.top < H && b.bottom > 0; if (!seen) return;
-    let n = -1, r; goalQ = 0;
-    chapters.forEach((c, i) => { const q = c.getBoundingClientRect(); if (q.top <= 0) { n = i; r = q; } });
-    if (n < 0) goalP = 1 - chapters[0].getBoundingClientRect().top / H;
-    else if (r.bottom >= H || n === chapters.length - 1) { goalP = n + 1; goalQ = r.height > H ? Math.min(1, -r.top / (r.height - H)) : 0; }
-    else goalP = n + 2 - r.bottom / H;
-  };
+  // 1, 2 and 3 are the lessons; the camera travels between them when a tab is chosen
+  const open = () => Math.max(0, chapters.findIndex(c => !c.hasAttribute('data-off'))) + 1;
+  let goalP = open(), goalQ = 0, p = goalP, seen = false; const onTab = () => { goalP = open(); }; document.addEventListener('court:tab', onTab);
+  const read = () => { const b = box.getBoundingClientRect(); seen = b.top < innerHeight && b.bottom > 0; };
 
   const onPick = e => stage.select(e.detail.kind, e.detail.v), onMove = e => stage.pointer(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1);
   document.addEventListener('court:pick', onPick); if (!phone) addEventListener('pointermove', onMove, { passive: true });
@@ -31,10 +23,10 @@ export function start({ fail }) {
 
   // draw only while the court is on screen; lower the resolution, then give up, if the device can't keep pace
   let last = performance.now(), slow = 0, count = 0, on = true;
-  const stop = () => { on = false; removeEventListener('resize', onSize); removeEventListener('pointermove', onMove); document.removeEventListener('court:pick', onPick); chapters.forEach(c => { c.querySelector('.ch-in').style.top = ''; }); };
+  const stop = () => { on = false; removeEventListener('resize', fit); document.removeEventListener('court:tab', onTab); removeEventListener('pointermove', onMove); document.removeEventListener('court:pick', onPick); };
   const tick = now => {
-    if (!on) return; requestAnimationFrame(tick); const ms = now - last, dt = Math.min(ms / 1000, .05); last = now; read(); if (!seen || document.hidden) { p = null; return; }
-    p = p === null ? goalP : p + (goalP - p) * (1 - Math.exp(-dt * (phone ? 14 : 10))); if (Math.abs(goalP - p) < .0004) p = goalP;
+    if (!on) return; requestAnimationFrame(tick); const ms = now - last, dt = Math.min(ms / 1000, .05); last = now; read(); if (!seen || document.hidden) return;
+    p += Math.sign(goalP - p) * Math.min(Math.abs(goalP - p), dt * 1.1); if (Math.abs(goalP - p) < .0004) p = goalP;
     stage.progress(p, goalQ); stage.frame(dt); root.classList.add('live');
     if (ms < 400) { count++; if (ms > 34) slow++; }
     if (count >= 80) { if (slow > 48) { if (stage.dpr() > 1) stage.dpr(Math.max(1, stage.dpr() - .4)); else if (!root.dataset.keep3d) { stop(); fail(); } } count = slow = 0; }

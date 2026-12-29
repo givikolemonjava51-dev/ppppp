@@ -2,6 +2,12 @@
  "day_hours": "8:00-18:00",
  "eve_hours": "18:00-24:00",
  "pack_lessons": 8,
+ "unit_one_ka": "ერთ ადამიანზე",
+ "unit_one_en": "for one person",
+ "unit_group_ka": "მთელ ჯგუფზე ერთად",
+ "unit_group_en": "for the whole group",
+ "unit_month_ka": "ერთ მოსწავლეზე, თვეში",
+ "unit_month_en": "per student, per month",
  "single": [
   {
    "players": 1,

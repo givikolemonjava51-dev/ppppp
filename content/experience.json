@@ -1,4 +1,8 @@
 {
+ "title_ka": "ისწავლე თამაშით",
+ "title_en": "Learn by trying",
+ "text_ka": "სამი პატარა გაკვეთილი 3D კორტზე, სანამ ნამდვილზე გახვალ.",
+ "text_en": "Three short lessons on a 3D court before you step on the real one.",
  "chapters": [
   {
    "id": "learn",
@@ -34,7 +38,9 @@
      "text_ka": "თამაშისას თასმა მაჯაზე უნდა გეკეთოს. ეს წესია: ჩოგანი რომც გაგისხლტეს, არავის მოხვდება.",
      "text_en": "It stays on your wrist while you play. That is a rule: if the racket slips, nobody gets hit."
     }
-   ]
+   ],
+   "label_ka": "ჩოგანი",
+   "label_en": "Racket"
   },
   {
    "id": "improve",
@@ -77,7 +83,9 @@
      "text_ka": "მაღალ ბურთზე, ზემოდან. ძლიერი დარტყმის შემდეგ ბურთი იატაკიდან ისე ახტება, რომ უკანა კედელსაც გადაევლება.",
      "text_en": "A high ball, hit from above. Hit it hard enough and it bounces up and over the back wall."
     }
-   ]
+   ],
+   "label_ka": "დარტყმები",
+   "label_en": "Shots"
   },
   {
    "id": "compete",
@@ -113,7 +121,9 @@
      "text_ka": "ერთი წინ, მეორე უკან. შუაში სივრცე იხსნება და ბურთიც სწორედ იქ მოდის.",
      "text_en": "One up, one back. A gap opens in the middle, and that is exactly where the ball goes."
     }
-   ]
+   ],
+   "label_ka": "ტაქტიკა",
+   "label_en": "Tactics"
   }
  ]
 }

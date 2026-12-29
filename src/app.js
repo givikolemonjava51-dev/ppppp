@@ -11,7 +11,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.conta
 
 // reveal
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
-$$('[data-reveal],[data-mask]').forEach(el => io.observe(el));
+$$('[data-reveal],[data-mask],[data-split]').forEach(el => io.observe(el));
 
 // the picture you click becomes the picture of the next page (cross-document view transition)
 document.addEventListener('click', e => { const a = e.target.closest('.ix,.lead-a'), p = a && $('.ph', a); if (p && !e.metaKey && !e.ctrlKey) { $$('.shot').forEach(x => x.classList.remove('shot')); p.classList.add('shot'); } });
@@ -31,11 +31,24 @@ $$('.opts[role=group]').forEach(g => $$('button', g).forEach(b => b.onclick = ()
   document.dispatchEvent(new CustomEvent('court:pick', { detail: { kind: b.dataset.kind, v: b.dataset.v } })); track('court_explore', { kind: b.dataset.kind, item: b.dataset.v });
 }));
 
+// tabs: the price list and the court lessons. Arrow keys move between them, a #link opens one
+$$('[role=tablist]').forEach(list => {
+  const bs = $$('[role=tab]', list), court = !!list.closest('.court');
+  const pickTab = (b, focus) => { bs.forEach(x => { const on = x === b, p = document.getElementById(x.getAttribute('aria-controls')); x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; court ? p.toggleAttribute('data-off', !on) : p.hidden = !on; }); if (focus) b.focus(); if (court) document.dispatchEvent(new CustomEvent('court:tab', { detail: bs.indexOf(b) })); };
+  bs.forEach((b, i) => { b.onclick = () => { pickTab(b); track('tab_open', { tab: b.id.slice(2) }); }; b.onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); pickTab(bs[(i + d + bs.length) % bs.length], true); } }; });
+  const byHash = () => bs.find(b => b.getAttribute('aria-controls') === location.hash.slice(1)); pickTab(byHash() || bs[0]);
+  if (!court) { addEventListener('hashchange', () => { const b = byHash(); if (b) pickTab(b); }); if (byHash()) requestAnimationFrame(() => scrollTo({ top: Math.max(0, scrollY + list.getBoundingClientRect().top - 110), behavior: 'instant' })); }
+});
+// the chosen price goes into the button under it
+$$('.panel').forEach(p => { const run = () => { const i = $('input:checked', p); if (!i) return; $('.take strong', p).textContent = i.dataset.line + ', ' + $('.num', i.parentElement).textContent.replace('₾', ' ₾'); $('.take span', p).textContent = i.dataset.note; $('.take .btn', p).href = i.dataset.wa; }; p.onchange = run; run(); });
+// coaching list: the photograph follows the pointer or the keyboard
+const sp = $$('.serv-p .ph'); $$('.serv-l a').forEach(a => a.onpointerenter = a.onfocus = () => sp.forEach((x, i) => x.classList.toggle('on', i === +a.dataset.n)));
+
 // 3D court: fetched when the visitor is about to reach it. Without it the same chapters stand on still frames.
 const root = document.documentElement, t3d = $('#t3d');
 if (t3d && root.classList.contains('can3d')) {
   let end = null; const box = $('.court');
-  const keep = change => { const c = $$('main>:not(.court),.ch').find(x => x.getBoundingClientRect().bottom > innerHeight * .4), y = c && c.getBoundingClientRect().top; change(); if (c && scrollY > 10) scrollBy({ top: c.getBoundingClientRect().top - y, behavior: 'instant' }); document.dispatchEvent(new Event('layout')); };
+  const keep = change => change();
   const show = () => { const on = root.classList.contains('j3d'); t3d.setAttribute('aria-pressed', on); t3d.setAttribute('aria-label', '3D: ' + t3d.dataset[on ? 'on' : 'off']); t3d.title = t3d.dataset[on ? 'on' : 'off']; };
   const off = () => keep(() => { root.classList.remove('live', 'j3d'); end?.(); end = null; show(); });
   const on = () => { const w = new IntersectionObserver(es => { if (!es.some(e => e.isIntersecting)) return; w.disconnect(); import('/journey.js').then(m => { end = m.start({ fail: off }) || null; }).catch(off); }, { rootMargin: '150% 0px' }); w.observe(box); };
@@ -65,7 +78,7 @@ if (fq) {
     track('finder_result', { program: a });
     const pic = el('div', 'ph f-p'), im = el('img'); im.src = p.i; im.alt = ''; pic.append(im);
     const t = el('div', 'f-r'), row = el('div', 'row'); // one tap: WhatsApp opens with the answers already written
-    const msg = [d.hello + p.t, picks[1] && `${d.exp}: ${picks[1].l}`, picks[2] && `${d.goal}: ${picks[2].l}`].filter(Boolean).join('\n'), go = link('btn lime', wa(msg), d.book + ' · WhatsApp'); go.target = '_blank'; go.rel = 'noopener';
+    const msg = [d.hello + p.t, picks[1] && `${d.exp}: ${picks[1].l}`, picks[2] && `${d.goal}: ${picks[2].l}`].filter(Boolean).join('\n'), go = link('btn', wa(msg), d.book + ' · WhatsApp'); go.target = '_blank'; go.rel = 'noopener';
     row.append(go, link('more', `${d.contact}?program=${a}${level}`, d.form), link('more', `${d.coaching}#${a}`, d.more));
     t.append(el('p', 'f-n', d.yours), el('h3', '', p.t), el('p', 'big', p.s), el('p', 'price', p.$), row);
     if (picks.some(o => o.w)) { const w = el('p', 'f-w', d.wk + ' '); w.append(link('', d.wkH, d.wkA)); t.append(w); }
@@ -117,7 +130,7 @@ if (quiz) {
         [...opts.children].forEach((x, m) => { x.disabled = true; if (m === it.c) x.classList.add('ok'); else if (m === n) x.classList.add('no'); });
         score += n === it.c;
         const w = el('p', it.w, 'why'); w.setAttribute('role', 'status');
-        const go = el('button', i + 1 < items.length ? t.next : t.result, 'btn lime'); go.type = 'button'; go.onclick = () => { i++; i < items.length ? ask() : end(); };
+        const go = el('button', i + 1 < items.length ? t.next : t.result, 'btn'); go.type = 'button'; go.onclick = () => { i++; i < items.length ? ask() : end(); };
         quiz.append(w, go); go.focus({ preventScroll: true });
       };
       opts.append(b);
@@ -125,7 +138,7 @@ if (quiz) {
     quiz.replaceChildren(el('p', `${i + 1} / ${items.length}`), h, opts); if (i) h.focus({ preventScroll: true });
   };
   const start = () => { i = 0; score = 0; ask(); };
-  const end = () => { const b = el('button', t.again, 'btn lime'); b.type = 'button'; b.onclick = start; quiz.replaceChildren(el('p', t.result), el('p', `${score}/${items.length}`, 'score'), b); track('quiz_done', { score }); };
+  const end = () => { const b = el('button', t.again, 'btn'); b.type = 'button'; b.onclick = start; quiz.replaceChildren(el('p', t.result), el('p', `${score}/${items.length}`, 'score'), b); track('quiz_done', { score }); };
   $('button', quiz).onclick = start;
 }
 

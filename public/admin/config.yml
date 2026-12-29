@@ -105,6 +105,24 @@ collections:
       value_type: int
       min: 0
       required: true
+    - name: unit_one_ka
+      label: 'წარწერა ფასთან: 1 მოთამაშე (ქართული)'
+      widget: string
+    - name: unit_one_en
+      label: 'წარწერა ფასთან: 1 მოთამაშე (English)'
+      widget: string
+    - name: unit_group_ka
+      label: 'წარწერა ფასთან: 2, 3 და 4 მოთამაშე (მთელ ჯგუფზე თუ ერთ ადამიანზე) (ქართული)'
+      widget: string
+    - name: unit_group_en
+      label: 'წარწერა ფასთან: 2, 3 და 4 მოთამაშე (მთელ ჯგუფზე თუ ერთ ადამიანზე) (English)'
+      widget: string
+    - name: unit_month_ka
+      label: 'წარწერა ფასთან: თვიური ჯგუფი (ქართული)'
+      widget: string
+    - name: unit_month_en
+      label: 'წარწერა ფასთან: თვიური ჯგუფი (English)'
+      widget: string
     - name: single
       label: გაკვეთილი და პაკეტი
       widget: list
@@ -548,6 +566,18 @@ collections:
     label: 3D კორტი (მთავარი გვერდი)
     file: content/experience.json
     fields:
+    - name: title_ka
+      label: სათაური (ქართული)
+      widget: string
+    - name: title_en
+      label: სათაური (English)
+      widget: string
+    - name: text_ka
+      label: ტექსტი (ქართული)
+      widget: text
+    - name: text_en
+      label: ტექსტი (English)
+      widget: text
     - name: chapters
       label: თავები
       widget: list
@@ -559,6 +589,12 @@ collections:
       - name: id
         label: ID
         widget: hidden
+      - name: label_ka
+        label: ჩანართის სახელი (ქართული)
+        widget: string
+      - name: label_en
+        label: ჩანართის სახელი (English)
+        widget: string
       - name: title_ka
         label: სათაური (ქართული)
         widget: string
