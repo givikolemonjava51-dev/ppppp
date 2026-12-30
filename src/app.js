@@ -78,13 +78,24 @@ if (cfg) {
     $$('[data-for]', cfg).forEach(f => { f.hidden = !f.dataset.for.split(' ').includes(what); });
     $('.c-any', cfg).classList.toggle('off', !o.any); cfg.classList.toggle('eve', what !== 'month' && val('when') === 'eve');
     $('.c-line', cfg).textContent = o.line; $('.c-n strong', cfg).textContent = o.n; $('.c-tag', cfg).textContent = o.tag; $('.cfg-r .btn', cfg).href = o.wa;
-    $$('.c-rows div', cfg).forEach((r, i) => { r.firstChild.textContent = o.rows[i][0]; r.lastChild.textContent = o.rows[i][1]; });
+    const line = r => { const d = document.createElement('div'); for (const [t, x] of [['dt', r[0]], ['dd', r[1]]]) d.appendChild(document.createElement(t)).textContent = x; return d; };
+    $('.c-rows', cfg).replaceChildren(...o.rows.map(line));
+    const sv = $('.c-save', cfg), [h, all, each] = sv.children, v = o.save; sv.hidden = !v;
+    if (v) { h.textContent = v[0]; all.firstChild.textContent = v[1]; all.lastChild.textContent = v[2]; each.hidden = !v[3]; each.firstChild.textContent = v[3]; each.lastChild.textContent = v[4]; }
     $('b', strip).textContent = o.n + ' ₾'; $('span', strip).textContent = o.tag; $('.btn', strip).href = o.wa;
     $$('.c-court circle', cfg).forEach((c, i) => c.classList.toggle('on', [0, 2, 3, 1].indexOf(i) < o.players));
     out.classList.remove('go'); void out.offsetWidth; out.classList.add('go');
   };
-  const byHash = () => { const h = location.hash.slice(1), i = $(`[name=what][value="${CSS.escape(h)}"]`, cfg); if (i) { i.checked = true; run(); requestAnimationFrame(() => scrollTo({ top: Math.max(0, scrollY + cfg.getBoundingClientRect().top - 96), behavior: 'instant' })); } };
-  cfg.onchange = e => { run(); track('price_pick', { [e.target.name]: e.target.value }); }; run(); byHash(); addEventListener('hashchange', byHash);
+  // the choice lives in the address, so a refresh, a shared link and the other language open the same price. It is also kept for this visit, for coming back from another page
+  const KEY = 'cfg', lang = $('.lang'), base = lang.getAttribute('href'), TIME = { day: 'day', evening: 'eve' };
+  const set = (n, v) => { const i = v && $(`[name=${n}][value="${CSS.escape(v)}"]`, cfg); if (i) i.checked = true; return !!i; };
+  const read = q => { const p = new URLSearchParams(q); set('what', p.get('what')); set('who', p.get('players')); set('when', TIME[p.get('time')]); set('month', p.get('group')); };
+  const write = () => new URLSearchParams(val('what') === 'month' ? { what: 'month', group: val('month') } : { what: val('what'), players: val('who'), time: val('when') === 'eve' ? 'evening' : 'day' }).toString();
+  const keep = url => { const q = write(); lang.href = `${base}?${q}`; try { sessionStorage.setItem(KEY, q); } catch {} if (url) { const p = new URLSearchParams(location.search); ['what', 'players', 'time', 'group'].forEach(k => p.delete(k)); const rest = p.toString(); history.replaceState(history.state, '', `${location.pathname}?${q}${rest ? '&' + rest : ''}`); } };
+  const byHash = () => { if (set('what', location.hash.slice(1))) { run(); keep(); requestAnimationFrame(() => scrollTo({ top: Math.max(0, scrollY + cfg.getBoundingClientRect().top - 96), behavior: 'instant' })); } };
+  const inUrl = new URLSearchParams(location.search).has('what');
+  if (inUrl) read(location.search); else try { read(sessionStorage.getItem(KEY) || ''); } catch {}
+  cfg.onchange = e => { run(); keep(true); track('price_pick', { [e.target.name]: e.target.value }); }; run(); keep(inUrl); byHash(); addEventListener('hashchange', byHash);
 }
 // service cards: a card opens a window with everything about that training. Close button, Esc, a click outside and the phone's back button all close it
 const kd = $$('.kd');
