@@ -113,7 +113,7 @@ const img = (src, a, o = {}) => { const base = src.replace(/\.webp$/, ''), set =
   const [title, desc] = o.seo || SEO[key][lang], self = ORIGIN + (href(s) === '/' ? '/' : href(s)), other = lang === 'ka' ? 'en' : 'ka';
   const sameAs = ['https://instagram.com/' + site.instagram], nums = pricing.single.flatMap(p => [p.day, p.eve]);
   const graph = [{ '@type': 'SportsActivityLocation', '@id': ORIGIN + '/#business', name: 'Padel With Giviko', url: ORIGIN + '/', image: ORIGIN + '/og-image.jpg', telephone: '+' + site.whatsapp, priceRange: `${Math.min(...nums)}-${Math.max(...nums)} GEL`, address: { '@type': 'PostalAddress', streetAddress: t(site, 'address').split(',')[0], addressLocality: lang === 'ka' ? 'თბილისი' : 'Tbilisi', addressCountry: 'GE' }, geo: { '@type': 'GeoCoordinates', latitude: site.lat, longitude: site.lng }, founder: { '@type': 'Person', name: lang === 'ka' ? 'გივიკო ლემონჯავა' : 'Giviko Lemonjava', jobTitle: lang === 'ka' ? 'პადელის მწვრთნელი' : 'Padel coach' }, sameAs }, ...(o.ld || [])];
-  const nav = NAV.map(p => `<a href="${to(p)}"${p === key ? ' aria-current="page"' : ''}${p === 'home' || p === 'contact' ? ' class="m"' : ''}>${u[p]}</a>`).join('');
+  const nav = NAV.map((p, i) => `<a style="--n:${i}" href="${to(p)}"${p === key ? ' aria-current="page"' : ''}${p === 'home' || p === 'contact' ? ' class="m"' : ''}>${u[p]}</a>`).join('');
   const html = `<!DOCTYPE html>
 <html lang="${lang}">
 <head>
@@ -131,11 +131,12 @@ ${o.home ? HERO.map(([k]) => `<link rel="preload" as="image" type="image/avif" m
 </head>
 <body data-wa="${site.whatsapp}"${o.home ? ' class="home"' : ''}>
 <a class="skip" href="#main">${u.skip}</a>
-<header class="nav"><div class="nav-inner"><a class="brand" href="${to('home')}">${LOGO}</a><nav id="nav" aria-label="${u.menu}">${nav}</nav><div class="nav-actions"><a class="lang" href="${href(o.noindex ? '' : s, other)}" hreflang="${other}" lang="${other}" aria-label="${u.langShort}, ${u.lang}">${u.langShort}</a>${btn(to('contact'), `${u.bookShort}<span class="full">${u.book.slice(u.bookShort.length)}</span>`)}<button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="${u.menu}"><i></i><i></i></button></div></div></header>
+<header class="nav"><div class="nav-inner"><a class="brand" href="${to('home')}">${LOGO}</a><nav id="nav" aria-label="${u.menu}">${nav}<span class="nav-c"><a style="--n:7" href="tel:+${site.whatsapp}">${esc(site.phone)}</a><a style="--n:8" href="https://instagram.com/${esc(site.instagram)}" target="_blank" rel="noopener">@${esc(site.instagram)}</a></span></nav><div class="nav-actions"><a class="lang" href="${href(o.noindex ? '' : s, other)}" hreflang="${other}" lang="${other}" aria-label="${u.langShort}, ${u.lang}">${u.langShort}</a>${btn(to('contact'), `${u.bookShort}<span class="full">${u.book.slice(u.bookShort.length)}</span>`)}<button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="${u.menu}"><i></i><i></i></button></div></div></header>
 <main id="main">${body}</main>
 <footer class="site-footer on-dark"><div class="wrap"><div class="foot"><a class="brand" href="${to('home')}">${LOGO}</a><nav aria-label="${lang === 'ka' ? 'ქვედა მენიუ' : 'Footer'}">${nav}</nav><div class="foot-c"><a href="tel:+${site.whatsapp}">${esc(site.phone)}</a><a href="${esc(wa(u.waHello))}" target="_blank" rel="noopener">WhatsApp</a><a href="https://instagram.com/${esc(site.instagram)}" target="_blank" rel="noopener">@${esc(site.instagram)}</a><a href="${site.maps}" target="_blank" rel="noopener">${T(site, 'venue')}</a></div></div></div></footer>
 <aside aria-label="${lang === 'ka' ? 'სწრაფი კავშირი' : 'Quick contact'}"><a class="float-wa" href="${esc(wa(u.waHello))}" target="_blank" rel="noopener" aria-label="WhatsApp">${WA_ICON}</a></aside>
-<script src="/app.js" defer></script><script src="/motion.js" type="module" async></script>
+<div class="bar" aria-hidden="true"><i></i></div>
+<script src="/app.js" defer onerror="document.documentElement.classList.remove('js')"></script>
 </body></html>`;
   const f = path.join(OUT, (href(s) === '/' ? '/index' : href(s) === '/en' ? '/en/index' : href(s)) + '.html');
   fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, html);
@@ -221,7 +222,7 @@ ${cta()}`, { home: 1 });
 }
 
 fs.cpSync(path.join(ROOT, 'public'), OUT, { recursive: true });
-await esbuild({ entryPoints: { journey: path.join(ROOT, 'src/journey/main.js'), motion: path.join(ROOT, 'src/motion.js') }, bundle: true, minify: true, format: 'esm', target: 'es2020', legalComments: 'none', outdir: OUT });
+await esbuild({ entryPoints: { journey: path.join(ROOT, 'src/journey/main.js') }, bundle: true, minify: true, format: 'esm', target: 'es2020', legalComments: 'none', outdir: OUT });
 for (const f of ['style.css', 'app.js']) fs.copyFileSync(path.join(ROOT, 'src', f), path.join(OUT, f));
 fs.mkdirSync(path.join(OUT, 'admin'), { recursive: true });
 fs.copyFileSync(path.join(ROOT, 'node_modules/@sveltia/cms/dist/sveltia-cms.js'), path.join(OUT, 'admin/sveltia-cms.js'));

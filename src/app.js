@@ -4,7 +4,9 @@ const wa = text => `https://wa.me/${document.body.dataset.wa}?text=${encodeURICo
 
 // menu
 const burger = $('.burger'), nav = $('#nav');
-const menu = open => { burger.setAttribute('aria-expanded', open); nav.classList.toggle('open', open); };
+// full screen: the page behind it can't be reached while it is open
+const menu = open => { burger.setAttribute('aria-expanded', open); nav.classList.toggle('open', open); $('.nav').classList.toggle('menu', open); $$('main,footer,body>aside').forEach(x => { x.inert = open; }); };
+matchMedia('(min-width:1101px)').addEventListener('change', e => e.matches && menu(false));
 burger.onclick = () => menu(burger.getAttribute('aria-expanded') !== 'true');
 nav.onclick = e => e.target.closest('a') && menu(false);
 addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { menu(false); burger.focus(); } });
@@ -16,13 +18,40 @@ $$('[data-reveal],[data-mask],[data-split]').forEach(el => io.observe(el));
 // the picture you click becomes the picture of the next page (cross-document view transition)
 document.addEventListener('click', e => { const a = e.target.closest('.ix,.lead-a'), p = a && $('.ph', a); if (p && !e.metaKey && !e.ctrlKey) { $$('.shot').forEach(x => x.classList.remove('shot')); p.classList.add('shot'); } });
 
+// a link to a place on this page glides there; everything else scrolls the browser's own way
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+document.addEventListener('click', e => { const a = e.target.closest('a[href*="#"]'); if (calm || !a || e.defaultPrevented || a.pathname !== location.pathname || !a.hash) return; const h = document.documentElement; h.style.scrollBehavior = 'smooth'; setTimeout(() => { h.style.scrollBehavior = ''; }, 900); });
+
+// the line under a row of choices slides to the chosen one
+$$('.tabs,.opts[role=group],.chips').forEach(row => {
+  const line = document.createElement('i'); line.className = 'ind'; line.setAttribute('aria-hidden', 'true');
+  const move = () => { const b = $('[aria-selected=true],[aria-pressed=true]', row); if (!b?.offsetWidth) return; line.style.transform = `translate(${b.offsetLeft}px,${b.offsetTop + b.offsetHeight - row.offsetHeight}px) scaleX(${b.offsetWidth / 100})`; };
+  row.append(line); move(); new MutationObserver(move).observe(row, { subtree: true, attributeFilter: ['aria-selected', 'aria-pressed'] }); new ResizeObserver(move).observe(row);
+});
+
+// mouse only: the ball takes the cursor's place over pictures that open something, main buttons lean towards the pointer
+if (!calm && matchMedia('(hover:hover) and (pointer:fine)').matches) {
+  const ball = document.createElement('div'), M = '.ix .ph,.lead-a .ph,.k-i,.reel-g .ph'; ball.className = 'ball'; ball.setAttribute('aria-hidden', 'true');
+  ball.innerHTML = '<svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="26"/><path d="M8 13c11 6 11 24 0 30M48 13c-11 6-11 24 0 30M23 33l10-10M25 23h8v8"/></svg>';
+  document.body.append(ball); document.documentElement.classList.add('has-ball');
+  let x = 0, y = 0, px = 0, py = 0, on = false, raf = 0, btn = null;
+  const step = () => { px += (x - px) * .3; py += (y - py) * .3; ball.style.transform = `translate(${px}px,${py}px)`; raf = on || Math.abs(x - px) + Math.abs(y - py) > .5 ? requestAnimationFrame(step) : 0; };
+  const drop = () => { if (btn) { btn.style.setProperty('--x', '0px'); btn.style.setProperty('--y', '0px'); btn = null; } };
+  addEventListener('pointermove', e => {
+    x = e.clientX; y = e.clientY; const over = !!e.target.closest?.(M), b = e.target.closest?.('.btn:not(.line)');
+    if (over !== on) { on = over; ball.classList.toggle('on', on); if (on && !raf) { px = x; py = y; } } if (on && !raf) raf = requestAnimationFrame(step);
+    if (b !== btn) drop(); if (b) { btn = b; b.classList.add('pull'); const r = b.getBoundingClientRect(); b.style.setProperty('--x', ((x - r.left) / r.width - .5) * 8 + 'px'); b.style.setProperty('--y', ((y - r.top) / r.height - .5) * 6 + 'px'); }
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', () => { on = false; ball.classList.remove('on'); drop(); });
+}
+
 // WhatsApp clicks as conversions
 document.addEventListener('click', e => { const a = e.target.closest('a[href^="https://wa.me"]'); if (a) track('whatsapp_click', { page: location.pathname }); });
 
 // header: out of the way going down, back as soon as you go up
 const bar = $('.nav'); let y0 = scrollY;
 addEventListener('scroll', () => { const y = scrollY; bar.classList.toggle('top', y < 40); if (Math.abs(y - y0) > 6) { bar.classList.toggle('away', y > y0 && y > 300 && !nav.classList.contains('open') && !bar.contains(document.activeElement?.matches(':focus-visible') ? document.activeElement : null)); y0 = y; } }, { passive: true });
-bar.classList.toggle('top', scrollY < 40);
+bar.classList.toggle('top', scrollY < 40); bar.addEventListener('focusin', () => bar.classList.remove('away'));
 
 // buttons that change what the court shows (they swap the text on their own if the 3D court is off)
 $$('.opts[role=group]').forEach(g => $$('button', g).forEach(b => b.onclick = () => {
