@@ -6,6 +6,8 @@ Static site in Georgian (`/`) and English (`/en`), built from JSON content.
 - `src/` page templates (`build.mjs`), styles and browser script
 - `src/journey/` the 3D court on the home page (`stage.js` the scene and camera, `main.js` controls, markers on the racket, when to draw); its texts are in `content/experience.json`, still frames for devices without 3D in `public/img/still/`
 - `public/` images, icons and the editing panel (`/admin`, Sveltia CMS)
+- Fonts are our own files in `public/fonts` (declared at the top of `src/style.css`), cut down to the letters the site uses; accented Latin letters load from a separate small file only when a page has them
+- A photo in `public/img/ph` may have smaller copies next to it (`name-480.webp`, `-700`, `-1000`, `-1200`); the build offers whichever exist to the browser
 
 `npm install && npm run build` writes the site to `dist/`.
 
