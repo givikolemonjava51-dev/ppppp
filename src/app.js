@@ -97,6 +97,7 @@ if (cfg) {
   const inUrl = new URLSearchParams(location.search).has('what');
   if (inUrl) read(location.search); else try { read(sessionStorage.getItem(KEY) || ''); } catch {}
   cfg.onchange = e => { run(); keep(true); track('price_pick', { [e.target.name]: e.target.value }); }; run(); keep(inUrl); byHash(); addEventListener('hashchange', byHash);
+  $$('.from .bc-t').forEach(a => a.addEventListener('click', e => { e.preventDefault(); history.replaceState(history.state, '', a.hash); byHash(); }));
 }
 // service cards: a card grows into a window with everything about that training, and shrinks back into the card.
 // Close button, Esc, a click outside, the phone's back button and a pull down on the picture all close it

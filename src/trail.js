@@ -1,9 +1,9 @@
-// The brand's lime ball on the home page. It leaves the hero, bounces from section to section and settles as the full stop of the prices heading.
+// The brand's lime ball on the home page. It leaves the hero, bounces from section to section and settles as the full stop of the community heading.
 // Its place depends only on how far the page is scrolled: nothing moves on its own, nothing is pinned, nothing can be pressed.
 // If its way would cross text or a button on this screen, it is not shown at all.
 (() => {
-  const $ = (s, r = document) => r.querySelector(s), main = $('main'), hero = $('.hero'), lab = $('.cost h2'), cards = [...document.querySelectorAll('.kk .bc')];
-  if (!hero || !lab || cards.length < 3 || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const $ = (s, r = document) => r.querySelector(s), main = $('main'), hero = $('.hero'), lab = $('.crew h2'), meet = $('.meet .bc'), cards = [...document.querySelectorAll('.kk .bc')];
+  if (!hero || !lab || !meet || cards.length < 3 || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
   const cv = document.createElement('canvas'), cx = cv.getContext('2d'); cv.className = 'pb'; cv.setAttribute('aria-hidden', 'true'); cv.hidden = true; main.append(cv);
 
   // --- the ball: a lit sphere with felt and a seam that turns with it
@@ -35,24 +35,27 @@
   const box = (e, r = e.getBoundingClientRect(), t = main.getBoundingClientRect()) => ({ l: r.left - t.left, r: r.right - t.left, t: r.top - t.top, b: r.bottom - t.top });
   // the text itself, where it will stand once its reveal is over
   const words = e => { const g = document.createRange(); g.selectNodeContents(e); const b = box(null, g.getBoundingClientRect()), m = e.closest('[data-split]'), y = m ? new DOMMatrix(getComputedStyle(m).transform).m42 : 0; b.t -= y; b.b -= y; return b; };
+  // the last line of a heading
+  const tail = e => { const b = words(e), g = document.createRange(); g.selectNodeContents(e); const l = [...g.getClientRects()].at(-1), all = g.getBoundingClientRect(); return { l: b.l, r: b.l + l.right - all.left, t: b.b - (all.bottom - l.top), b: b.b }; };
   // two ways: across the cards on a wide screen, down the right side on a narrow one
   const plan = () => { const W = main.clientWidth; on = (W > 860 && lay(W, false)) || (W <= 1100 && lay(W, true)); cv.hidden = !on; main.classList.toggle('pb-on', on); main.classList.toggle('pb-n', on && slim); now = was = null; if (on) go(); };
   const lay = (W, phone) => {
     slim = phone; const H = innerHeight, top = main.getBoundingClientRect().top + scrollY;
     size(W <= 860 ? 13 : Math.max(17, Math.min(22, W * .0145)));
-    const h = box(hero), t = words(lab), C = cards.map(c => box(c)), foot = Math.max(...C.map(c => c.b)), p = [], at = (x, y, view, up, bend = 1) => { const last = p.at(-1), s = y + top - H * view; p.push({ x, y, s: last ? Math.max(s, last.s + 90) : 0, up, bend }); };
+    const h = box(hero), m = box(meet), t = tail(lab), C = cards.map(c => box(c)), p = [], at = (x, y, view, up, bend = 1) => { const last = p.at(-1), s = y + top - H * view; p.push({ x, y, s: last ? Math.max(s, last.s + 90) : 0, up, bend }); };
     // resting on the line of the title, right after the last letter
     const fs = parseFloat(getComputedStyle(lab).fontSize), X = t.r + R + fs * .12, Y = (t.t + t.b) / 2 + fs * .34 - R;
     if (phone) {
       const c = C[0], hd = words($('.k-h h2')), ln = words($('.k-h .cta')), gaps = C.slice(1).map((n, i) => (C[i].r + n.l) / 2).filter((x, i) => C[i + 1].l > C[i].r && x < W - R), land = gaps.find(x => x > hd.r + R + 8 && (x + R + 8 < ln.l || ln.t > hd.b - 4)) || (ln.t < hd.b - 4 ? (hd.r + ln.l) / 2 : hd.r + R + 10), hide = land - R * 4;
       p.push({ x: Math.min(W - 24 - R, W > 600 ? land + 40 : W), y: h.b - R, s: 0 });
       at(land, c.t - R, .66, 0, 2); at(hide, c.t + R * 4, .6, 34);
-      at(X + 34, foot - R * 2, .7, 0); at(X + 6, Y, .62, 0, .8); at(X, Y, .58, 7);
+      at(W - R - 12, m.t - R, .72, 0); at(W * .6, m.t + R * 4, .62, 30);
+      p.push({ x: X + 34, y: m.b - R * 2, s: Math.max(p.at(-1).s + 90, m.b + top - H * .86), up: 0, bend: 1 }); at(X + 6, Y, .62, 0, .8); at(X, Y, .58, 7);
     } else {
-      const d = words($('.hero h1 b')), k = C[1], w = k.r - k.l, link = box($('.h-c').lastElementChild);
+      const d = words($('.hero h1 b')), k = C[1], w = k.r - k.l, link = box($('.h-c').lastElementChild), lane = m.l + (m.r - m.l) * .72;
       p.push({ x: d.r - R * .8, y: d.b - R, s: 0 });
       at(Math.max(d.r + R * .4, link.r + R + 22), h.b - R, .66, 0, .34); at(k.l + w * .16, k.t - R, .62, 74); at(k.l + w * .3, k.t + R * 3, .58, 48);
-      at(X + 70, foot - R * 2, .74, 0); at(X + 10, Y, .62, 0, .8); at(X, Y, .56, 9);
+      at(Math.max(lane + 60, k.l), m.t - R, .66, 0); at(m.l + (m.r - m.l) * .5, m.b - R * 4, .74, 96); at(X + 10, Y, .62, 0, .8); at(X, Y, .56, 9);
     }
     legs = p.slice(1).map((b, i) => ({ a: p[i], b })); end = p.at(-1).s;
     return free(phone);
@@ -63,9 +66,9 @@
     const T = up ? Math.sqrt(up) / (Math.sqrt(up) + Math.sqrt(Math.max(0, up + dy))) : 0, y = up ? g.a.y - up + up * ((k - T) / T) ** 2 : g.a.y + dy * k * k;
     return [g.a.x + (g.b.x - g.a.x) * k ** g.b.bend, y];
   };
-  // nothing readable or pressable may lie under it. The training cards are painted above it
+  // nothing readable or pressable may lie under it. The training cards and Giviko's poster are painted above it
   const free = phone => {
-    const list = [...hero.querySelectorAll('h1 i,p,.cta,.more'), ...document.querySelectorAll('.k-h h2,.k-h .cta,.cost h2,.cost .sh p,.cost .sh .btn' )].map(e => { const b = words(e); if (e.closest('h1') && $('b', e)) b.r = box($('b', e)).l; b.e = e; return b; }), last = place(end);
+    const list = [...hero.querySelectorAll('h1 i,p,.cta,.more'), ...document.querySelectorAll('.k-h h2,.k-h .cta,.k-p span,.k-p .more,.crew h2,.crew-t p,.crew-t .cta' )].map(e => { const b = words(e); if (e.closest('h1') && $('b', e)) b.r = box($('b', e)).l; b.e = e; return b; }), last = place(end);
     if (last[0] + R > main.clientWidth - 12) return false;
     for (let s = 40; s <= end; s += 6) { const [x, y] = place(s); const hit = list.find(b => x + R - 1 > b.l && x - R + 1 < b.r && y + R - 1 > b.t && y - R + 1 < b.b); if (hit) { why = `${s} ${hit.e.className || hit.e.tagName} ${hit.e.textContent.slice(0, 20)}`; return false; } }
     return true;
