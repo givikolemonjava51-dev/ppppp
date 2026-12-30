@@ -21,3 +21,11 @@ Three steps: training, package, WhatsApp. `src/booking.js` runs it and loads onl
 The About page grid reads `content/about.json`. Journey, flag football and the intro video appear only once those fields are filled in.
 
 The lime ball on the home page is `src/trail.js`. Its two ways (wide and narrow screens) are in `lay()`. It measures the page and hides itself when its way would cross text or a button.
+
+## Brand shapes
+
+- `src/cards.js` draws every card outline. `.bc` = card with a hollow bottom-right corner for the round `.bc-go`; own corners in `data-cut="top left,top right,bottom left"` (plus is round, minus is cut straight), phones in `data-cut-s`. `data-frame` gives the same corners to a photo without a button.
+- Layers inside a card: `.bc-s` clipped background, `.bc-c` cut-outs that may stand out of the top (`--pop`), `.bc-b` words.
+- `sign()` in `src/build.mjs` is the signature button. Only for the few main steps; everything else uses `btn()` or `more()`.
+- Article covers: `cover` (transparent cut-out) and `cover_mark_ka/en` (big sign) in the article, both optional: without them the article photo and the number in the title are used. Activities have `cover` and `mark`.
+- Cut-outs are in `public/img/cover`, 3D objects in `public/img/obj`; `-s.webp` is the half size for phones.
