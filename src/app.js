@@ -191,12 +191,12 @@ $$('[data-wa-form]').forEach(f => {
 // hub search and filter
 const grid = $('#grid');
 if (grid) {
-  const input = $('#q'), chips = $$('.chips button'), cards = $$('.ix', grid);
+  const input = $('#q'), chips = $$('.chips button'), cards = $$('[data-cat]', grid);
   let cat = new URLSearchParams(location.search).get('c') || '';
   if (!chips.some(c => c.dataset.f === cat)) cat = '';
   const run = () => {
     const words = input.value.toLowerCase().trim().split(/\s+/).filter(Boolean); let n = 0;
-    cards.forEach(c => { const ok = (!cat || c.dataset.cat === cat) && words.every(w => c.dataset.text.includes(w)); c.hidden = !ok; n += ok; });
+    cards.forEach(c => { const ok = (!cat || c.dataset.cat === cat) && words.every(w => c.dataset.text.includes(w)); c.hidden = !ok; n += ok; }); grid.classList.toggle('some', n < cards.length);
     $('#none').hidden = n > 0; chips.forEach(c => c.setAttribute('aria-pressed', c.dataset.f === cat));
   };
   chips.forEach(c => c.onclick = () => { cat = c.dataset.f; run(); });

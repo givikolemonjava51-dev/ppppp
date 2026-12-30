@@ -64,6 +64,20 @@ collections:
     label: ფოტო
     widget: image
     hint: ატვირთე დიდი ფოტო, სასურველია 1500 პიქსელზე განიერი.
+  - name: cover
+    label: ყდის ამოჭრილი ფოტო (PNG ან WebP გამჭვირვალე ფონით)
+    widget: image
+    required: false
+    hint: თუ ცარიელია, ყდაზე სტატიის ფოტო ჩანს.
+  - name: cover_mark_ka
+    label: დიდი ნიშანი ყდაზე (ქართული)
+    widget: string
+    required: false
+    hint: 1-4 სიმბოლო. თუ ცარიელია, სათაურის რიცხვი ჩანს.
+  - name: cover_mark_en
+    label: დიდი ნიშანი ყდაზე (English)
+    widget: string
+    required: false
   - name: date
     label: თარიღი
     widget: datetime
