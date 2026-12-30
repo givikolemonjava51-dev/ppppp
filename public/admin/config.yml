@@ -482,6 +482,57 @@ collections:
       - name: alt_en
         label: რა ჩანს ფოტოზე (English)
         widget: string
+  - name: about
+    label: გივიკოს შესახებ
+    file: content/about.json
+    description: ცარიელი ველი გვერდზე არ ჩანს.
+    fields:
+    - name: quote_ka
+      label: შენი ფრაზა (ქართული)
+      widget: string
+      required: false
+    - name: quote_en
+      label: შენი ფრაზა (English)
+      widget: string
+      required: false
+    - name: languages
+      label: ენები
+      widget: list
+    - name: journey_ka
+      label: გზა სპორტში (ქართული)
+      widget: markdown
+      required: false
+    - name: journey_en
+      label: გზა სპორტში (English)
+      widget: markdown
+      required: false
+    - name: journey_photo
+      label: 'ფოტო: გზა სპორტში'
+      widget: image
+      hint: ატვირთე დიდი ფოტო, სასურველია 1500 პიქსელზე განიერი.
+      required: false
+    - name: flag_ka
+      label: ფლაგ-ფეხბურთი (ქართული)
+      widget: markdown
+      required: false
+    - name: flag_en
+      label: ფლაგ-ფეხბურთი (English)
+      widget: markdown
+      required: false
+    - name: flag_photo
+      label: 'ფოტო: ფლაგ-ფეხბურთი'
+      widget: image
+      hint: ატვირთე დიდი ფოტო, სასურველია 1500 პიქსელზე განიერი.
+      required: false
+    - name: video
+      label: მოკლე ვიდეო შენ შესახებ (MP4)
+      widget: file
+      required: false
+    - name: poster
+      label: ვიდეოს გარეკანი
+      widget: image
+      hint: ატვირთე დიდი ფოტო, სასურველია 1500 პიქსელზე განიერი.
+      required: false
   - name: events
     label: ღონისძიებები
     file: content/events.json

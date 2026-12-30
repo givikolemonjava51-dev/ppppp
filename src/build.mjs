@@ -230,9 +230,21 @@ ${cta()}`, { home: 1 });
   { ld: programs.map(p => ({ '@type': 'Service', name: t(p, 'title'), description: t(p, 'short'), provider: { '@id': ORIGIN + '/#business' }, areaServed: 'Tbilisi' })) });
 
  /* about */
- page('about', 'about', `<section class="meet about-hero on-dark"><div class="wrap">${giant}${portrait(ka ? 'გივიკო ლემონჯავა' : 'Giviko Lemonjava', 1)}<div class="meet-t"><h1>${u.aboutH}</h1><p>${T(site, 'intro')}</p></div></div></section>
-<section class="about-b"><div class="wrap split"><div class="prose">${marked.parse(t(site, 'about'))}</div>${ph(P('trio'), ka ? 'მწვრთნელი მოსწავლეებს დარტყმას უხსნის' : 'The coach explaining a shot to students', 'p32')}</div></section>
-<section class="approach"><div class="wrap"><h2 data-split>${u.approachH}</h2><ol>${approach.map(a => `<li><h3>${T(a, 'title')}</h3><p>${T(a, 'text')}</p></li>`).join('')}</ol></div></section>${where()}${cta()}`);
+ {
+  const A = JSON.parse(fs.readFileSync(process.env.ABOUT || path.join(ROOT, 'content/about.json'), 'utf8')), L = (a, b) => ka ? a : b;
+  // facts Giviko has not given yet stay out of the page until the field is filled in
+  const fact = (k, h) => t(A, k) ? `<div class="b-f b-${k}${A[k + '_photo'] ? ' has' : ''}">${A[k + '_photo'] ? ph(A[k + '_photo'], '', '', { sizes: '(max-width:860px) 100vw, 40vw' }) : ''}<div><h2>${h}</h2>${marked.parse(t(A, k))}</div></div>` : '';
+  const facts = [fact('journey', L('ჩემი გზა სპორტში', 'My way in sport')), fact('flag', L('ფლაგ-ფეხბურთი', 'Flag football')), isFile(A.video) ? `<div class="b-v"><h2>${L('გამარჯობა კორტიდან', 'Hello from the court')}</h2>${film(A.video, A.poster, L('გივიკო საკუთარ თავს წარადგენს', 'Giviko introduces himself'))}</div>` : ''].filter(Boolean);
+  page('about', 'about', `<section class="bento"><div class="wrap"><div class="b-me on-dark">${portrait(L('გივიკო ლემონჯავა', 'Giviko Lemonjava'), 1)}</div>
+<div class="b-hi on-dark">${giant}<div><h1>${u.aboutH}</h1><p>${T(site, 'intro')}</p></div></div>
+<div class="b-p1">${ph(P('trio'), L('მწვრთნელი მოსწავლეებს დარტყმას უხსნის', 'The coach explaining a shot to students'), '', { sizes: '(max-width:860px) 100vw, 40vw' })}</div>
+<div class="b-l"><h2>${L('გაკვეთილის ენა', 'Lesson languages')}</h2><ul>${A.languages.map(x => `<li lang="${/[ა-ჰ]/.test(x) ? 'ka' : 'en'}">${esc(x)}</li>`).join('')}</ul></div>
+<div class="b-t on-dark"><h2>${L('რატომ მომწონს მწვრთნელობა', 'Why I like coaching')}</h2>${marked.parse(t(site, 'about'))}</div>
+<div class="b-p2">${ph(P('lesson'), L('მწვრთნელი მოსწავლეს ბურთს აწვდის', 'The coach feeding a ball to a student'), '', { sizes: '(max-width:860px) 100vw, 60vw' })}</div>
+${t(A, 'quote') ? `<blockquote class="b-q"><p>${T(A, 'quote')}</p></blockquote>` : ''}
+<a class="b-w" href="${esc(site.maps)}" target="_blank" rel="noopener">${ph('/img/court-1.webp', '', '', { sizes: '(max-width:860px) 100vw, 50vw' })}<span><strong>${T(site, 'venue')}</strong>${T(site, 'address')}<em>${u.maps}${icon('arrow-up-right')}</em></span></a>${facts.length ? `<div class="b-x">${facts.join('')}</div>` : ''}</div></section>
+<section class="approach"><div class="wrap"><h2 data-split>${u.approachH}</h2><ol>${approach.map(a => `<li><h3>${T(a, 'title')}</h3><p>${T(a, 'text')}</p></li>`).join('')}</ol></div></section>${cta()}`);
+ }
 
  /* hub */
  const used = categories.filter(c => articles.some(a => a.category === c.id) || videos.some(v => v.category === c.id));

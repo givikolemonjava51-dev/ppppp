@@ -17,3 +17,5 @@ Never add invented prices or testimonials.
 ## Booking page (`/booking`, `/en/booking`)
 
 Three steps: training, package, WhatsApp. `src/booking.js` runs it and loads only there. Prices are never written in the page: `deals` in `src/build.mjs` makes every combination from `content/pricing.json`, and the price page, the training windows and booking all read it. The choice lives in the address (`program, what, players, time, group, days, step`), so a link can open any price directly, for example `/booking?what=pack&players=2&time=evening`. The pair price is the total for both; monthly prices are per person or per child. Card photos: `photo_wide` in `content/programs.json`.
+
+The About page grid reads `content/about.json`. Journey, flag football and the intro video appear only once those fields are filled in.
