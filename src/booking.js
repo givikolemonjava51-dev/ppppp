@@ -40,7 +40,7 @@
     h1.textContent = X.heads[S.step][0]; $('.bk-h .lead').textContent = X.heads[S.step][1];
     $$('.bk-n button').forEach((b, i) => { b.disabled = i > 0 && !S.program; b.toggleAttribute('data-done', i + 1 < S.step); i + 1 === S.step ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'); });
     $('.bk-1').hidden = S.step !== 1; $('.bk-2').hidden = S.step === 1; $('.bk-q').hidden = S.step !== 1; form.hidden = S.step !== 2;
-    $$('.bc').forEach(c => { const on = c.dataset.p === S.program; c.classList.toggle('on', on); $('.bc-s', c).hidden = !on; });
+    $$('.bc').forEach(c => c.classList.toggle('on', c.dataset.p === S.program));
     if (!S.program) { bar.hidden = true; return; }
     const o = X.deals[key()], pic = $('.bc-i img', card()), title = $('.bc-t', card()).textContent;
     // step 2: only what belongs to this training
@@ -83,17 +83,25 @@
 
   $$('[data-go]').forEach(b => { b.onclick = () => go(+b.dataset.go); });
   $$('[data-pick]').forEach(a => { a.onclick = e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); S.program = a.dataset.pick; go(2); track('booking_program', { program: S.program }); }; });
-  // details: several can stay open side by side for comparing
+  // the cards: one open at a time. Opening is only looking, the button inside is what chooses
+  const panel = c => c.nextElementSibling, EASE = 420; let ride = 0;
   $$('.bx').forEach(x => { x.inert = true; });
-  const open = (id, on) => { const x = document.getElementById(id); x.classList.toggle('open', on); x.inert = !on; const c = x.previousElementSibling; c.classList.toggle('exp', on); $$('[aria-expanded]', c).forEach(b => b.setAttribute('aria-expanded', on)); };
-  $$('[aria-controls^="x-"]').forEach(b => { b.onclick = () => { const id = b.getAttribute('aria-controls'), x = document.getElementById(id), on = !x.classList.contains('open'); open(id, on); if (!on && x.contains(b)) { const t = $('.bc-t', x.previousElementSibling); t.focus({ preventScroll: true }); if (t.getBoundingClientRect().top < 80) x.previousElementSibling.scrollIntoView({ block: 'start', behavior: still.matches ? 'instant' : 'smooth' }); } }; });
-  $$('.bc').forEach(c => { c.addEventListener('click', e => { if (!e.target.closest('a,button')) $('.bc-t', c).click(); }); });
+  const set = (c, on) => { const x = panel(c); c.classList.toggle('exp', on); x.classList.toggle('open', on); x.inert = !on; $('.bc-t', c).setAttribute('aria-expanded', on); };
+  // while one closes above and another opens, the header you pressed stays where your finger is; it only glides up if the details would open off screen
+  const hold = (c, on) => {
+    cancelAnimationFrame(ride); const from = c.getBoundingClientRect().top, t0 = performance.now(), calm = still.matches; let to = from;
+    if (on) { const h = c.offsetHeight, room = innerHeight - (from + h); if (room < 280) to = Math.max(76, Math.min(from, innerHeight - h - 280)); } if (from < 76) to = 76;
+    const step = now => { const k = calm ? 1 : Math.min(1, (now - t0) / EASE), e = 1 - (1 - k) ** 3, d = c.getBoundingClientRect().top - (from + (to - from) * e); if (Math.abs(d) > .5) scrollBy({ top: d, behavior: 'instant' }); if (k < 1) ride = requestAnimationFrame(step); };
+    ride = requestAnimationFrame(step);
+  };
+  for (const e of ['wheel', 'touchmove']) addEventListener(e, () => cancelAnimationFrame(ride), { passive: true });
+  $$('.bc').forEach(c => { c.onclick = () => { const on = !c.classList.contains('exp'); hold(c, on); $$('.bc.exp').forEach(o => o !== c && set(o, false)); set(c, on); if (on) track('booking_details', { program: c.dataset.p }); }; });
 
   form.onchange = e => { const { name, value } = e.target; if (name === 'days') S.days = $$('[name=days]:checked', form).map(i => i.value); else S[name] = value; save(); draw(name !== 'days'); track('price_pick', { [name]: value }); };
   $$('.bk-w').forEach(a => a.addEventListener('click', () => track('booking_whatsapp', { choice: key() })));
   addEventListener('popstate', () => { const was = S.step; const f = () => { if (location.search) read(location.search); else S.step = 1; lang.href = langBase + location.search; draw(); }; move(f, true); });
 
   if (location.search && /[?&](program|what|players)=/.test(location.search)) { read(location.search); if (S.program) save(); }
-  else { try { read(sessionStorage.getItem('bk') || sessionStorage.getItem('cfg') || ''); } catch {} S.step = 1; }
+  // a plain link to booking starts with nothing chosen
   draw(); delete bk.dataset.wait;
 })();
