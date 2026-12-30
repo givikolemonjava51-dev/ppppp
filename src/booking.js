@@ -106,7 +106,7 @@
     };
     $('.bc-s', c).style.clipPath = `path("${path(0)}")`;
     // the person may stand out of the top edge, but follows the same shape at the sides and below
-    const o = $('.bc-c', c); if (o) { const p = path(up); o.style.clipPath = `path("M0 0L${w} 0${p.slice(p.indexOf(`L${w} ${f(h - D - GAP - s + up)}`)).replace('Z', '')}Z")`; }
+    const o = $('.bc-c', c); if (o) { const p = path(up); o.style.clipPath = `path("M0 -40L${w} -40${p.slice(p.indexOf(`L${w} ${f(h - D - GAP - s + up)}`)).replace('Z', '')}Z")`; }
   };
   const cardsRO = new ResizeObserver(es => es.forEach(e => shape(e.target))); $$('.bc').forEach(c => cardsRO.observe(c));
 
