@@ -97,18 +97,44 @@ if (cfg) {
   if (inUrl) read(location.search); else try { read(sessionStorage.getItem(KEY) || ''); } catch {}
   cfg.onchange = e => { run(); keep(true); track('price_pick', { [e.target.name]: e.target.value }); }; run(); keep(inUrl); byHash(); addEventListener('hashchange', byHash);
 }
-// service cards: a card opens a window with everything about that training. Close button, Esc, a click outside and the phone's back button all close it
+// service cards: a card grows into a window with everything about that training, and shrinks back into the card.
+// Close button, Esc, a click outside, the phone's back button and a pull down on the picture all close it
 const kd = $$('.kd');
 if (kd.length && kd[0].showModal) {
-  const sync = () => { const id = history.state?.k; kd.forEach(d => { if (d.id !== id && d.open) d.close(); else if (d.id === id && !d.open) { d.showModal(); $('.kd-b', d).scrollTop = 0; } }); };
-  let leaving = false, next = null; // the way back takes a moment: a card pressed meanwhile waits for it
-  const show = id => { if (leaving) { next = id; return; } history.pushState({ k: id }, ''); sync(); };
+  const cardOf = id => $(`[data-k="${id}"]`), still = matchMedia('(prefers-reduced-motion:reduce)'), root = document.documentElement;
+  let cur = null, leaving = false, next = null; // the way back in history takes a moment: a card pressed meanwhile waits for it
+  const set = (id, move = true) => {
+    if (id === cur) return;
+    const from = cur; cur = id;
+    const d = document.getElementById(id || from), a = cardOf(d.id), act = () => {
+      if (from) { const w = document.getElementById(from); w.close(); w.style.translate = ''; cardOf(from).classList.remove('out'); cardOf(from).focus({ preventScroll: true }); }
+      if (id) { const im = $('.kd-a img', d); im.removeAttribute('srcset'); im.removeAttribute('loading'); im.src = $('img', a).currentSrc || $('img', a).src; /* the very same picture, already loaded: no flash */ root.classList.toggle('sb', innerWidth > root.clientWidth); d.showModal(); $('.kd-b', d).scrollTop = 0; a.classList.add('out'); }
+    };
+    const box = a.getBoundingClientRect(), seen = box.bottom > 0 && box.top < innerHeight && box.right > 0 && box.left < innerWidth;
+    if (!move || !document.startViewTransition || still.matches || !seen || (id && from)) return act();
+    // the same three pieces in both places: blue panel, person, title. The browser moves them from one to the other
+    const name = on => [['.k-i', '.kd-a', 'k-box'], ['.k-i img', '.kd-a img', 'k-man'], ['.k-p', '.kd-a h2', 'k-ttl']].forEach(([x, y, n]) => { $(x, a).style.viewTransitionName = on === 'card' ? n : ''; $(y, d).style.viewTransitionName = on === 'win' ? n : ''; });
+    root.classList.add('vt-k'); root.classList.toggle('vt-out', !id); name(id ? 'card' : 'win');
+    const v = document.startViewTransition(() => { act(); name(id ? 'win' : 'card'); });
+    v.finished.finally(() => { if (cur !== id) return; name(); root.classList.remove('vt-k', 'vt-out'); });
+  };
+  const show = id => { if (leaving) { next = id; return; } history.pushState({ k: id }, ''); set(id); };
+  const bye = () => { if (history.state?.k === cur) { leaving = true; history.back(); } set(null); };
   $$('[data-k]').forEach((a, i) => { a.onclick = e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); show(a.dataset.k); track('service_open', { n: i + 1 }); }; });
   kd.forEach(d => {
-    d.onclick = e => { if (e.target === d || e.target.closest('.kd-x')) d.close(); };
-    d.addEventListener('close', () => { if (history.state?.k === d.id) { leaving = true; history.back(); }; });
+    d.onclick = e => { if (e.target === d || e.target.closest('.kd-x')) bye(); };
+    d.addEventListener('cancel', e => { if (e.target !== d) return; e.preventDefault(); bye(); });
+    d.addEventListener('close', () => { if (cur === d.id) { cardOf(d.id).classList.remove('out'); cur = null; if (history.state?.k === d.id) { leaving = true; history.back(); } } });
+    // the chosen price goes to the footer and its button, and to the price page if they look there next
+    d.addEventListener('change', e => { const o = e.target.dataset; if (!o.wa) return; const f = $('.kd-f', d); $('b', f).textContent = o.n; $('span', f).textContent = o.t; $('.btn', f).href = o.wa; f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); try { sessionStorage.setItem('cfg', o.q); } catch {} track('price_pick', { window: o.q }); });
+    // phones: pull the window down by its picture to close
+    const grip = $('.kd-a', d); let y0 = null, dy = 0, t0 = 0;
+    grip.addEventListener('pointerdown', e => { if (innerWidth > 860 || e.pointerType === 'mouse') return; y0 = e.clientY; dy = 0; t0 = e.timeStamp; grip.setPointerCapture(e.pointerId); d.classList.add('drag'); });
+    grip.addEventListener('pointermove', e => { if (y0 === null) return; dy = Math.max(0, e.clientY - y0); d.style.translate = `0 ${dy}px`; });
+    const drop = e => { if (y0 === null) return; y0 = null; d.classList.remove('drag'); if (e.type === 'pointerup' && (dy > 120 || (dy > 30 && dy / (e.timeStamp - t0) > .6))) bye(); else d.style.translate = ''; };
+    grip.addEventListener('pointerup', drop); grip.addEventListener('pointercancel', drop);
   });
-  addEventListener('popstate', () => { leaving = false; sync(); if (next) { const id = next; next = null; show(id); } }); if (history.state?.k) sync();
+  addEventListener('popstate', () => { leaving = false; set(history.state?.k || null); if (next) { const id = next; next = null; show(id); } }); if (history.state?.k && document.getElementById(history.state.k)) set(history.state.k, false);
 }
 
 // films: the first press loads and plays, then the browser's own controls are there. One plays at a time, and it stops when it leaves the screen
