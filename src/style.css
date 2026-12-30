@@ -388,3 +388,5 @@ main>.bento{padding:var(--s3) 0 var(--sec)}.bento>.wrap{display:grid;grid-templa
 .b-l{background:var(--tint);border-top:4px solid var(--dark)}.b-l h2{display:flex;align-items:center;gap:10px}.b-l h2::before{content:"";width:.7em;height:.7em;border-radius:50%;background:var(--accent);box-shadow:inset 0 0 0 1.5px var(--dark)}.b-l li+li{border-top-color:var(--rule-2)}
 .b-q p{font-size:clamp(2rem,4.3vw,4.4rem)}:lang(ka) .b-q p{font-size:clamp(1.6rem,3.2vw,3.3rem)}
 .bento .me{align-self:stretch}.b-f:not(.has){align-items:end;min-height:240px}
+/* the ball that travels down the home page: above the backgrounds, under the cards, the big name and the texts */
+main{position:relative}.pb{position:absolute;left:0;top:0;z-index:1;pointer-events:none;will-change:transform}.pb[hidden]{display:none}.pb-on .kk{position:relative;z-index:2}.pb-on .meet .giant{z-index:2}.pb-n>.meet{position:relative;z-index:2}@media print{.pb{display:none}}
