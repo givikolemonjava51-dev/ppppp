@@ -1,18 +1,20 @@
+// Any other piece gives its own corners in data-cut="top left,top right,bottom left[,slope]": plus is round, minus is cut straight. On phones data-cut-s wins.
 // The brand's card outline, shared by the booking page and the home page. Looks: .bc in style.css, markup: tcard() in build.mjs
 // the shape of a card: every corner is drawn, so it stays exact at any size. Bottom right is hollowed out around the round button.
 // Closed and open use the same commands with other numbers, so one flows into the other
 const $ = (s, r) => r.querySelector(s);
 const CUT = { 1: { tl: 30, tr: -46, bl: 30, dy: 0 }, 2: { tl: -40, tr: 30, bl: 30, dy: 0 }, 3: { tl: 30, tr: 30, bl: 30, dy: .055 }, 4: { tl: 30, tr: 104, bl: 30, dy: 0 } }, GAP = 7;
+// a corner from a to b around the corner point p: round (r > 0) or cut straight with softened ends (r < 0)
+const k = .5523, f = v => +v.toFixed(2);
+const corner = (p, a, b, r) => {
+  const R = Math.abs(r), z = .24, at = (d, t) => [p[0] + d[0] * R * t, p[1] + d[1] * R * t], j = (...v) => v.flat().map(f).join(' '), A = at(a, 1), B = at(b, 1), mid = (P, Q) => [P[0] + (Q[0] - P[0]) * z, P[1] + (Q[1] - P[1]) * z];
+  return r >= 0 ? `L${j(A)}C${j(at(a, 1 - k), at(b, 1 - k), B)}L${j(B)}C${j(B, B, B)}` : `L${j(at(a, 1 + z))}C${j(A, A, mid(A, B))}L${j(mid(B, A))}C${j(B, B, at(b, 1 + z))}`;
+};
 export const shape = c => {
   const w = c.offsetWidth, h = c.offsetHeight; if (!w) return;
-  const n = c.className.match(/bc-(\w+)/)[1], D = $('.bc-go', c).offsetWidth, on = c.classList.contains('exp'), joined = on && matchMedia('(max-width:639px)').matches, k = .5523, K = { ...CUT[n] };
+  const own = (matchMedia('(max-width:860px)').matches && c.dataset.cutS || c.dataset.cut)?.split(',').map(Number), D = $('.bc-go', c).offsetWidth, on = c.classList.contains('exp'), joined = on && matchMedia('(max-width:639px)').matches, K = own ? { tl: own[0], tr: own[1], bl: own[2], dy: own[3] || 0 } : { ...CUT[c.className.match(/bc-(\d)/)[1]] };
   if (on) for (const p in K) if (K[p] < 0) K[p] = K[p] * .55; if (joined) K.bl = 0;
-  const up = parseFloat(getComputedStyle(c).getPropertyValue('--pop')) || 0, m = D / 2 + GAP, s = D * .42, sb = joined ? 0 : s, f = v => +v.toFixed(2);
-  // a corner from a to b around the corner point p: round (r > 0) or cut straight with softened ends (r < 0)
-  const corner = (p, a, b, r) => {
-    const R = Math.abs(r), z = .24, at = (d, t) => [p[0] + d[0] * R * t, p[1] + d[1] * R * t], j = (...v) => v.flat().map(f).join(' '), A = at(a, 1), B = at(b, 1), mid = (P, Q) => [P[0] + (Q[0] - P[0]) * z, P[1] + (Q[1] - P[1]) * z];
-    return r >= 0 ? `L${j(A)}C${j(at(a, 1 - k), at(b, 1 - k), B)}L${j(B)}C${j(B, B, B)}` : `L${j(at(a, 1 + z))}C${j(A, A, mid(A, B))}L${j(mid(B, A))}C${j(B, B, at(b, 1 + z))}`;
-  };
+  const up = parseFloat(getComputedStyle(c).getPropertyValue('--pop')) || 0, m = D / 2 + GAP, s = D * .42, sb = joined ? 0 : s;
   const path = top => {
     const y = v => v + top; let d = `M0 ${f(y(h / 2))}`;
     const dy = w * K.dy * (on ? .4 : 1); d += corner([0, y(0)], [0, 1], [1, dy / w], K.tl) + corner([w, y(dy)], [-1, -dy / w], [0, 1], K.tr);
@@ -27,3 +29,10 @@ export const shape = c => {
 };
 const sized = new ResizeObserver(es => es.forEach(e => shape(e.target)));
 export const watch = c => sized.observe(c);
+// the same corners for a piece without a button: data-frame="top left,top right,bottom right,bottom left", plus is round, minus is cut straight
+const frame = e => {
+  const w = e.offsetWidth, h = e.offsetHeight; if (!w) return; const small = matchMedia('(max-width:860px)').matches, [a, b, c, d] = e.dataset.frame.split(',').map(v => v * (small ? .72 : 1));
+  e.style.borderRadius = 0; e.style.clipPath = `path("M0 ${f(h / 2)}${corner([0, 0], [0, 1], [1, 0], a)}${corner([w, 0], [-1, 0], [0, 1], b)}${corner([w, h], [0, -1], [-1, 0], c)}${corner([0, h], [1, 0], [0, -1], d)}Z")`;
+};
+const framed = new ResizeObserver(es => es.forEach(e => frame(e.target)));
+export const watchFrame = e => framed.observe(e);

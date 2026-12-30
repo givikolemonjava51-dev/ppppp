@@ -1,4 +1,4 @@
-import { watch } from './cards.js';
+import { watch, watchFrame } from './cards.js';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const track = (name, data) => window.gtag && gtag('event', name, data);
 const wa = text => `https://wa.me/${document.body.dataset.wa}?text=${encodeURIComponent(text)}`;
@@ -101,6 +101,7 @@ if (cfg) {
 // service cards: a card grows into a window with everything about that training, and shrinks back into the card.
 // Close button, Esc, a click outside, the phone's back button and a pull down on the picture all close it
 if (!$('.bk')) $$('.bc').forEach(watch);
+$$('[data-frame]').forEach(watchFrame);
 const kd = $$('.kd');
 if (kd.length && kd[0].showModal) {
   const cardOf = id => $(`[data-k="${id}"]`), still = matchMedia('(prefers-reduced-motion:reduce)'), root = document.documentElement;

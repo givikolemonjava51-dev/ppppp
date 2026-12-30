@@ -2,7 +2,7 @@
 // Its place depends only on how far the page is scrolled: nothing moves on its own, nothing is pinned, nothing can be pressed.
 // If its way would cross text or a button on this screen, it is not shown at all.
 (() => {
-  const $ = (s, r = document) => r.querySelector(s), main = $('main'), hero = $('.hero'), lab = $('.court-h h2'), meet = $('.meet'), cards = [...document.querySelectorAll('.kk .bc')];
+  const $ = (s, r = document) => r.querySelector(s), main = $('main'), hero = $('.hero'), lab = $('.court-h h2'), meet = $('.meet .bc'), cards = [...document.querySelectorAll('.kk .bc')];
   if (!hero || !lab || !meet || cards.length < 3 || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
   const cv = document.createElement('canvas'), cx = cv.getContext('2d'); cv.className = 'pb'; cv.setAttribute('aria-hidden', 'true'); cv.hidden = true; main.append(cv);
 
@@ -51,10 +51,10 @@
       p.push({ x: X + 34, y: m.b - R * 2, s: Math.max(p.at(-1).s + 90, m.b + top - H * .86), up: 0, bend: 1 });
       at(X + 6, Y, .62, 0, .8); at(X, Y, .58, 7);
     } else {
-      const d = words($('.hero h1 b')), k = C[1], w = k.r - k.l, link = box($('.h-c').lastElementChild), text = box($('.meet-t')), me = box($('.meet .me')), lane = Math.min(text.l - R - 16, (text.l + me.r) / 2);
+      const d = words($('.hero h1 b')), k = C[1], w = k.r - k.l, link = box($('.h-c').lastElementChild), lane = m.l + (m.r - m.l) * .72;
       p.push({ x: d.r - R * .8, y: d.b - R, s: 0 });
       at(Math.max(d.r + R * .4, link.r + R + 22), h.b - R, .66, 0, .34); at(k.l + w * .16, k.t - R, .62, 74); at(k.l + w * .3, k.t + R * 3, .58, 48);
-      at(Math.max(lane + 60, k.l), m.t - R, .66, 0); at(lane, m.b - R, .74, 96); at(X + 10, Y, .62, 90, .8); at(X, Y, .56, 9);
+      at(Math.max(lane + 60, k.l), m.t - R, .66, 0); at(m.l + (m.r - m.l) * .5, m.b - R * 4, .74, 96); at(X + 10, Y, .62, 90, .8); at(X, Y, .56, 9);
     }
     legs = p.slice(1).map((b, i) => ({ a: p[i], b })); end = p.at(-1).s;
     return free(phone);
@@ -67,7 +67,7 @@
   };
   // nothing readable or pressable may lie under it. Cards, the big name and (on phones) the whole portrait section are painted above it
   const free = phone => {
-    const list = [...hero.querySelectorAll('h1 i,p,.btn,.more'), ...document.querySelectorAll('.k-h h2,.k-h .more,.court-h h2,.court-h p,.court-h button' + (phone ? '' : ',.meet-t>*'))].map(e => { const b = words(e); if (e.closest('h1') && $('b', e)) b.r = box($('b', e)).l; b.e = e; return b; }), last = place(end);
+    const list = [...hero.querySelectorAll('h1 i,p,.btn,.more'), ...document.querySelectorAll('.k-h h2,.k-h .more,.court-h h2,.court-h p,.court-h button' )].map(e => { const b = words(e); if (e.closest('h1') && $('b', e)) b.r = box($('b', e)).l; b.e = e; return b; }), last = place(end);
     if (last[0] + R > main.clientWidth - 12) return false;
     for (let s = 40; s <= end; s += 6) { const [x, y] = place(s); const hit = list.find(b => x + R - 1 > b.l && x - R + 1 < b.r && y + R - 1 > b.t && y - R + 1 < b.b); if (hit) { why = `${s} ${hit.e.className || hit.e.tagName} ${hit.e.textContent.slice(0, 20)}`; return false; } }
     return true;
