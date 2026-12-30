@@ -50,7 +50,7 @@ document.addEventListener('click', e => { const a = e.target.closest('a[href^="h
 
 // header: out of the way going down, back as soon as you go up
 const bar = $('.nav'); let y0 = scrollY;
-addEventListener('scroll', () => { const y = scrollY; bar.classList.toggle('top', y < 40); if (Math.abs(y - y0) > 6) { bar.classList.toggle('away', y > y0 && y > 300 && !nav.classList.contains('open') && !bar.contains(document.activeElement?.matches(':focus-visible') ? document.activeElement : null)); y0 = y; } }, { passive: true });
+addEventListener('scroll', () => { const y = scrollY; bar.classList.toggle('top', y < 40); if (Math.abs(y - y0) > 6) { document.documentElement.classList.toggle('down', y > y0); bar.classList.toggle('away', y > y0 && y > 300 && !nav.classList.contains('open') && !bar.contains(document.activeElement?.matches(':focus-visible') ? document.activeElement : null)); y0 = y; } }, { passive: true });
 bar.classList.toggle('top', scrollY < 40); bar.addEventListener('focusin', () => bar.classList.remove('away'));
 
 // buttons that change what the court shows (they swap the text on their own if the 3D court is off)

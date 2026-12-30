@@ -391,3 +391,18 @@ main>.bento{padding:var(--s3) 0 var(--sec)}.bento>.wrap{display:grid;grid-templa
 main{position:relative}.pb{position:absolute;left:0;top:0;z-index:1;pointer-events:none;will-change:transform}.pb[hidden]{display:none}.pb-on .kk{position:relative;z-index:2}.pb-on .meet .giant{z-index:2}.pb-n>.meet{position:relative;z-index:2}@media print{.pb{display:none}}
 @media(min-width:640px) and (max-width:860px){.bk-1{--gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}.bc.exp{margin-bottom:var(--gap)}.bc-i{height:140px}}@media(max-width:380px){.bk-n button{white-space:nowrap;font-size:.875rem}.bk-n b{margin-right:2px}}
 .bk button.more{position:relative;background:none;border:0;padding-left:0;padding-right:0;cursor:pointer;font:650 1rem/1.4 var(--bd);color:var(--dark)}.bk .bk-s button.more{color:var(--paper)}
+/* final polish */
+/* tablets: the racket is shown whole */@media(min-width:561px) and (max-width:860px){.still img{display:block;width:440px;height:auto;margin:0 auto}}
+/* small laptops: the big name and the words under it never meet */@media(min-width:861px) and (max-width:1366px){.meet:not(.about-hero) .meet-t{padding-top:calc(clamp(4rem,13vw,13rem)*1.06 + clamp(20px,3vw,48px) + 32px)}:lang(en) .meet:not(.about-hero) .meet-t{padding-top:calc(16vw + 40px)}}
+/* phones: every price column fits */@media(max-width:560px){.all th,.all td{padding-right:4px}.all td a{font-size:.9688rem}.all table{table-layout:auto}}
+/* the corner mark stays clear of the heading */@media(min-width:561px) and (max-width:1100px){.final .geo,body:not(.home) .final .geo{width:24vw;right:-6vw}.final :is(h2,.final-b){max-width:66vw}}
+.t-light h1:has(br){font-size:clamp(2.1rem,4.4vw,4.4rem);max-width:none}:lang(ka) .t-light h1:has(br){font-size:clamp(1.75rem,3.1vw,3rem)}
+.b-hi h1{max-width:none;text-wrap:balance}:lang(ka) .b-hi h1{max-width:26ch}
+.contact .ct-b h2{margin-top:0}@media(max-width:860px){.ct-b{margin-top:var(--s4)}}
+/* the WhatsApp button steps aside while you read down and comes back on the way up */@media(max-width:860px){.float-wa{transition:opacity .3s,transform var(--mid) var(--ease),visibility 0s}.down .float-wa:not(:focus-visible){opacity:0;transform:translateY(16px);visibility:hidden;transition:opacity .2s,transform var(--mid) var(--ease),visibility 0s .3s}}
+@media(min-width:1280px){.chips{gap:0 20px}.chips button{font-size:.9688rem}}
+@media(max-width:380px){.all .tw table{table-layout:fixed}.all .tw thead tr:first-child>:first-child{width:27%}.all .tw td a{font-size:.875rem;letter-spacing:-.01em}.all .tw :is(th,td){font-size:.8125rem;padding-right:2px}.all .tw :is(th,td):first-child{overflow-wrap:anywhere;letter-spacing:-.02em}}
+@media(max-width:560px){.all .tw thead tr:first-child>:first-child{font-size:0}}
+:lang(en) .t-light h1:has(br){font-size:clamp(2.1rem,3.7vw,3.75rem)}
+@media(max-width:560px){.final .geo,body:not(.home) .final .geo{display:none}}
+@media(max-width:860px){main>.meet{margin-top:0}}
