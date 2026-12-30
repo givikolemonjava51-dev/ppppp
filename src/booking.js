@@ -104,7 +104,7 @@
       d += `L${w} ${f(y(t - s))}C${w} ${f(y(t - s + s * k))} ${f(w - s + s * k)} ${f(y(t))} ${f(w - s)} ${f(y(t))}L${f(cx)} ${f(y(t))}C${f(cx - m * k)} ${f(y(t))} ${f(l)} ${f(y(cy - m * k))} ${f(l)} ${f(y(cy))}L${f(l)} ${f(y(h - sb))}C${f(l)} ${f(y(h - sb + sb * k))} ${f(l - sb + sb * k)} ${f(y(h))} ${f(l - sb)} ${f(y(h))}`;
       return d + corner([0, y(h)], [1, 0], [0, -1], K.bl) + 'Z';
     };
-    $('.bc-s', c).style.clipPath = `path("${path(0)}")`;
+    $('.bc-s', c).style.borderRadius = 0; $('.bc-s', c).style.clipPath = `path("${path(0)}")`;
     // the person may stand out of the top edge, but follows the same shape at the sides and below
     const o = $('.bc-c', c); if (o) { const p = path(up); o.style.clipPath = `path("M0 -40L${w} -40${p.slice(p.indexOf(`L${w} ${f(h - D - GAP - s + up)}`)).replace('Z', '')}Z")`; }
   };
