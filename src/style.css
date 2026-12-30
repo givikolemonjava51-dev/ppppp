@@ -57,7 +57,7 @@ main>section{padding:var(--sec) 0;position:relative}
 .p45{aspect-ratio:4/5}.p32{aspect-ratio:3/2}.ix .ph,.f-p,.gallery .ph{--k:14px}
 .js [data-mask]{transition:clip-path var(--slow) var(--ease-2)}.js [data-mask]:not(.in){clip-path:polygon(0 0,0 0,0 var(--k),0 var(--k),0 100%,0 100%)}.js [data-mask]:not(.in) img{transform:scale(1.05)}
 /* headlines rise out of a line */
-.js [data-split]{transition:clip-path var(--slow) var(--ease),transform var(--slow) var(--ease);clip-path:inset(-12% -5% -14% -5%)}.js [data-split]:not(.in){clip-path:inset(-12% -5% 100% -5%);transform:translateY(38%)}
+.js [data-split]{transition:clip-path var(--slow) var(--ease),transform var(--slow) var(--ease);clip-path:inset(-.4em -.3em -.6em)}.js [data-split]:not(.in){clip-path:inset(-.4em -.3em 100%);transform:translateY(38%)}
 /* the logo as line art */
 .geo{position:absolute;pointer-events:none;overflow:visible;fill:none;stroke:currentColor;stroke-width:9;z-index:0}.geo circle{fill:var(--accent);stroke:none}.geo~.wrap{position:relative;z-index:1}
 
@@ -144,10 +144,10 @@ main>.hero{padding:0;height:100svh;min-height:600px;max-height:1080px;background
 .h-bg{position:absolute;inset:0;z-index:-1}.h-bg img{width:100%;height:100%;object-fit:cover;object-position:100% 30%}
 .h-w{--bw:max(320px,min(42vw,760px,100vw - 98svh - var(--pad)));height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(88px,18svh,208px)}
 .h-e{display:flex;align-items:center;gap:12px;margin-bottom:24px;font-size:.8125rem;font-weight:600;letter-spacing:.09em;line-height:1.4;text-transform:uppercase}.h-e::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--accent)}.hero h1 b{font-weight:inherit;color:var(--accent)}:lang(en) .h-p{margin-top:40px}
-.hero h1{width:var(--bw);line-height:.84;letter-spacing:-.02em;font-weight:900;font-stretch:76%;margin:0}.hero h1 span{display:block;white-space:nowrap;font-size:calc(var(--bw)/var(--e));overflow-y:clip;padding:.04em 0 .24em;margin-bottom:-.2em}.hero h1 i{display:block;font-style:normal}
-:lang(ka) .hero h1{line-height:1}:lang(ka) .hero h1 span{padding:0 0 .2em;margin-bottom:-.18em}
+.hero h1{width:var(--bw);line-height:.84;letter-spacing:-.02em;font-weight:900;font-stretch:76%;margin:0}.hero h1 span{display:block;white-space:nowrap;font-size:calc(var(--bw)/var(--e));padding:.04em 0 .24em;margin-bottom:-.2em}.hero h1 i{display:block;font-style:normal}
+:lang(ka) .hero h1{line-height:1}:lang(ka) .hero h1 span{padding:0 0 .2em;margin-bottom:-.09em}
 .h-p{margin-top:24px;max-width:34ch;font-size:clamp(1.125rem,1.4vw,1.3125rem);font-weight:500;line-height:1.55;color:#fff}.h-c{margin-top:40px;gap:16px 32px}.hero .btn{padding:20px 32px;font-size:1.0625rem}
-@media(prefers-reduced-motion:no-preference){.hero h1 i{animation:up var(--slow) var(--ease) both}.hero .h-2 i{animation-delay:.09s}@keyframes up{from{transform:translateY(108%)}}
+@media(prefers-reduced-motion:no-preference){.hero h1 i{animation:up var(--slow) var(--ease) both}.hero .h-2 i{animation-delay:.09s}/* the mask ends far outside the letters: Safari sets Georgian lower in its line than Chrome does */@keyframes up{from{clip-path:inset(-.4em -.3em 100%);transform:translateY(60%)}to{clip-path:inset(-.4em -.3em -.6em)}}
  /* one slow push towards the players, then it rests */.h-bg{transform-origin:72% 34%;animation:push 22s cubic-bezier(.3,0,.4,1) both}@keyframes push{to{transform:scale(1.055)}}.h-e{animation:enter var(--mid) .2s var(--ease) both}.h-p,.h-c{animation:enter var(--mid) .4s var(--ease) both}.h-c{animation-delay:.5s}@keyframes enter{from{opacity:0;transform:translateY(16px)}}}
 @media(min-width:601px) and (max-width:1400px) and (min-aspect-ratio:1301/1000) and (max-aspect-ratio:3/2){.h-bg{left:11vw;right:-11vw;-webkit-mask:linear-gradient(90deg,transparent,#000 24vw);mask:linear-gradient(90deg,transparent,#000 24vw)}.h-w{--bw:max(300px,100vw - 87svh - var(--pad))}.h-p{max-width:min(34ch,var(--bw))}.h-c{flex-direction:column;align-items:flex-start;gap:24px}}
 @media(max-width:1100px) and (max-aspect-ratio:13/10){main>.hero{height:auto;min-height:min(100svh,1080px);max-height:none;display:flex}.h-bg{inset:0 0 auto;height:66.7vw}.h-w{--bw:min(100vw - 2*var(--pad),620px);width:100%;height:auto;padding-top:56vw;padding-bottom:48px}.h-p{max-width:44ch}}
@@ -339,4 +339,4 @@ main>.where,main>.acts+.join,main>.quiz-s,main>.rates~.faq,main>.where+.faq{padd
 @supports not (animation-timeline:scroll()){.bar{display:none}}@media(prefers-reduced-motion:reduce){.bar{display:none}}
 @media(max-width:360px){.all th,.all td{font-size:.8125rem;padding-right:3px}.all small{font-size:.8125rem}.all td a{font-size:.875rem}.c-what{grid-template-columns:1fr}.c-what label+label span{border-left:1.5px solid var(--dark);border-top:0}.c-what span{min-height:44px}}
 /* what is on the first screen moves by itself and never waits for a script */
-@media(prefers-reduced-motion:no-preference){.page-head h1{animation:lift-in var(--slow) var(--ease) both}@keyframes lift-in{from{clip-path:inset(-12% -5% 100% -5%);transform:translateY(38%)}to{clip-path:inset(-12% -5% -14% -5%)}}.pg-p img,.hero-ph img{animation:settle-in .9s var(--ease) both}@keyframes settle-in{from{transform:scale(1.05)}}}
+@media(prefers-reduced-motion:no-preference){.page-head h1{animation:lift-in var(--slow) var(--ease) both}@keyframes lift-in{from{clip-path:inset(-.4em -.3em 100%);transform:translateY(38%)}to{clip-path:inset(-.4em -.3em -.6em)}}.pg-p img,.hero-ph img{animation:settle-in .9s var(--ease) both}@keyframes settle-in{from{transform:scale(1.05)}}}
