@@ -1,15 +1,15 @@
 {
- "title_ka": "ისწავლე თამაშით",
- "title_en": "Learn by trying",
- "text_ka": "სამი პატარა გაკვეთილი 3D კორტზე, სანამ ნამდვილზე გახვალ.",
- "text_en": "Three short lessons on a 3D court before you step on the real one.",
+ "title_ka": "Padel Lab",
+ "title_en": "Padel Lab",
+ "text_ka": "აიღე ჩოგანი, აირჩიე დარტყმა და იპოვე სწორი ადგილი კორტზე.",
+ "text_en": "Pick up the racket, choose a shot and find the right place on court.",
  "chapters": [
   {
    "id": "learn",
    "title_ka": "ყველაფერი ჩოგნით იწყება",
    "title_en": "It starts with the racket.",
-   "text_ka": "გაიცანი, სანამ კორტზე გახვალ. დაატრიალე და აირჩიე ნაწილი.",
-   "text_en": "Get to know it before you step on court. Turn it around and pick a part.",
+   "text_ka": "დაატრიალე და დააჭირე იმ ნაწილს, რომელიც გაინტერესებს.",
+   "text_en": "Turn it around and press the part you are curious about.",
    "cta_ka": "დაჯავშნე პირველი გაკვეთილი",
    "cta_en": "Book a first lesson",
    "program": "individual",
@@ -32,6 +32,20 @@
      "text_en": "There are no strings. The face is solid with drilled holes, and the whole racket is never longer than 45.5 cm."
     },
     {
+     "id": "frame",
+     "label_ka": "ჩარჩო",
+     "label_en": "Frame",
+     "text_ka": "ჩარჩო ჩოგანს ფორმას უნარჩუნებს და მინასთან შეხებისას იცავს. წესებით სისქე 38 მილიმეტრს არ უნდა აღემატებოდეს.",
+     "text_en": "The frame keeps the racket in shape and protects it when it touches the glass. By the rules it is never thicker than 38 mm."
+    },
+    {
+     "id": "grip",
+     "label_ka": "სახელური",
+     "label_en": "Grip",
+     "text_ka": "მსუბუქად დაიჭირე და მხოლოდ დარტყმის წამს მოუჭირე. გაცვეთილი ზედა შესახვევი დროულად გამოცვალე, რომ ხელში არ სრიალებდეს.",
+     "text_en": "Hold it loosely and squeeze only at contact. Change the outer wrap when it wears out, so it never slips in your hand."
+    },
+    {
      "id": "strap",
      "label_ka": "თასმა",
      "label_en": "Wrist strap",
@@ -40,8 +54,7 @@
     }
    ],
    "label_ka": "ჩოგანი",
-   "label_en": "Racket",
-   "photo": "/img/ph/rackets.webp"
+   "label_en": "Racket"
   },
   {
    "id": "improve",
@@ -86,8 +99,7 @@
     }
    ],
    "label_ka": "დარტყმები",
-   "label_en": "Shots",
-   "photo": "/img/ph/hit.webp"
+   "label_en": "Shots"
   },
   {
    "id": "compete",
@@ -125,8 +137,7 @@
     }
    ],
    "label_ka": "ტაქტიკა",
-   "label_en": "Tactics",
-   "photo": "/img/ph/court.webp"
+   "label_en": "Tactics"
   }
  ]
 }
