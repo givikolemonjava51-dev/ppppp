@@ -91,7 +91,7 @@ if (cfg) {
   const set = (n, v) => { const i = v && $(`[name=${n}][value="${CSS.escape(v)}"]`, cfg); if (i) i.checked = true; return !!i; };
   const read = q => { const p = new URLSearchParams(q); set('what', p.get('what')); set('who', p.get('players')); set('when', TIME[p.get('time')]); set('month', p.get('group')); };
   const write = () => new URLSearchParams(val('what') === 'month' ? { what: 'month', group: val('month') } : { what: val('what'), players: val('who'), time: val('when') === 'eve' ? 'evening' : 'day' }).toString();
-  const keep = url => { const q = write(); lang.href = `${base}?${q}`; try { sessionStorage.setItem(KEY, q); } catch {} if (url) { const p = new URLSearchParams(location.search); ['what', 'players', 'time', 'group'].forEach(k => p.delete(k)); const rest = p.toString(); history.replaceState(history.state, '', `${location.pathname}?${q}${rest ? '&' + rest : ''}`); } };
+  const keep = url => { const q = write(); lang.href = `${base}?${q}`; if (url) { try { sessionStorage.setItem(KEY, q); } catch {} const p = new URLSearchParams(location.search); ['what', 'players', 'time', 'group'].forEach(k => p.delete(k)); const rest = p.toString(); history.replaceState(history.state, '', `${location.pathname}?${q}${rest ? '&' + rest : ''}`); } };
   const byHash = () => { if (set('what', location.hash.slice(1))) { run(); keep(); requestAnimationFrame(() => scrollTo({ top: Math.max(0, scrollY + cfg.getBoundingClientRect().top - 96), behavior: 'instant' })); } };
   const inUrl = new URLSearchParams(location.search).has('what');
   if (inUrl) read(location.search); else try { read(sessionStorage.getItem(KEY) || ''); } catch {}

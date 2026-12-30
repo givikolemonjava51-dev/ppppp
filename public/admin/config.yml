@@ -211,6 +211,14 @@ collections:
         value_type: int
         min: 0
         required: true
+      - name: note_ka
+        label: პირობა მოკლედ (მაგ. დღის საათებში) (ქართული)
+        widget: string
+        required: false
+      - name: note_en
+        label: პირობა მოკლედ (მაგ. დღის საათებში) (English)
+        widget: string
+        required: false
       - name: program
         label: ვარჯიში
         widget: select
@@ -289,6 +297,10 @@ collections:
         required: false
       - name: photo
         label: ფოტო
+        widget: image
+        hint: ატვირთე დიდი ფოტო, სასურველია 1500 პიქსელზე განიერი.
+      - name: photo_wide
+        label: განივი ფოტო (დაჯავშნის გვერდი)
         widget: image
         hint: ატვირთე დიდი ფოტო, სასურველია 1500 პიქსელზე განიერი.
       - name: price

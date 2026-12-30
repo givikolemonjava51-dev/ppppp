@@ -50,7 +50,9 @@
    "text_en": "Group of 4. Two sessions a week, 8 lessons in total, 1 hour each.",
    "program": "group",
    "players": 4,
-   "lessons": 8
+   "lessons": 8,
+   "note_ka": "კვირაში 2 ვარჯიში, თითო 1 საათი",
+   "note_en": "2 sessions a week, 1 hour each"
   },
   {
    "gel": 320,
@@ -60,7 +62,9 @@
    "text_en": "4 students in the group, daytime. 8 lessons.",
    "program": "kids",
    "players": 4,
-   "lessons": 8
+   "lessons": 8,
+   "note_ka": "დღის საათებში",
+   "note_en": "Daytime sessions"
   },
   {
    "gel": 640,

@@ -39,7 +39,8 @@
     "We start with easy rallies and I see what already works",
     "We pick one or two key things and repeat them",
     "We try them out in a real game situation"
-   ]
+   ],
+   "photo_wide": "/img/ph/lesson.webp"
   },
   {
    "id": "pairs",
@@ -80,7 +81,8 @@
     "We start with rallies and I see how you play together",
     "You learn when to take the net and when to defend at the glass",
     "We try it out in a real game situation"
-   ]
+   ],
+   "photo_wide": "/img/ph/pair.webp"
   },
   {
    "id": "group",
@@ -121,7 +123,8 @@
     "We start with rallies and I see everyone's level",
     "We work on one topic and each player gets their own advice",
     "We finish by playing together"
-   ]
+   ],
+   "photo_wide": "/img/ph/drill.webp"
   },
   {
    "id": "kids",
@@ -162,7 +165,8 @@
     "We start with movement and ball games",
     "Children learn coordination and first shots through play",
     "They finish by playing together"
-   ]
+   ],
+   "photo_wide": "/img/ph/balls.webp"
   }
  ]
 }
