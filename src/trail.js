@@ -44,7 +44,7 @@
     // resting on the line of the title, right after the last letter
     const fs = parseFloat(getComputedStyle(lab).fontSize), X = t.r + R + fs * .12, Y = (t.t + t.b) / 2 + fs * .34 - R;
     if (phone) {
-      const c = C[0], hd = words($('.k-h h2')), ln = words($('.k-h .more')), gaps = C.slice(1).map((n, i) => (C[i].r + n.l) / 2).filter((x, i) => C[i + 1].l > C[i].r && x < W - R), land = gaps.find(x => x > hd.r + R + 8 && (x + R + 8 < ln.l || ln.t > hd.b - 4)) || (ln.t < hd.b - 4 ? (hd.r + ln.l) / 2 : hd.r + R + 10), hide = land - R * 4;
+      const c = C[0], hd = words($('.k-h h2')), ln = words($('.k-h .cta')), gaps = C.slice(1).map((n, i) => (C[i].r + n.l) / 2).filter((x, i) => C[i + 1].l > C[i].r && x < W - R), land = gaps.find(x => x > hd.r + R + 8 && (x + R + 8 < ln.l || ln.t > hd.b - 4)) || (ln.t < hd.b - 4 ? (hd.r + ln.l) / 2 : hd.r + R + 10), hide = land - R * 4;
       p.push({ x: Math.min(W - 24 - R, W > 600 ? land + 40 : W), y: h.b - R, s: 0 });
       at(land, c.t - R, .66, 0, 2); at(hide, c.t + R * 4, .6, 34);
       at(X + 34, foot - R * 2, .7, 0); at(X + 6, Y, .62, 0, .8); at(X, Y, .58, 7);
@@ -65,7 +65,7 @@
   };
   // nothing readable or pressable may lie under it. The training cards are painted above it
   const free = phone => {
-    const list = [...hero.querySelectorAll('h1 i,p,.btn,.more'), ...document.querySelectorAll('.k-h h2,.k-h .more,.cost h2,.cost .sh p,.cost .sh .btn' )].map(e => { const b = words(e); if (e.closest('h1') && $('b', e)) b.r = box($('b', e)).l; b.e = e; return b; }), last = place(end);
+    const list = [...hero.querySelectorAll('h1 i,p,.cta,.more'), ...document.querySelectorAll('.k-h h2,.k-h .cta,.cost h2,.cost .sh p,.cost .sh .btn' )].map(e => { const b = words(e); if (e.closest('h1') && $('b', e)) b.r = box($('b', e)).l; b.e = e; return b; }), last = place(end);
     if (last[0] + R > main.clientWidth - 12) return false;
     for (let s = 40; s <= end; s += 6) { const [x, y] = place(s); const hit = list.find(b => x + R - 1 > b.l && x - R + 1 < b.r && y + R - 1 > b.t && y - R + 1 < b.b); if (hit) { why = `${s} ${hit.e.className || hit.e.tagName} ${hit.e.textContent.slice(0, 20)}`; return false; } }
     return true;
