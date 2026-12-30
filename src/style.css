@@ -282,7 +282,7 @@ main>.where,main>.acts+.join,main>.quiz-s,main>.rates~.faq,main>.where+.faq{padd
 }
 @media(max-width:600px){
  .btn .full{display:none}.nav-actions{gap:2px}.nav-inner{gap:8px;padding:10px 14px 10px var(--pad)}.nav-actions .btn{padding:11px 16px}.mark{width:31px;height:30px}.word strong{font-size:1.16rem}.word b{font-size:.45rem}
- .cfg{margin:0 calc(-1*var(--pad));border-width:2px 0}.cfg-c{padding:var(--s3) var(--pad);gap:var(--s3)}.cfg-r{padding:var(--s3) var(--pad)}.c-what span{padding:8px 6px;font-size:.9375rem}.c-when span{padding:8px 12px}.c-court{width:112px}.all th,.all td{padding-right:5px;font-size:.9rem}.all small{font-size:.86rem}.all-g>:first-child thead small{display:none}.all td a{font-size:1.02rem}
+ .cfg{margin:0 calc(-1*var(--pad));border-width:2px 0}.cfg-c{padding:var(--s3) var(--pad);gap:var(--s3)}.cfg-r{padding:var(--s3) var(--pad)}.cfg .c-what span{padding:8px 4px;font-size:.9rem}.cfg .c-when span{padding:8px 12px}.c-court{width:112px}.all th,.all td{padding-right:5px;font-size:.9rem}.all small{font-size:.86rem}.all-g>:first-child thead small{display:none}.all td a{font-size:1.02rem}
  .two{grid-template-columns:minmax(0,1fr)}.chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*var(--pad));padding:0 var(--pad);scrollbar-width:none}.chips button{white-space:nowrap;flex:none}.prog-b .btn{width:100%}
  .wide .ix{grid-template-columns:92px minmax(0,1fr);gap:16px;padding:16px 0}.wide .ix .ph{aspect-ratio:1}.gallery{height:auto;grid-template:auto auto/1fr 1fr}.gallery .ph{aspect-ratio:4/3}.gallery .ph:first-child{grid-row:auto;grid-column:1/-1;aspect-ratio:16/10}
 }
