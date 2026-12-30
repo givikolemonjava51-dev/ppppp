@@ -292,7 +292,7 @@ ${t(A, 'quote') ? `<blockquote class="b-q"><p>${T(A, 'quote')}</p></blockquote>`
 
  /* pricing */
  page('pricing', 'pricing', head(u.pricingH, u.pricingP, '', '', 'light') + `<section class="rates"><div class="wrap">${rates()}</div></section>
-<section><div class="wrap others gift"><div><h3>${u.gift}</h3><p>${u.giftP}</p></div><div><p class="price"><b>${u.anyAmount}</b></p>${btn(wa(u.waGift), u.giftCta, 'line')}</div></div></section>
+<section class="gf-s" id="gift"><div class="wrap"><div class="bc gf" data-cut="44,-110,44" data-cut-s="32,-56,32"><div class="bc-s" aria-hidden="true"><i class="bc-l"></i></div><div class="gf-t"><h3>${u.gift}</h3><p>${u.giftP}</p><p class="gf-n">${u.anyAmount}</p></div><div class="gf-v" aria-hidden="true"><div class="gf-3"><i class="gc gc-b2"></i><i class="gc gc-b1"></i><div class="gc"><i class="gc-w"></i>${bigG}<img class="gc-o" src="/img/cut/ball.webp" alt="" width="240" height="240" loading="lazy" decoding="async"><span class="brand">${LOGO}</span><span class="gc-l">Gift card</span><b>${ka ? 'აჩუქე პადელი.' : 'Give padel.'}</b></div></div></div><a class="bc-t gf-a" href="${esc(wa(u.waGift))}" target="_blank" rel="noopener">${u.giftCta}</a><span class="bc-go" aria-hidden="true">${icon('arrow-up-right')}</span></div></div></section>
 <section class="faq"><div class="wrap"><h2>${u.faqH}</h2>${faq('pricing')}</div></section>${cta()}`, { ld: [{ '@type': 'FAQPage', mainEntity: faqs.filter(f => f.page === 'pricing').map(f => ({ '@type': 'Question', name: t(f, 'q'), acceptedAnswer: { '@type': 'Answer', text: t(f, 'a') } })) }] });
 
  /* booking: 1 choose a training, 2 choose a package, 3 write on WhatsApp. src/booking.js runs it */

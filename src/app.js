@@ -231,3 +231,10 @@ if (quiz) {
 
 // an activity card ticks itself in the form below
 $$('[data-int]').forEach(a => a.addEventListener('click', () => { const b = $$('#join input[type=checkbox]')[+a.dataset.int]; if (b) b.checked = true; }));
+
+// the gift card leans a little towards the pointer
+const gift = $('.gf'); if (gift && matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)').matches) {
+  const c = $('.gf-3', gift), set = (x, y) => { c.style.setProperty('--ry', x * 12 + 'deg'); c.style.setProperty('--rx', y * -9 + 'deg'); };
+  gift.addEventListener('pointermove', e => { const r = gift.getBoundingClientRect(); set((e.clientX - r.left) / r.width - .5, (e.clientY - r.top) / r.height - .5); });
+  gift.addEventListener('pointerleave', () => set(0, 0));
+}
