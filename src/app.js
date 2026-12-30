@@ -31,7 +31,7 @@ $$('.tabs,.opts[role=group],.chips').forEach(row => {
 
 // mouse only: the ball takes the cursor's place over pictures that open something, main buttons lean towards the pointer
 if (!calm && matchMedia('(hover:hover) and (pointer:fine)').matches) {
-  const ball = document.createElement('div'), M = '.ix .ph,.lead-a .ph,.k-i,.reel-g .ph'; ball.className = 'ball'; ball.setAttribute('aria-hidden', 'true');
+  const ball = document.createElement('div'), M = '.ix .ph,.lead-a .ph,.k-i,.reel-g .ph,.gal li .ph'; ball.className = 'ball'; ball.setAttribute('aria-hidden', 'true');
   ball.innerHTML = '<svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="26"/><path d="M8 13c11 6 11 24 0 30M48 13c-11 6-11 24 0 30M23 33l10-10M25 23h8v8"/></svg>';
   document.body.append(ball); document.documentElement.classList.add('has-ball');
   let x = 0, y = 0, px = 0, py = 0, on = false, raf = 0, btn = null;
@@ -98,6 +98,25 @@ if (kd.length && kd[0].showModal) {
     d.addEventListener('close', () => { if (history.state?.k === d.id) { leaving = true; history.back(); }; });
   });
   addEventListener('popstate', () => { leaving = false; sync(); if (next) { const id = next; next = null; show(id); } }); if (history.state?.k) sync();
+}
+
+// films: the first press loads and plays, then the browser's own controls are there. One plays at a time, and it stops when it leaves the screen
+const films = $$('.film');
+if (films.length) {
+  const away = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) $('video', e.target).pause(); }));
+  films.forEach(f => { const v = $('video', f), b = $('.film-b', f); away.observe(f); b.onclick = () => { films.forEach(o => o !== f && $('video', o).pause()); v.controls = true; f.classList.add('on'); v.play().catch(() => {}); v.focus(); track('film_play', { film: v.getAttribute('aria-label') }); }; });
+}
+$$('.ba input').forEach(i => { i.oninput = () => i.parentElement.style.setProperty('--x', i.value + '%'); });
+
+// photo wall: one picture at a time, arrows and Esc work
+const gd = $('.gal-d');
+if (gd?.showModal) {
+  const all = $$('[data-g]'), pic = $('img', gd); let at = 0;
+  const put = i => { at = (i + all.length) % all.length; pic.src = all[at].dataset.src; pic.alt = $('img', all[at]).alt; };
+  all.forEach((b, i) => { b.onclick = () => { put(i); gd.showModal(); }; });
+  gd.onclick = e => { const n = e.target.closest('.gal-n'); if (n) put(at + +n.dataset.d); else gd.close(); };
+  gd.onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) put(at + d); };
+  gd.addEventListener('close', () => all[at].focus({ preventScroll: true }));
 }
 
 // 3D court: fetched when the visitor is about to reach it. Without it the same chapters stand on still frames.

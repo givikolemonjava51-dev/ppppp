@@ -358,6 +358,12 @@ collections:
       - name: url
         label: ბმული (YouTube, Instagram, TikTok)
         widget: string
+        required: false
+      - name: file
+        label: ან ვიდეო ფაილი (vertical MP4)
+        widget: file
+        required: false
+        hint: ვერტიკალური MP4, 20 MB-მდე.
       - name: category
         label: კატეგორია
         widget: select
@@ -385,6 +391,85 @@ collections:
         widget: image
         hint: ატვირთე დიდი ფოტო, სასურველია 1500 პიქსელზე განიერი.
         required: false
+  - name: brand
+    label: პირველი გაკვეთილი, პროგრესი და ფოტოები
+    file: content/brand.json
+    description: სექცია საიტზე მხოლოდ მაშინ ჩნდება, როცა ნამდვილი მასალა აიტვირთება.
+    fields:
+    - name: first
+      label: პირველი გაკვეთილი
+      widget: object
+      fields:
+      - name: video
+        label: ვიდეო (MP4)
+        widget: file
+        required: false
+      - name: poster
+        label: გარეკანი
+        widget: image
+        hint: ატვირთე დიდი ფოტო, სასურველია 1500 პიქსელზე განიერი.
+        required: false
+      - name: text_ka
+        label: ტექსტი (ქართული)
+        widget: text
+        required: false
+      - name: text_en
+        label: ტექსტი (English)
+        widget: text
+        required: false
+    - name: progress
+      label: 'მოსწავლის პროგრესი: აქამდე და ახლა'
+      widget: list
+      required: false
+      label_singular: მოსწავლე
+      summary: '{{name}}'
+      fields:
+      - name: name
+        label: სახელი
+        widget: string
+      - name: consent
+        label: მოსწავლემ წერილობით დამთანხმდა გამოქვეყნებაზე
+        widget: boolean
+        default: false
+      - name: before
+        label: აქამდე (ფოტო ან MP4)
+        widget: file
+      - name: before_poster
+        label: 'ვიდეოს გარეკანი: აქამდე'
+        widget: image
+        hint: ატვირთე დიდი ფოტო, სასურველია 1500 პიქსელზე განიერი.
+        required: false
+      - name: after
+        label: ახლა (ფოტო ან MP4)
+        widget: file
+      - name: after_poster
+        label: 'ვიდეოს გარეკანი: ახლა'
+        widget: image
+        hint: ატვირთე დიდი ფოტო, სასურველია 1500 პიქსელზე განიერი.
+        required: false
+      - name: text_ka
+        label: რა შეიცვალა (ქართული)
+        widget: text
+      - name: text_en
+        label: რა შეიცვალა (English)
+        widget: text
+    - name: gallery
+      label: ფოტოები საზოგადოების გვერდზე
+      widget: list
+      required: false
+      label_singular: ფოტო
+      summary: '{{alt_ka}}'
+      fields:
+      - name: image
+        label: ფოტო
+        widget: image
+        hint: ატვირთე დიდი ფოტო, სასურველია 1500 პიქსელზე განიერი.
+      - name: alt_ka
+        label: რა ჩანს ფოტოზე (ქართული)
+        widget: string
+      - name: alt_en
+        label: რა ჩანს ფოტოზე (English)
+        widget: string
   - name: events
     label: ღონისძიებები
     file: content/events.json
@@ -597,10 +682,6 @@ collections:
         label: სტატიის ბმულის ტექსტი (English)
         widget: string
         required: false
-      - name: photo
-        label: ფოტო
-        widget: image
-        hint: ატვირთე დიდი ფოტო, სასურველია 1500 პიქსელზე განიერი.
       - name: items
         label: არჩევანი კორტზე
         widget: list

@@ -1,0 +1,41 @@
+{
+ "first": {
+  "video": "",
+  "poster": "",
+  "text_ka": "",
+  "text_en": ""
+ },
+ "progress": [],
+ "gallery": [
+  {
+   "image": "/img/ph/group.webp",
+   "alt_ka": "მწვრთნელი და ორი მოსწავლე ბადესთან",
+   "alt_en": "The coach and two students at the net"
+  },
+  {
+   "image": "/img/ph/lunge.webp",
+   "alt_ka": "მოთამაშე ბურთს მისდევს",
+   "alt_en": "A player running for the ball"
+  },
+  {
+   "image": "/img/ph/stretch.webp",
+   "alt_ka": "ჯგუფი დარტყმას ერთად იმეორებს",
+   "alt_en": "The group repeating a shot together"
+  },
+  {
+   "image": "/img/ph/hit.webp",
+   "alt_ka": "მოთამაშე სმეშს ასრულებს",
+   "alt_en": "A player hitting a smash"
+  },
+  {
+   "image": "/img/ph/plaid.webp",
+   "alt_ka": "მოთამაშე ბადესთან დაბალ ბურთს იღებს",
+   "alt_en": "A player taking a low ball near the net"
+  },
+  {
+   "image": "/img/ph/calm.webp",
+   "alt_ka": "მოთამაშე ბურთს ელოდება",
+   "alt_en": "A player waiting for the ball"
+  }
+ ]
+}
