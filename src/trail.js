@@ -2,7 +2,7 @@
 // Its place depends only on how far the page is scrolled: nothing moves on its own, nothing is pinned, nothing can be pressed.
 // If its way would cross text or a button on this screen, it is not shown at all.
 (() => {
-  const $ = (s, r = document) => r.querySelector(s), main = $('main'), hero = $('.hero'), lab = $('.court-h h2'), meet = $('.meet'), cards = [...document.querySelectorAll('.k-i')];
+  const $ = (s, r = document) => r.querySelector(s), main = $('main'), hero = $('.hero'), lab = $('.court-h h2'), meet = $('.meet'), cards = [...document.querySelectorAll('.kk .bc')];
   if (!hero || !lab || !meet || cards.length < 3 || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
   const cv = document.createElement('canvas'), cx = cv.getContext('2d'); cv.className = 'pb'; cv.setAttribute('aria-hidden', 'true'); cv.hidden = true; main.append(cv);
 
@@ -51,9 +51,9 @@
       p.push({ x: X + 34, y: m.b - R * 2, s: Math.max(p.at(-1).s + 90, m.b + top - H * .86), up: 0, bend: 1 });
       at(X + 6, Y, .62, 0, .8); at(X, Y, .58, 7);
     } else {
-      const d = words($('.hero h1 b')), k = C[2], w = k.r - k.l, link = box($('.h-c').lastElementChild), text = box($('.meet-t')), me = box($('.meet .me')), lane = Math.min(text.l - R - 16, (text.l + me.r) / 2);
+      const d = words($('.hero h1 b')), k = C[1], w = k.r - k.l, link = box($('.h-c').lastElementChild), text = box($('.meet-t')), me = box($('.meet .me')), lane = Math.min(text.l - R - 16, (text.l + me.r) / 2);
       p.push({ x: d.r - R * .8, y: d.b - R, s: 0 });
-      at(Math.max(d.r + R * .4, link.r + R + 22), h.b - R, .66, 0, .34); at(k.l + w * .42, k.t - R, .62, 74); at(k.l + w * .62, k.t + R * 3, .58, 48);
+      at(Math.max(d.r + R * .4, link.r + R + 22), h.b - R, .66, 0, .34); at(k.l + w * .16, k.t - R, .62, 74); at(k.l + w * .3, k.t + R * 3, .58, 48);
       at(Math.max(lane + 60, k.l), m.t - R, .66, 0); at(lane, m.b - R, .74, 96); at(X + 10, Y, .62, 90, .8); at(X, Y, .56, 9);
     }
     legs = p.slice(1).map((b, i) => ({ a: p[i], b })); end = p.at(-1).s;

@@ -1,3 +1,4 @@
+import { watch } from './cards.js';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const track = (name, data) => window.gtag && gtag('event', name, data);
 const wa = text => `https://wa.me/${document.body.dataset.wa}?text=${encodeURIComponent(text)}`;
@@ -99,6 +100,7 @@ if (cfg) {
 }
 // service cards: a card grows into a window with everything about that training, and shrinks back into the card.
 // Close button, Esc, a click outside, the phone's back button and a pull down on the picture all close it
+if (!$('.bk')) $$('.bc').forEach(watch);
 const kd = $$('.kd');
 if (kd.length && kd[0].showModal) {
   const cardOf = id => $(`[data-k="${id}"]`), still = matchMedia('(prefers-reduced-motion:reduce)'), root = document.documentElement;
@@ -107,20 +109,22 @@ if (kd.length && kd[0].showModal) {
     if (id === cur) return;
     const from = cur; cur = id;
     const d = document.getElementById(id || from), a = cardOf(d.id), act = () => {
-      if (from) { const w = document.getElementById(from); w.close(); w.style.translate = ''; cardOf(from).classList.remove('out'); cardOf(from).focus({ preventScroll: true }); }
-      if (id) { const im = $('.kd-a img', d); im.removeAttribute('srcset'); im.removeAttribute('loading'); im.src = $('img', a).currentSrc || $('img', a).src; /* the very same picture, already loaded: no flash */ root.classList.toggle('sb', innerWidth > root.clientWidth); d.showModal(); $('.kd-b', d).scrollTop = 0; a.classList.add('out'); }
+      if (from) { const w = document.getElementById(from); w.close(); w.style.translate = ''; cardOf(from).classList.remove('out'); $('.bc-t', cardOf(from)).focus({ preventScroll: true }); }
+      if (id) { root.classList.toggle('sb', innerWidth > root.clientWidth); d.showModal(); $('.kd-b', d).scrollTop = 0; a.classList.add('out'); }
     };
     const box = a.getBoundingClientRect(), seen = box.bottom > 0 && box.top < innerHeight && box.right > 0 && box.left < innerWidth;
     if (!move || !document.startViewTransition || still.matches || !seen || (id && from)) return act();
     // the same three pieces in both places: blue panel, person, title. The browser moves them from one to the other
-    const name = on => [['.k-i', '.kd-a', 'k-box'], ['.k-i img', '.kd-a img', 'k-man'], ['.k-p', '.kd-a h2', 'k-ttl']].forEach(([x, y, n]) => { $(x, a).style.viewTransitionName = on === 'card' ? n : ''; $(y, d).style.viewTransitionName = on === 'win' ? n : ''; });
+    const name = on => [['.bc-s', '.kd-a', 'k-box'], ['.who,.bc-ph img', '.kd-a img', 'k-man'], ['.bc-b', '.kd-a h2', 'k-ttl']].forEach(([x, y, n]) => { $(x, a).style.viewTransitionName = on === 'card' ? n : ''; $(y, d).style.viewTransitionName = on === 'win' ? n : ''; });
     root.classList.add('vt-k'); root.classList.toggle('vt-out', !id); name(id ? 'card' : 'win');
     const v = document.startViewTransition(() => { act(); name(id ? 'win' : 'card'); });
     v.finished.finally(() => { if (cur !== id) return; name(); root.classList.remove('vt-k', 'vt-out'); });
   };
   const show = id => { if (leaving) { next = id; return; } history.pushState({ k: id }, ''); set(id); };
   const bye = () => { if (history.state?.k === cur) { leaving = true; history.back(); } set(null); };
-  $$('[data-k]').forEach((a, i) => { a.onclick = e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); show(a.dataset.k); track('service_open', { n: i + 1 }); }; });
+  $$('[data-k]').forEach((a, i) => { a.onclick = e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.target.closest('.bc-go')) return; e.preventDefault(); show(a.dataset.k); track('service_open', { n: i + 1 }); }; });
+  // the pictures inside the windows load once the cards are near, so a window never opens empty
+  new IntersectionObserver((es, io) => { if (es.some(e => e.isIntersecting)) { io.disconnect(); $$('.kd-a img').forEach(o => { const i = new Image(); i.sizes = o.sizes; i.srcset = o.srcset; i.src = o.src; o.removeAttribute('loading'); }); } }, { rootMargin: '600px' }).observe($('.kk'));
   kd.forEach(d => {
     d.onclick = e => { if (e.target === d || e.target.closest('.kd-x')) bye(); };
     d.addEventListener('cancel', e => { if (e.target !== d) return; e.preventDefault(); bye(); });
