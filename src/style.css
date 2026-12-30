@@ -518,3 +518,4 @@ main>.cost{padding:0 0 var(--s6)}.rates{scroll-margin-top:90px}
 @media(max-width:599px){.cost .ps-3 .who{width:min(48vw,200px)}.cv:nth-child(3n+2) .who{max-width:47%;right:2%}}@media(max-width:860px){.me2 .bc-b,.me-a .bc-b{padding-top:calc(min(100vw,470px) + 46px)}}@media(min-width:861px){.act-g .ac:nth-child(6n+6) .bc-b{padding-right:46%}}@media(min-width:1600px){@container (min-width:560px){.cv:nth-child(1) .who{max-width:54%}}}@media(min-width:861px) and (max-width:1000px){.from .ps-1 .who{height:52%;right:1%}}
 .me-m a.cta{display:inline-flex}@media(max-width:599px){.cv:nth-child(3n+1) b.cv-m:not(.cv-v){font-size:19rem}.cv-ph:nth-child(3n+1) b.cv-m{font-size:min(9rem,calc(72cqw/var(--w)))!important}}
 .ft-w::before{content:"GIVIKO"}
+.hero .h-2 i{color:var(--accent)}
