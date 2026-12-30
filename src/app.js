@@ -206,7 +206,7 @@ if (grid) {
 // quiz
 const quiz = $('#quiz');
 if (quiz) {
-  const { t, items } = JSON.parse(quiz.dataset.quiz); let i, score;
+  const { t, items } = JSON.parse(quiz.dataset.quiz); let i, score; const box = quiz.closest('.q-c'), dot = $('.bc-go', box), step = x => { dot.textContent = x; box.classList.toggle('run', i < items.length); };
   const el = (tag, text, cls) => { const n = document.createElement(tag); if (text != null) n.textContent = text; if (cls) n.className = cls; return n; };
   const ask = () => {
     const it = items[i], h = el('h3', it.q), opts = el('div', null, 'opts'); h.tabIndex = -1;
@@ -221,11 +221,12 @@ if (quiz) {
       };
       opts.append(b);
     });
-    quiz.replaceChildren(el('p', `${i + 1} / ${items.length}`), h, opts); if (i) h.focus({ preventScroll: true });
+    quiz.replaceChildren(el('p', `${i + 1} / ${items.length}`), h, opts); if (i) h.focus({ preventScroll: true }); step(`${i + 1}/${items.length}`);
   };
   const start = () => { i = 0; score = 0; ask(); };
-  const end = () => { const b = el('button', t.again, 'btn'); b.type = 'button'; b.onclick = start; quiz.replaceChildren(el('p', t.result), el('p', `${score}/${items.length}`, 'score'), b); track('quiz_done', { score }); };
+  const end = () => { const b = el('button', t.again, 'btn'); b.type = 'button'; b.onclick = start; quiz.replaceChildren(el('p', t.result), el('p', `${score}/${items.length}`, 'score'), b); step(''); track('quiz_done', { score }); };
   $('button', quiz).onclick = start;
+  dot.onclick = () => { if (!box.matches('.run') && $('.btn', quiz)) start(); };
 }
 
 
