@@ -105,6 +105,14 @@ collections:
       value_type: int
       min: 0
       required: true
+    - name: price_is_for
+      label: 2, 3 და 4 მოთამაშის ფასი არის
+      widget: select
+      options:
+      - label: მთელ ჯგუფზე ერთად
+        value: group
+      - label: თითო ადამიანზე
+        value: person
     - name: unit_one_ka
       label: 'წარწერა ფასთან: 1 მოთამაშე (ქართული)'
       widget: string
@@ -193,6 +201,12 @@ collections:
         required: true
       - name: players
         label: რამდენი მოთამაშეა ჯგუფში
+        widget: number
+        value_type: int
+        min: 0
+        required: true
+      - name: lessons
+        label: რამდენი გაკვეთილია თვეში
         widget: number
         value_type: int
         min: 0

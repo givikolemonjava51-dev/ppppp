@@ -70,12 +70,16 @@ $$('[role=tablist]').forEach(list => {
 // price configurator: three choices, one price, one button
 const cfg = $('.cfg');
 if (cfg) {
-  const O = JSON.parse(cfg.dataset.cfg), val = n => $(`[name=${n}]:checked`, cfg).value, out = $('.c-out', cfg);
+  const O = JSON.parse(cfg.dataset.cfg), val = n => $(`[name=${n}]:checked`, cfg).value, out = $('.c-out', cfg), strip = $('.c-bar');
+  // phones: while the choices are on screen and the result is below them, a slim strip keeps the price and the button in reach
+  const seen = new Map(), look = new IntersectionObserver(es => { es.forEach(e => seen.set(e.target, e.isIntersecting)); strip.hidden = !(seen.get($('.cfg-c', cfg)) && !seen.get($('.cfg-r .btn', cfg))); }); look.observe($('.cfg-c', cfg)); look.observe($('.cfg-r .btn', cfg));
   const run = () => {
     const what = val('what'), k = what === 'month' ? 'month-' + val('month') : `${what}-${val('who')}-${val('when')}`, o = O[k];
     $$('[data-for]', cfg).forEach(f => { f.hidden = !f.dataset.for.split(' ').includes(what); });
-    $('.c-any', cfg).hidden = !o.any; $('.c-when', cfg).classList.toggle('same', !!o.any); cfg.classList.toggle('eve', what !== 'month' && !o.any && val('when') === 'eve');
-    $('.c-line', cfg).textContent = o.line; $('.c-n strong', cfg).textContent = o.n; $('.c-note', cfg).textContent = o.note; $('.cfg-r .btn', cfg).href = o.wa;
+    $('.c-any', cfg).classList.toggle('off', !o.any); cfg.classList.toggle('eve', what !== 'month' && val('when') === 'eve');
+    $('.c-line', cfg).textContent = o.line; $('.c-n strong', cfg).textContent = o.n; $('.c-tag', cfg).textContent = o.tag; $('.cfg-r .btn', cfg).href = o.wa;
+    $$('.c-rows div', cfg).forEach((r, i) => { r.firstChild.textContent = o.rows[i][0]; r.lastChild.textContent = o.rows[i][1]; });
+    $('b', strip).textContent = o.n + ' ₾'; $('span', strip).textContent = o.tag; $('.btn', strip).href = o.wa;
     $$('.c-court circle', cfg).forEach((c, i) => c.classList.toggle('on', [0, 2, 3, 1].indexOf(i) < o.players));
     out.classList.remove('go'); void out.offsetWidth; out.classList.add('go');
   };
