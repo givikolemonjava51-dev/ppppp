@@ -228,3 +228,6 @@ if (quiz) {
   $('button', quiz).onclick = start;
 }
 
+
+// an activity card ticks itself in the form below
+$$('[data-int]').forEach(a => a.addEventListener('click', () => { const b = $$('#join input[type=checkbox]')[+a.dataset.int]; if (b) b.checked = true; }));

@@ -680,6 +680,15 @@ collections:
       - name: text_en
         label: აღწერა (English)
         widget: text
+      - name: mark
+        label: დიდი ნიშანი ქარდზე
+        widget: string
+        required: false
+        hint: 1-3 სიმბოლო, მაგ. +1
+      - name: cover
+        label: ამოჭრილი ფოტო (PNG ან WebP გამჭვირვალე ფონით)
+        widget: image
+        required: false
   - name: experience
     label: 3D კორტი (მთავარი გვერდი)
     file: content/experience.json
