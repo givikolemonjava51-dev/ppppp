@@ -1,5 +1,6 @@
 // The booking page. One state, three steps. The state lives in the address, so back, refresh, a shared link and the other language all keep it.
 import { shape, watch } from './cards.js';
+import { roll, share } from './micro.js';
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const bk = $('.bk'); if (!bk) return;
@@ -61,13 +62,13 @@ import { shape, watch } from './cards.js';
     // the summary
     const days = S.days.map(d => X.days[d - 1]);
     $('.bk-l', sum).replaceChildren(...o.facts.map(x => el('li', x)), ...(days.length ? [el('li', days.join(', '))] : []));
-    $('.bk-tt span', sum).textContent = o.total; $('.bk-tt b', sum).textContent = o.n + ' ₾';
+    $('.bk-tt span', sum).textContent = o.total; roll($('.bk-tt b', sum), o.n + ' ₾');
     $('dl', sum).replaceChildren(...o.money.map(([a, b, s]) => { const d = el('div', '', s ? 'sv' : ''); d.append(el('dt', a), el('dd', b)); return d; }));
     const href = `https://wa.me/${phone}?text=${encodeURIComponent(o.msg.replace('{d}', days.length ? X.dayLine + days.join(', ') + '\n' : ''))}`;
     $$('.bk-w').forEach(a => { a.href = href; a.hidden = S.step !== 3; });
     $$('.btn[data-go="3"]').forEach(b => { b.hidden = S.step !== 2; });
-    $('.bk-x', sum).hidden = $('.bk-o', sum).hidden = S.step !== 3;
-    $('b', bar).textContent = o.n + ' ₾'; $('span', bar).textContent = +o.players > 1 && !monthly() ? X.each.replace('{x}', o.money[0][1]) : o.total;
+    $('.bk-x', sum).hidden = $('.bk-o', sum).hidden = $('.bk-sh', sum).hidden = S.step !== 3;
+    roll($('b', bar), o.n + ' ₾'); $('span', bar).textContent = +o.players > 1 && !monthly() ? X.each.replace('{x}', o.money[0][1]) : o.total;
     bar.hidden = S.step === 1 || (S.step === 3 && seen);
     if (change) for (const x of [$('.bk-m', sum), bar]) { x.classList.remove('go'); void x.offsetWidth; x.classList.add('go'); }
   };
@@ -105,6 +106,8 @@ import { shape, watch } from './cards.js';
   for (const e of ['wheel', 'touchmove']) addEventListener(e, () => cancelAnimationFrame(ride), { passive: true });
   $$('.bc').forEach(c => { c.onclick = () => { const on = !c.classList.contains('exp'); hold(c, on); $$('.bc.exp').forEach(o => o !== c && set(o, false)); set(c, on); if (on) track('booking_details', { program: c.dataset.p }); }; });
 
+  // the address already holds the whole choice, so sharing it is sharing the choice
+  $('.bk-sh').onclick = e => { share(e.currentTarget, location.href, document.title); track('booking_share', { choice: key() }); };
   form.onchange = e => { const { name, value } = e.target; if (name === 'days') S.days = $$('[name=days]:checked', form).map(i => i.value); else S[name] = value; save(); draw(name !== 'days'); track('price_pick', { [name]: value }); };
   $$('.bk-w').forEach(a => a.addEventListener('click', () => track('booking_whatsapp', { choice: key() })));
   addEventListener('popstate', () => { const was = S.step; const f = () => { if (location.search) read(location.search); else S.step = 1; lang.href = langBase + location.search; draw(); }; move(f, true); });

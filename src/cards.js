@@ -30,9 +30,16 @@ export const shape = c => {
 const sized = new ResizeObserver(es => es.forEach(e => shape(e.target)));
 export const watch = c => sized.observe(c);
 // the same corners for a piece without a button: data-frame="top left,top right,bottom right,bottom left", plus is round, minus is cut straight
-const frame = e => {
-  const w = e.offsetWidth, h = e.offsetHeight; if (!w) return; const small = matchMedia('(max-width:860px)').matches, [a, b, c, d] = e.dataset.frame.split(',').map(v => v * (small ? .72 : 1));
-  e.style.borderRadius = 0; e.style.clipPath = `path("M0 ${f(h / 2)}${corner([0, 0], [0, 1], [1, 0], a)}${corner([w, 0], [-1, 0], [0, 1], b)}${corner([w, h], [0, -1], [-1, 0], c)}${corner([0, h], [1, 0], [0, -1], d)}Z")`;
+const frame = e => { const p = outline(e); if (p) { e.style.borderRadius = 0; e.style.clipPath = p; } };
+const outline = (e, part = 1) => {
+  const w = e.offsetWidth, h = e.offsetHeight * part; if (!w) return; const small = matchMedia('(max-width:860px)').matches, [a, b, c, d] = e.dataset.frame.split(',').map(v => v * (small ? .72 : 1) * Math.min(1, part * 2));
+  return `path("M0 ${f(h / 2)}${corner([0, 0], [0, 1], [1, 0], a)}${corner([w, 0], [-1, 0], [0, 1], b)}${corner([w, h], [0, -1], [-1, 0], c)}${corner([0, h], [1, 0], [0, -1], d)}Z")`;
 };
 const framed = new ResizeObserver(es => es.forEach(e => frame(e.target)));
 export const watchFrame = e => framed.observe(e);
+// a photo in a frame opens downwards in its own shape, corners included
+const seen = new IntersectionObserver(es => es.forEach(({ isIntersecting: on, target: e }) => {
+  if (!on) return; seen.unobserve(e); const a = outline(e, .12), b = outline(e), im = e.querySelector('img'), ease = 'cubic-bezier(.22,.8,.26,1)'; if (!a || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  e.animate([{ clipPath: a }, { clipPath: b }], { duration: 680, easing: ease }); im.animate([{ transform: 'scale(1.07)' }, { transform: 'none' }], { duration: 750, easing: ease });
+}), { rootMargin: '0px 0px -4% 0px' });
+export const enterFrame = e => { if (e.querySelector('img') && e.animate) seen.observe(e); };

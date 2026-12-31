@@ -1,5 +1,6 @@
-import { watch, watchFrame } from './cards.js';
+import { enterFrame, watch, watchFrame } from './cards.js';
 import { depth } from './depth.js';
+import { lines, roll, saved, saves, share } from './micro.js';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const track = (name, data) => window.gtag && gtag('event', name, data);
 const wa = text => `https://wa.me/${document.body.dataset.wa}?text=${encodeURIComponent(text)}`;
@@ -22,7 +23,7 @@ addEventListener('keydown', e => {
 addEventListener('pagehide', () => nav.classList.contains('open') && menu(false));
 
 // reveal
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -4% 0px' });
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); if (e.target.hasAttribute('data-split')) lines(e.target); e.target.classList.add('in'); } }), { rootMargin: '0px 0px -4% 0px' });
 $$('[data-reveal],[data-mask],[data-split]').forEach(el => io.observe(el));
 
 // the picture you click becomes the picture of the next page (cross-document view transition)
@@ -50,15 +51,15 @@ $$('.tabs,.opts[role=group],.chips').forEach(row => {
 
 // mouse only: the ball takes the cursor's place over pictures that open something, main buttons lean towards the pointer
 if (!calm && matchMedia('(hover:hover) and (pointer:fine)').matches) {
-  const ball = document.createElement('div'), M = '.ix .ph,.lead-a .ph,.k-i,.reel-g .ph,.gal li .ph'; ball.className = 'ball'; ball.setAttribute('aria-hidden', 'true');
-  ball.innerHTML = '<svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="26"/><path d="M8 13c11 6 11 24 0 30M48 13c-11 6-11 24 0 30M23 33l10-10M25 23h8v8"/></svg>';
+  const ball = document.createElement('div'), M = '.ix .ph,.lead-a .ph,.reel-g .ph,.gal li .ph'; ball.className = 'ball'; ball.setAttribute('aria-hidden', 'true');
+  ball.innerHTML = '<svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="26"/><path class="go" d="M8 13c11 6 11 24 0 30M48 13c-11 6-11 24 0 30M23 33l10-10M25 23h8v8"/><path class="lr" d="M22 21l-7 7 7 7M34 21l7 7-7 7M16 28h24"/></svg>';
   document.body.append(ball); document.documentElement.classList.add('has-ball');
   let x = 0, y = 0, px = 0, py = 0, on = false, raf = 0, btn = null;
   const step = () => { px += (x - px) * .3; py += (y - py) * .3; ball.style.transform = `translate(${px}px,${py}px)`; raf = on || Math.abs(x - px) + Math.abs(y - py) > .5 ? requestAnimationFrame(step) : 0; };
   const drop = () => { if (btn) { btn.style.setProperty('--x', '0px'); btn.style.setProperty('--y', '0px'); btn = null; } };
   addEventListener('pointermove', e => {
-    x = e.clientX; y = e.clientY; const over = !!e.target.closest?.(M), b = e.target.closest?.('.btn:not(.line)');
-    if (over !== on) { on = over; ball.classList.toggle('on', on); if (on && !raf) { px = x; py = y; } } if (on && !raf) raf = requestAnimationFrame(step);
+    x = e.clientX; y = e.clientY; const spot = e.target.closest?.(M), over = !!spot, b = e.target.closest?.('.btn:not(.line)');
+    if (over !== on) { on = over; ball.classList.toggle('on', on); if (on) ball.classList.toggle('drag', !!spot.closest('.gal')); if (on && !raf) { px = x; py = y; } } if (on && !raf) raf = requestAnimationFrame(step);
     if (b !== btn) drop(); if (b) { btn = b; b.classList.add('pull'); const r = b.getBoundingClientRect(); b.style.setProperty('--x', ((x - r.left) / r.width - .5) * 8 + 'px'); b.style.setProperty('--y', ((y - r.top) / r.height - .5) * 6 + 'px'); }
   }, { passive: true });
   document.documentElement.addEventListener('pointerleave', () => { on = false; ball.classList.remove('on'); drop(); });
@@ -96,7 +97,7 @@ if (cfg) {
     const what = val('what'), k = what === 'month' ? 'month-' + val('month') : `${what}-${val('who')}-${val('when')}`, o = O[k];
     $$('[data-for]', cfg).forEach(f => { f.hidden = !f.dataset.for.split(' ').includes(what); });
     $('.c-any', cfg).classList.toggle('off', !o.any); cfg.classList.toggle('eve', what !== 'month' && val('when') === 'eve');
-    $('.c-line', cfg).textContent = o.line; $('.c-n strong', cfg).textContent = o.n; $('.c-tag', cfg).textContent = o.tag; $('.cfg-r .btn', cfg).href = o.wa;
+    $('.c-line', cfg).textContent = o.line; roll($('.c-n strong', cfg), o.n); $('.c-tag', cfg).textContent = o.tag; $('.cfg-r .btn', cfg).href = o.wa;
     const line = r => { const d = document.createElement('div'); for (const [t, x] of [['dt', r[0]], ['dd', r[1]]]) d.appendChild(document.createElement(t)).textContent = x; return d; };
     $('.c-rows', cfg).replaceChildren(...o.rows.map(line));
     const sv = $('.c-save', cfg), [h, all, each] = sv.children, v = o.save; sv.hidden = !v;
@@ -120,7 +121,7 @@ if (cfg) {
 // service cards: a card grows into a window with everything about that training, and shrinks back into the card.
 // Close button, Esc, a click outside, the phone's back button and a pull down on the picture all close it
 if (!$('.bk')) $$('.bc').forEach(watch);
-$$('[data-frame]').forEach(watchFrame);
+$$('[data-frame]').forEach(e => { watchFrame(e); enterFrame(e); });
 depth($$('.kk .bc,.bk-1 .bc'));
 // the footer has the same hollow corner, with the way back up in it. The WhatsApp button leaves the corner free
 const foot = $('.ft'); if (foot) { watch(foot); new IntersectionObserver(es => es.forEach(e => document.documentElement.classList.toggle('at-end', e.isIntersecting))).observe($('.bc-go', foot)); $('.bc-go', foot).onclick = e => { e.preventDefault(); scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); $('.brand').focus({ preventScroll: true }); }; }
@@ -218,12 +219,15 @@ if (grid) {
   if (!chips.some(c => c.dataset.f === cat)) cat = '';
   const run = () => {
     const words = input.value.toLowerCase().trim().split(/\s+/).filter(Boolean); let n = 0;
-    cards.forEach(c => { const ok = (!cat || c.dataset.cat === cat) && words.every(w => c.dataset.text.includes(w)); c.hidden = !ok; n += ok; }); grid.classList.toggle('some', n < cards.length);
+    cards.forEach(c => { const ok = (!cat || (cat === 'saved' ? saved.has(c.dataset.save) : c.dataset.cat === cat)) && words.every(w => c.dataset.text.includes(w)); c.hidden = !ok; n += ok; }); grid.classList.toggle('some', n < cards.length);
     $('#none').hidden = n > 0; chips.forEach(c => c.setAttribute('aria-pressed', c.dataset.f === cat));
   };
+  // articles kept for later get their own choice in the row, once there is one
+  const mine = document.createElement('button'), kept = () => { const n = cards.filter(c => c.dataset.save && saved.has(c.dataset.save)).length; mine.hidden = !n; mine.textContent = `${document.documentElement.lang === 'ka' ? 'შენახული' : 'Saved'} (${n})`; if (!n && cat === 'saved') cat = ''; run(); };
+  mine.type = 'button'; mine.dataset.f = 'saved'; $('.chips').append(mine); chips.push(mine); saves(kept);
   chips.forEach(c => c.onclick = () => { cat = c.dataset.f; run(); });
-  input.oninput = run; run();
-}
+  input.oninput = run; kept();
+} else saves();
 
 // quiz
 const quiz = $('#quiz');
