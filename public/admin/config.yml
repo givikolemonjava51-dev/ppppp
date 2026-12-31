@@ -418,31 +418,10 @@ collections:
         hint: ატვირთე დიდი ფოტო, სასურველია 1500 პიქსელზე განიერი.
         required: false
   - name: brand
-    label: პირველი გაკვეთილი, პროგრესი და ფოტოები
+    label: პროგრესი და ფოტოები
     file: content/brand.json
     description: სექცია საიტზე მხოლოდ მაშინ ჩნდება, როცა ნამდვილი მასალა აიტვირთება.
     fields:
-    - name: first
-      label: პირველი გაკვეთილი
-      widget: object
-      fields:
-      - name: video
-        label: ვიდეო (MP4)
-        widget: file
-        required: false
-      - name: poster
-        label: გარეკანი
-        widget: image
-        hint: ატვირთე დიდი ფოტო, სასურველია 1500 პიქსელზე განიერი.
-        required: false
-      - name: text_ka
-        label: ტექსტი (ქართული)
-        widget: text
-        required: false
-      - name: text_en
-        label: ტექსტი (English)
-        widget: text
-        required: false
     - name: progress
       label: 'მოსწავლის პროგრესი: აქამდე და ახლა'
       widget: list
@@ -689,6 +668,88 @@ collections:
         label: ამოჭრილი ფოტო (PNG ან WebP გამჭვირვალე ფონით)
         widget: image
         required: false
+  - name: first60
+    label: პირველი 60 წუთი (მთავარი გვერდი)
+    file: content/first60.json
+    fields:
+    - name: label
+      label: წარწერა სათაურის ზემოთ
+      widget: string
+    - name: title_ka
+      label: სათაური (ქართული)
+      widget: string
+    - name: title_en
+      label: სათაური (English)
+      widget: string
+    - name: text_ka
+      label: ტექსტი (ქართული)
+      widget: text
+    - name: text_en
+      label: ტექსტი (English)
+      widget: text
+    - name: phases
+      label: ეტაპები
+      widget: list
+      allow_add: false
+      allow_remove: false
+      allow_reorder: false
+      summary: '{{title_ka}}'
+      fields:
+      - name: from
+        label: დასაწყისი, წუთი
+        widget: number
+      - name: to
+        label: დასასრული, წუთი
+        widget: number
+      - name: title_ka
+        label: სათაური (ქართული)
+        widget: string
+      - name: title_en
+        label: სათაური (English)
+        widget: string
+      - name: text_ka
+        label: ტექსტი (ქართული)
+        widget: text
+      - name: text_en
+        label: ტექსტი (English)
+        widget: text
+      - name: photo
+        label: ფოტო
+        widget: image
+      - name: focus
+        label: ფოტოს მთავარი ადგილი
+        widget: string
+        hint: მარცხნიდან და ზემოდან პროცენტებში, მაგალითად 60% 40%
+        required: false
+      - name: video
+        label: ვიდეო (MP4)
+        widget: file
+        hint: 5-8 წამი, უხმოდ. სანამ ვიდეო არ არის, ჩანს ფოტო.
+        required: false
+      - name: alt_ka
+        label: რა ჩანს ფოტოზე (ქართული)
+        widget: string
+      - name: alt_en
+        label: რა ჩანს ფოტოზე (English)
+        widget: string
+    - name: end_title_ka
+      label: ბოლო სათაური (ქართული)
+      widget: string
+    - name: end_title_en
+      label: ბოლო სათაური (English)
+      widget: string
+    - name: end_text_ka
+      label: ბოლო ტექსტი (ქართული)
+      widget: string
+    - name: end_text_en
+      label: ბოლო ტექსტი (English)
+      widget: string
+    - name: cta_ka
+      label: ღილაკი (ქართული)
+      widget: string
+    - name: cta_en
+      label: ღილაკი (English)
+      widget: string
   - name: experience
     label: 3D კორტი (მთავარი გვერდი)
     file: content/experience.json

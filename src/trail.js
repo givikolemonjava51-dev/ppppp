@@ -44,7 +44,7 @@
   const lay = (W, phone) => {
     slim = phone; const H = innerHeight, top = main.getBoundingClientRect().top + scrollY;
     size(W <= 860 ? 13 : Math.max(17, Math.min(22, W * .0145)));
-    const h = box(hero), m = box(meet), t = tail(lab), C = cards.map(c => box(c)), p = [], at = (x, y, view, up, bend = 1) => { const last = p.at(-1), s = y + top - H * view; p.push({ x, y, s: last ? Math.max(s, last.s + 90) : 0, up, bend }); };
+    const h = box(hero), m = box(meet), t = tail(lab), C = cards.map(c => box(c)), f = $('.s6') && box($('.s6')), p = [], at = (x, y, view, up, bend = 1) => { const last = p.at(-1), s = y + top - H * view; p.push({ x, y, s: last ? Math.max(s, last.s + 90) : 0, up, bend }); };
     // resting on the line of the title, right after the last letter
     const fs = parseFloat(getComputedStyle(lab).fontSize), X = t.r + R + fs * .12, Y = (t.t + t.b) / 2 + fs * .34 - R;
     if (phone) {
@@ -52,12 +52,13 @@
       p.push({ x: Math.min(W - 24 - R, W > 600 ? land + 40 : W), y: h.b - R, s: 0 });
       at(land, c.t - R, .66, 0, 2); at(hide, c.t + R * 4, .6, 34);
       at(W - R - 12, m.t - R, .72, 0); at(W * .6, m.t + R * 4, .62, 30);
-      p.push({ x: X + 34, y: m.b - R * 2, s: Math.max(p.at(-1).s + 90, m.b + top - H * .86), up: 0, bend: 1 }); at(X + 6, Y, .62, 0, .8); at(X, Y, .58, 7);
+      if (f) { at(W * .6, m.b - R * 5, .8, 0); at(X + 34, f.b - R * 5, .86, 0); } else p.push({ x: X + 34, y: m.b - R * 2, s: Math.max(p.at(-1).s + 90, m.b + top - H * .86), up: 0, bend: 1 }); at(X + 6, Y, .62, 0, .8); at(X, Y, .58, 7);
     } else {
       const d = words($('.hero h1 b')), k = C[1], w = k.r - k.l, link = box($('.h-c').lastElementChild), lane = m.l + (m.r - m.l) * .72;
       p.push({ x: d.r - R * .8, y: d.b - R, s: 0 });
       at(Math.max(d.r + R * .4, link.r + R + 22), h.b - R, .66, 0, .34); at(k.l + w * .16, k.t - R, .62, 74); at(k.l + w * .3, k.t + R * 3, .58, 48);
-      at(Math.max(lane + 60, k.l), m.t - R, .66, 0); at(m.l + (m.r - m.l) * .5, m.b - R * 4, .74, 96); at(X + 10, Y, .62, 0, .8); at(X, Y, .56, 9);
+      at(Math.max(lane + 60, k.l), m.t - R, .66, 0); at(m.l + (m.r - m.l) * .5, m.b - R * 4, .74, 96); if (f) at(X + 40, f.b - R * 5, .86, 0); // behind the section with the clock
+      at(X + 10, Y, .62, 0, .8); at(X, Y, .56, 9);
     }
     legs = p.slice(1).map((b, i) => ({ a: p[i], b })); end = p.at(-1).s;
     return free(phone);

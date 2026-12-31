@@ -22,6 +22,14 @@ The About page grid reads `content/about.json`. Journey, flag football and the i
 
 The lime ball on the home page is `src/trail.js`. Its two ways (wide and narrow screens) are in `lay()`. It measures the page and hides itself when its way would cross text or a button.
 
+## Your first 60 minutes
+
+`content/first60.json` holds the five parts of the first session (minutes, texts, photo, optional 5-8 s video). `src/first60.js` moves the clock, the photo and the words from one number, the minute. The full story runs only after a press and stops when you leave the section.
+
+## Motion
+
+`src/depth.js` card layers, `src/micro.js` small interactions, page transitions: `REVEAL` in `src/build.mjs` and the click handler in `src/app.js`. Everything is off with "reduce motion".
+
 ## Brand shapes
 
 - `src/cards.js` draws every card outline. `.bc` = card with a hollow bottom-right corner for the round `.bc-go`; own corners in `data-cut="top left,top right,bottom left"` (plus is round, minus is cut straight), phones in `data-cut-s`. `data-frame` gives the same corners to a photo without a button.
