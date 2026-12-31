@@ -32,7 +32,9 @@ The lime ball on the home page is `src/trail.js`. Its two ways (wide and narrow 
 
 ## Your first 60 minutes
 
-`content/first60.json` holds the five parts of the first session (minutes, texts, photo, optional 5-8 s video). `src/first60.js` moves the clock, the photo and the words from one number, the minute. The full story runs only after a press and stops when you leave the section.
+`content/first60.json` holds the five parts of the first session (minutes, texts, photo, optional 5-8 s video). `src/first60.js` moves the ring, the ball, the photos, the words and the time labels in one frame. The story (five parts, 7 s each) runs only after a press of the one round button, pauses when you leave the section and stops when a part is chosen by hand.
+
+Real films: put a muted MP4 of 7-8 s in a part's `video` field (or in /admin). The film lies over the photo and appears only once it plays; the photo stays as its cover and as the fallback, also for visitors who prefer less motion.
 
 ## Where would you play?
 
