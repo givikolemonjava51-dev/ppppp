@@ -32,9 +32,11 @@
 
   // --- the way, in page coordinates. Every leg is a throw: x moves evenly, y falls like a real ball. s = scroll position at which the point is reached
   let legs = [], end = 0, on = false, slim = false, now = null, why = '';
-  const box = (e, r = e.getBoundingClientRect(), t = main.getBoundingClientRect()) => ({ l: r.left - t.left, r: r.right - t.left, t: r.top - t.top, b: r.bottom - t.top });
+  // (the words of the hero lift a little while scrolling: measured as if they had not)
+  const lift = e => { const w = $('.h-w'); return e && w?.contains(e) ? new DOMMatrix(getComputedStyle(w).transform).m42 : 0; };
+  const box = (e, r = e.getBoundingClientRect(), t = main.getBoundingClientRect()) => { const k = t.top + lift(e); return { l: r.left - t.left, r: r.right - t.left, t: r.top - k, b: r.bottom - k }; };
   // the text itself, where it will stand once its reveal is over
-  const words = e => { const g = document.createRange(); g.selectNodeContents(e); const b = box(null, g.getBoundingClientRect()), m = e.closest('[data-split]'), y = m ? new DOMMatrix(getComputedStyle(m).transform).m42 : 0; b.t -= y; b.b -= y; return b; };
+  const words = e => { const g = document.createRange(); g.selectNodeContents(e); const b = box(null, g.getBoundingClientRect()), m = e.closest('[data-split]'), y = (m ? new DOMMatrix(getComputedStyle(m).transform).m42 : 0) + lift(e); b.t -= y; b.b -= y; return b; };
   // the last line of a heading
   const tail = e => { const b = words(e), g = document.createRange(); g.selectNodeContents(e); const l = [...g.getClientRects()].at(-1), all = g.getBoundingClientRect(); return { l: b.l, r: b.l + l.right - all.left, t: b.b - (all.bottom - l.top), b: b.b }; };
   // two ways: across the cards on a wide screen, down the right side on a narrow one
@@ -86,6 +88,7 @@
   const go = () => { raf ||= requestAnimationFrame(draw); };
   addEventListener('scroll', () => { if (on && (now === null || scrollY < end + 400 || now < end)) go(); }, { passive: true });
   let wait; new ResizeObserver(() => { clearTimeout(wait); wait = setTimeout(plan, 120); }).observe(main);
-  document.fonts.ready.then(plan);
+  // the first look only when the letters are there and the entrance of the hero is over
+  document.fonts.ready.then(() => Promise.allSettled(hero.getAnimations({ subtree: true }).filter(a => a.timeline === document.timeline).map(a => a.finished))).then(plan);
   if (location.hash === '#trail-test') window.trail = { place, get end() { return end; }, get on() { return on; }, get R() { return R; }, get legs() { return legs; }, get why() { return why; } };
 })();
