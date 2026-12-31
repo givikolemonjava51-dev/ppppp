@@ -7,11 +7,19 @@ const wa = text => `https://wa.me/${document.body.dataset.wa}?text=${encodeURICo
 // menu
 const burger = $('.burger'), nav = $('#nav');
 // full screen: the page behind it can't be reached while it is open
-const menu = open => { burger.setAttribute('aria-expanded', open); nav.classList.toggle('open', open); $('.nav').classList.toggle('menu', open); $$('main,footer,body>aside').forEach(x => { x.inert = open; }); };
+const skin = $('meta[name=theme-color]'), skin0 = skin?.content;
+const menu = open => { if (open) { const b = burger.getBoundingClientRect(); nav.style.setProperty('--mx', b.left + b.width / 2 + 'px'); nav.style.setProperty('--my', b.top + b.height / 2 + 'px'); } if (skin) skin.content = open ? '#0D1738' : skin0; burger.setAttribute('aria-expanded', open); nav.classList.toggle('open', open); $('.nav').classList.toggle('menu', open); $$('main,footer,body>aside').forEach(x => { x.inert = open; }); };
 matchMedia('(min-width:1101px)').addEventListener('change', e => e.matches && menu(false));
 burger.onclick = () => menu(burger.getAttribute('aria-expanded') !== 'true');
 nav.onclick = e => e.target.closest('a') && menu(false);
-addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { menu(false); burger.focus(); } });
+addEventListener('keydown', e => {
+  if (!nav.classList.contains('open')) return;
+  if (e.key === 'Escape') { menu(false); burger.focus(); }
+  // Tab goes round inside the menu: logo, links, language, close button
+  if (e.key === 'Tab') { const f = $$('.nav a,.nav button').filter(x => x.checkVisibility ? x.checkVisibility() : x.offsetParent), i = f.indexOf(document.activeElement), n = i < 0 ? 0 : (i + (e.shiftKey ? -1 : 1) + f.length) % f.length; e.preventDefault(); f[n].focus({ preventScroll: true }); }
+});
+// a page kept by the browser for the back button must not come back with the menu open
+addEventListener('pagehide', () => nav.classList.contains('open') && menu(false));
 
 // reveal
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -4% 0px' });
