@@ -519,3 +519,9 @@ main>.cost{padding:0 0 var(--s6)}.rates{scroll-margin-top:90px}
 .me-m a.cta{display:inline-flex}@media(max-width:599px){.cv:nth-child(3n+1) b.cv-m:not(.cv-v){font-size:19rem}.cv-ph:nth-child(3n+1) b.cv-m{font-size:min(9rem,calc(72cqw/var(--w)))!important}}
 .ft-w::before{content:"GIVIKO"}
 .hero .h-2 i{color:var(--accent)}
+/* depth of the training cards (src/depth.js): the script slides the layers, these rules take over the older hover moves */
+.dp .bc-l{scale:1.03}.dp .bc-ph img{position:absolute;inset:-14px;max-width:none;width:calc(100% + 28px);height:calc(100% + 28px)}.dp-on :is(.bc-s,.bc-c,.bc-go,.who,.ball,.bc-n,.bc-l,.bc-ph img){will-change:transform}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.dp:hover:not(.exp) .bc-n{transform:translate(0,-50%)}.dp:hover:not(.exp) :is(.bc-l,.b1,.b2,.bc-ph img){transform:none}.dp:hover:not(.exp) .bc-go .i{transform:none}.dp:hover .who{transform:scale(1.02)}}
+/* a press: goes in at once, comes back with a little spring */
+@media(prefers-reduced-motion:no-preference){.dp{transition:transform .5s cubic-bezier(.3,1.7,.5,1),margin var(--m)}.dp:active{transform:scale(.972);transition-duration:.12s,.48s}.dp .bc-go{transition:box-shadow var(--mid),scale .5s cubic-bezier(.3,1.9,.5,1)}.dp:active .bc-go{scale:.9;transition-duration:.4s,.12s}}
+@media(min-width:861px) and (max-width:1130px){.kk .bc-2 .who{top:auto;bottom:0;width:212px;right:-22px}}
