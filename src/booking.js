@@ -45,7 +45,7 @@ import { roll, share } from './micro.js';
   const check = async fresh => { if (!S.program || monthly()) return true; await cal.load(fresh); const lost = S.slot && cal.live && !cal.has(S.slot); if (lost) S.slot = null; $('.cal-x').hidden = !lost; $('.cal-x').textContent = lost ? X.gone : ''; if (lost) { S.step = 2; save(); } draw(); if (lost) $('.cal').scrollIntoView({ block: 'center', behavior: 'instant' }); return !lost; };
   const draw = change => {
     bk.dataset.step = S.step;
-    h1.textContent = X.heads[S.step][0]; $('.bk-h .lead').textContent = X.heads[S.step][1];
+    { const h = X.heads[S.step][0], w = h.replace(/\.$/, '').split(' '), nb = document.createElement('span'), dt = document.createElement('i'); nb.className = 'nb'; dt.className = 'dt'; dt.setAttribute('aria-hidden', 'true'); nb.append(w.pop(), dt); h1.replaceChildren(w.join(' ') + ' ', nb); } $('.bk-h .lead').textContent = X.heads[S.step][1];
     $$('.bk-n button').forEach((b, i) => { b.disabled = i > 0 && !S.program; b.toggleAttribute('data-done', i + 1 < S.step); i + 1 === S.step ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'); });
     $('.bk-1').hidden = S.step !== 1; $('.bk-2').hidden = S.step === 1; $('.bk-q').hidden = S.step !== 1; form.hidden = S.step !== 2;
     $$('.bc').forEach(c => c.classList.toggle('on', c.dataset.p === S.program));

@@ -5,10 +5,13 @@ const ka = document.documentElement.lang === 'ka';
 
 // --- headings come up line by line, each behind its own edge. The text is put back as it was afterwards, so it wraps freely on resize
 export const lines = h => {
-  if (still.matches || !h.animate || [...h.childNodes].some(n => n.nodeType !== 3 && n.nodeName !== 'BR')) return;
-  const html = h.innerHTML; h.classList.add('ln-on'); h.innerHTML = html.replace(/<br\s*\/?>/g, ' <br>').replace(/[^\s<>]+(?![^<]*>)/g, w => `<span>${w}</span>`);
+  if (still.matches || !h.animate || [...h.childNodes].some(n => n.nodeType !== 3 && n.nodeName !== 'BR' && n.className !== 'nb')) return;
+  const html = h.innerHTML, dt = $('.nb>.dt', h); if (dt) { const nb = dt.parentNode; dt.remove(); nb.replaceWith(...nb.childNodes); h.normalize(); }
+  const raw = h.innerHTML;
+  h.classList.add('ln-on'); h.innerHTML = raw.replace(/<br\s*\/?>/g, ' <br>').replace(/[^\s<>]+(?![^<]*>)/g, w => `<span>${w}</span>`);
   const rows = []; for (const w of $$('span', h)) { const y = w.offsetTop, r = rows.at(-1); r && Math.abs(r.y - y) < 4 ? r.w.push(w) : rows.push({ y, w: [w] }); }
   h.replaceChildren(...rows.map(r => { const o = document.createElement('span'), i = document.createElement('span'); o.className = 'ln'; i.append(r.w.map(w => w.textContent).join(' ')); o.append(i); return o; }).flatMap((o, i) => i ? [document.createTextNode(' '), o] : [o]));
+  if (dt) $$('.ln>span', h).at(-1).append(dt);
   const a = $$('.ln>span', h).map((s, i) => s.animate([{ transform: 'translateY(105%)' }, { transform: 'none' }], { duration: 620, delay: i * 60, easing: EASE, fill: 'backwards' }));
   Promise.allSettled(a.map(x => x.finished)).then(() => { h.innerHTML = html; h.classList.remove('ln-on'); });
 };

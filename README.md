@@ -6,7 +6,9 @@ Static site in Georgian (`/`) and English (`/en`), built from JSON content.
 - `src/` page templates (`build.mjs`), styles and browser script
 - `src/journey/` the 3D court on the home page (`stage.js` the scene and camera, `main.js` controls, markers on the racket, when to draw); its texts are in `content/experience.json`, still frames for devices without 3D in `public/img/still/`
 - `public/` images, icons and the editing panel (`/admin`, Sveltia CMS)
-- Fonts are our own files in `public/fonts` (declared at the top of `src/style.css`), cut down to the letters the site uses; accented Latin letters load from a separate small file only when a page has them
+- Type (2026-12-31, "premium sport"): four families declared at the top of `src/style.css`, each joining a Latin and a Georgian font. `--hd` big headings (Archivo Black + FiraGO 800/900), `--sb` small headings and buttons (Manrope + FiraGO 600-800), `--bd` text (Manrope + Noto Sans Georgian), `--nm` prices and numbers (Barlow Condensed 800). Sizes are only the `--t-*` tokens, line heights `--l-*`. Every weight needs its own `@font-face` with the same declared weight for both scripts, otherwise Chrome drops the Georgian half to a system font. ₾ comes from `lari*.woff2`
+- `lbl(n, text)` in `src/build.mjs` writes the small "01 / COACHING" labels, `dot(h)` the coloured full stop of main headings; on the home page the scrolling ball lands as the full stop of the community heading
+- Font files are our own, in `public/fonts` (Open Font License), cut down to the letters the site uses. The widths used to fit the hero lines are in `src/font-widths.json`
 - A photo in `public/img/ph` may have smaller copies next to it (`name-480.webp`, `-700`, `-1000`, `-1200`); the build offers whichever exist to the browser
 
 `npm install && npm run build` writes the site to `dist/`.

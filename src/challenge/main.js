@@ -89,7 +89,7 @@ export async function start(pane) {
   };
   // the picture to share: drawn here, nothing is sent anywhere
   const card = async (sum, band) => {
-    const c = document.createElement('canvas'), g = c.getContext('2d'), F = (w, z) => `${w} ${z}px Archivo,"Noto Sans Georgian",sans-serif`; c.width = 1080; c.height = 1350; await Promise.all([document.fonts.load(F(900, 80), 'ა8'), document.fonts.load(F(700, 40), 'ა8')]);
+    const c = document.createElement('canvas'), g = c.getContext('2d'), F = (w, z) => `${w} ${z}px "PWG Display",sans-serif`; c.width = 1080; c.height = 1350; await Promise.all([document.fonts.load(F(900, 80), 'ა8'), document.fonts.load(F(700, 40), 'ა8')]);
     const poly = (f, ...p) => { g.fillStyle = f; g.beginPath(); p.forEach(q => g.lineTo(...q)); g.fill(); }; g.fillStyle = '#172554'; g.fillRect(0, 0, 1080, 1350); poly('#3455F5', [0, 300], [1080, 120], [1080, 930], [0, 1110]); poly('#2A44D6', [0, 300], [330, 245], [150, 1085], [0, 1110]);
     g.save(); g.globalAlpha = .13; g.translate(520, 80); g.scale(9.5, 9.5); g.strokeStyle = '#fff'; g.lineWidth = 10; g.stroke(new Path2D('M72 20H20V80H80V50H52')); g.restore();
     const text = (t, x, y, z, col = '#F5F5EF', w = 900, max = 940) => { g.fillStyle = col; let k = z; do { g.font = F(w, k); k -= 2; } while (g.measureText(t).width > max && k > 20); g.fillText(t, x, y); };

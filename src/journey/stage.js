@@ -107,7 +107,7 @@ function buildRacket() {
     c.fillStyle = css(BLUE); c.beginPath(); c.moveTo(0, 690); c.lineTo(w, 330); c.lineTo(w, w); c.lineTo(0, w); c.fill();
     c.fillStyle = css(LIME); c.beginPath(); c.moveTo(0, 660); c.lineTo(w, 300); c.lineTo(w, 330); c.lineTo(0, 690); c.fill();
     c.save(); c.translate(512, 470); c.scale(3.5, 3.5); c.translate(-50, -50); c.strokeStyle = css(PAPER); c.lineWidth = 10; c.stroke(new Path2D('M72 20H20V80H80V50H52')); c.fillStyle = css(LIME); c.beginPath(); c.arc(80, 31, 7, 0, 7); c.fill(); c.restore();
-    c.fillStyle = css(PAPER); c.font = '900 92px Archivo, Arial Black, sans-serif'; c.textAlign = 'center'; c.fillText('GIVIKO', 512, 872);
+    c.fillStyle = css(PAPER); c.font = '900 92px "PWG Display", Arial Black, sans-serif'; c.textAlign = 'center'; c.fillText('GIVIKO', 512, 872);
   }));
   // the face is matt with a fine sand finish, the frame is lacquered
   const grit = texture(canvas2d(512, 512, (c, w) => { c.fillStyle = '#808080'; c.fillRect(0, 0, w, w); for (let i = 0; i < 42000; i++) { const v = Math.random() * 255 | 0; c.fillStyle = `rgba(${v},${v},${v},.5)`; c.fillRect(Math.random() * w, Math.random() * w, 1.3, 1.3); } }), [2, 2]);
@@ -192,7 +192,7 @@ export function createStage(canvas, { lite = false } = {}) {
   // part: [turn, closer, up], the point its marker sits on
   const PART = { home: [[.05, -.42, .1], -.26, .03], shape: [[.04, -.28, 0], .1, -.09, [0, .15, .02]], holes: [[.1, -.72, .06], .46, -.17, [.062, .2, .02]], frame: [[.06, 1.18, .05], .3, -.12, [-.136, .13, 0]], grip: [[-.12, .4, .12], .36, .2, [0, -.15, .02]], strap: [[-.14, .5, .24], .16, .3, [.034, -.3, .02]] };
 
-  const numeral = n => texture(canvas2d(96, 96, c => { c.fillStyle = css(PAPER); c.beginPath(); c.arc(48, 48, 44, 0, 7); c.fill(); c.fillStyle = css(NAVY); c.font = '800 56px Archivo, Arial, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(n, 48, 51); }));
+  const numeral = n => texture(canvas2d(96, 96, c => { c.fillStyle = css(PAPER); c.beginPath(); c.arc(48, 48, 44, 0, 7); c.fill(); c.fillStyle = css(NAVY); c.font = '800 56px "PWG Display", Arial, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(n, 48, 51); }));
   // shot lab: flight lines
   const lines = {}; for (const [k, f] of Object.entries(SHOTS)) {
     const geo = new TubeGeometry(new CatmullRomCurve3(f.pts, false, 'centripetal'), 260, .035, 8), g = new Group(), tube = new Mesh(geo, new MeshBasicMaterial({ color: LIME, transparent: true })); tube.userData.n = geo.index.count; g.add(tube);
