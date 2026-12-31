@@ -28,10 +28,12 @@ export function start({ fail }) {
   const place = () => { const on = p === 1 && goalP === 1; stage.spots().forEach(([id, x, y, front]) => { const b = spots.get(id); if (!b) return; b.style.transform = `translate(${x}px,${y}px)`; b.classList.toggle('off', !on || !front); }); if (reset) reset.classList.toggle('off', !stage.turned()); };
 
   // draw only while the court is on screen; lower the resolution, then give up, if the device can't keep pace
-  let last = performance.now(), slow = 0, count = 0, on = true;
-  const stop = () => { on = false; removeEventListener('resize', fit); document.removeEventListener('court:tab', onTab); removeEventListener('pointermove', onMove); document.removeEventListener('court:play', onPlay); document.removeEventListener('court:pick', onPick); };
+  let last = performance.now(), slow = 0, count = 0, on = true, near = true, asleep = false;
+  // off screen, or in a hidden tab, the loop itself stops
+  const rouse = () => { if (on && asleep && near && !document.hidden) { asleep = false; last = performance.now(); requestAnimationFrame(tick); } }, eye = new IntersectionObserver(es => { near = es.at(-1).isIntersecting; rouse(); }, { rootMargin: '80px 0px' }); eye.observe(box); document.addEventListener('visibilitychange', rouse);
+  const stop = () => { on = false; eye.disconnect(); document.removeEventListener('visibilitychange', rouse); removeEventListener('resize', fit); document.removeEventListener('court:tab', onTab); removeEventListener('pointermove', onMove); document.removeEventListener('court:play', onPlay); document.removeEventListener('court:pick', onPick); };
   const tick = now => {
-    if (!on) return; requestAnimationFrame(tick); const ms = now - last, dt = Math.min(ms / 1000, .05); last = now; read(); if (!seen || document.hidden) return;
+    if (!on) return; if (!near || document.hidden) { asleep = true; return; } requestAnimationFrame(tick); if (phone && now - last < 14) return; const ms = now - last, dt = Math.min(ms / 1000, .05); last = now; read(); if (!seen) return;
     if (p === goalP && !stage.busy()) return; // everything is at rest: nothing to draw
     p += Math.sign(goalP - p) * Math.min(Math.abs(goalP - p), dt * 1.1 * hurry); if (Math.abs(goalP - p) < .0004) p = goalP;
     stage.progress(p, goalQ); stage.frame(dt); place(); root.classList.add('live');

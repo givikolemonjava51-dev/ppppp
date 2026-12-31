@@ -273,34 +273,6 @@ collections:
       - name: short_en
         label: ერთი წინადადება (English)
         widget: string
-      - name: text_ka
-        label: აღწერა (ქართული)
-        widget: text
-      - name: text_en
-        label: აღწერა (English)
-        widget: text
-      - name: benefits_ka
-        label: სარგებელი (ქართული)
-        widget: list
-      - name: benefits_en
-        label: სარგებელი (English)
-        widget: list
-      - name: who_ka
-        label: ვისთვის არის (ქართული)
-        widget: list
-        required: false
-      - name: who_en
-        label: ვისთვის არის (English)
-        widget: list
-        required: false
-      - name: how_ka
-        label: როგორ მიდის გაკვეთილი (ქართული)
-        widget: list
-        required: false
-      - name: how_en
-        label: როგორ მიდის გაკვეთილი (English)
-        widget: list
-        required: false
       - name: duration_ka
         label: ხანგრძლივობა (ქართული)
         widget: string

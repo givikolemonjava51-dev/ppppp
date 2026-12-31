@@ -276,7 +276,7 @@ export function createStage(canvas, { lite = false } = {}) {
   }
 
   return {
-    resize(w, h) { W = w; H = h; renderer.setPixelRatio(dpr); renderer.setSize(w, h, false); },
+    resize(w, h) { W = w; H = h; if (lite) dpr = Math.min(dpr, Math.max(1, Math.sqrt(620000 / Math.max(1, w * h)))); renderer.setPixelRatio(dpr); renderer.setSize(w, h, false); },
     progress(p, q) { S.p = p; S.q = q; }, pointer(x, y) { S.mx = x; S.my = y; },
     play(s) { S.play = s; }, select(kind, v) { S.wake = 0; if (kind === 'shot') { S.shot = v; S.shotT = 0; for (const l of Object.values(lines)) l.g.userData.rings.forEach(q => { q.userData.e = 0; }); } if (kind === 'form') { S.form = v; S.zoneT = 0; S.rally = 0; } if (kind === 'part') { S.part = v; S.spin = S.spinV = S.tilt = S.tiltV = 0; pivot.rotation.y = MathUtils.euclideanModulo(pivot.rotation.y + Math.PI, Math.PI * 2) - Math.PI; } },
     drag(dx, dy, on) { S.drag = on; S.wake = 0; if (on) { S.spin += dx * .011; S.spinV = lerp(S.spinV, dx * .66, .5); S.tilt = clamp(S.tilt + dy * .006, -.9, .9); S.tiltV = dy * .2; } },

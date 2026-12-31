@@ -8,38 +8,8 @@
    "title_en": "Individual lessons",
    "short_ka": "ერთი მოთამაშე, ერთი მწვრთნელი, შენზე მორგებული გეგმა.",
    "short_en": "One player, one coach, a plan built around you.",
-   "text_ka": "მთელი საათი მხოლოდ შენს თამაშს ეთმობა. ყველაზე მოკლე გზაა, თუ კონკრეტული დარტყმის გასწორება ან ნულიდან სწრაფად დაწყება გინდა.",
-   "text_en": "The whole hour goes to your game. It's the shortest route if you want to fix a particular shot or get started quickly.",
-   "benefits_ka": [
-    "უკუკავშირი ყოველ დარტყმაზე",
-    "მოქნილი დრო, დღისით თუ საღამოს",
-    "კორტი, ჩოგანი და ბურთები ფასში შედის"
-   ],
-   "benefits_en": [
-    "Feedback on every shot",
-    "Flexible times, day or evening",
-    "Court, racket and balls included"
-   ],
    "duration_ka": "1 საათი",
    "duration_en": "1 hour",
-   "who_ka": [
-    "დამწყებისთვის, ვისაც თავიდანვე სწორი ტექნიკა უნდა",
-    "მოთამაშისთვის, ვისაც კონკრეტული დარტყმის დახვეწა უნდა"
-   ],
-   "who_en": [
-    "Beginners who want good technique from day one",
-    "Players who want to fix a particular shot"
-   ],
-   "how_ka": [
-    "მარტივი გათამაშებით ვიწყებთ და ვნახავ, რა გამოგდის უკვე",
-    "ერთ ან ორ მთავარ საკითხს ვირჩევთ და ვიმეორებთ",
-    "ნასწავლს თამაშის სიტუაციაში ვცდით"
-   ],
-   "how_en": [
-    "We start with easy rallies and I see what already works",
-    "We pick one or two key things and repeat them",
-    "We try them out in a real game situation"
-   ],
    "photo_wide": "/img/ph/lesson.webp"
   },
   {
@@ -50,38 +20,8 @@
    "title_en": "Lessons for two",
    "short_ka": "ორი მოთამაშე, ერთი მწვრთნელი.",
    "short_en": "Two players, one coach.",
-   "text_ka": "პადელი წყვილების თამაშია. მოდი პარტნიორთან ან მეგობართან ერთად და ისწავლეთ ერთ გუნდად თამაში.",
-   "text_en": "Padel is a doubles game. Come with your partner or a friend and learn to play as one team.",
-   "benefits_ka": [
-    "ყურადღება ორივე მოთამაშეს",
-    "ერთად მოძრაობა და კომუნიკაცია",
-    "კორტი, ჩოგანი და ბურთები ფასში შედის"
-   ],
-   "benefits_en": [
-    "Attention for both players",
-    "Moving and communicating together",
-    "Court, rackets and balls included"
-   ],
    "duration_ka": "1 საათი",
    "duration_en": "1 hour",
-   "who_ka": [
-    "პარტნიორებისთვის, ვინც მატჩებს ერთად თამაშობს",
-    "ორი მეგობრისთვის, ვისაც ერთად სწავლა უნდა"
-   ],
-   "who_en": [
-    "Partners who play matches together",
-    "Two friends who want to learn together"
-   ],
-   "how_ka": [
-    "გათამაშებით ვიწყებთ და ვნახავ, როგორ თამაშობთ ერთად",
-    "ვსწავლობთ, როდის მიდიხართ ბადესთან და როდის იცავთ თავს მინასთან",
-    "ნასწავლს თამაშის სიტუაციაში ვცდით"
-   ],
-   "how_en": [
-    "We start with rallies and I see how you play together",
-    "You learn when to take the net and when to defend at the glass",
-    "We try it out in a real game situation"
-   ],
    "photo_wide": "/img/ph/pair.webp"
   },
   {
@@ -92,38 +32,8 @@
    "title_en": "Group lessons",
    "short_ka": "4-კაციანი ჯგუფი, კვირაში 2 ვარჯიში.",
    "short_en": "Groups of 4, two sessions a week.",
-   "text_ka": "ვვარჯიშობთ 4-კაციან ჯგუფებში, კვირაში 2 დღე. 1-თვიან აბონემენტში 8 გაკვეთილია.",
-   "text_en": "We train in groups of 4, two days a week. The 1-month subscription covers 8 lessons.",
-   "benefits_ka": [
-    "4 მოთამაშე ჯგუფში",
-    "კვირაში 2 ვარჯიში, თვეში 8 გაკვეთილი",
-    "ბევრი თამაში და კომუნიკაცია"
-   ],
-   "benefits_en": [
-    "4 players in a group",
-    "2 sessions a week, 8 lessons a month",
-    "Plenty of play and communication"
-   ],
    "duration_ka": "კვირაში 2 დღე, თვეში 8 გაკვეთილი, თითო 1 საათი",
    "duration_en": "2 days a week, 8 lessons a month, 1 hour each",
-   "who_ka": [
-    "მათთვის, ვისაც რეგულარულად ვარჯიში უნდა",
-    "მეგობრებისთვის და მათთვისაც, ვისაც საკუთარი ჯგუფი არ ჰყავს"
-   ],
-   "who_en": [
-    "Anyone who wants to train regularly",
-    "Friends, and also players without a group of their own"
-   ],
-   "how_ka": [
-    "გათამაშებით ვიწყებთ და ყველას დონეს ვნახავ",
-    "ერთ თემაზე ვვარჯიშობთ და თითოეულს თავის რჩევას ვაძლევ",
-    "ბოლოს ერთად ვთამაშობთ"
-   ],
-   "how_en": [
-    "We start with rallies and I see everyone's level",
-    "We work on one topic and each player gets their own advice",
-    "We finish by playing together"
-   ],
    "photo_wide": "/img/ph/drill.webp"
   },
   {
@@ -134,38 +44,8 @@
    "title_en": "Children's academy",
    "short_ka": "5 წლიდან. მოძრაობა, კოორდინაცია და ბევრი თამაში.",
    "short_en": "From age 5. Movement, coordination and lots of play.",
-   "text_ka": "ბავშვებისთვის პადელი ჯერ თამაშია, მერე ტექნიკა. ვარჯიში მათ ასაკსა და ენერგიაზეა მორგებული.",
-   "text_en": "For children padel is a game first and technique second. Sessions are shaped around their age and energy.",
-   "benefits_ka": [
-    "5 წლის ასაკიდან",
-    "ჯგუფში 2 ან 4 ბავშვი",
-    "თვეში 8 გაკვეთილი"
-   ],
-   "benefits_en": [
-    "From age 5",
-    "Groups of 2 or 4 children",
-    "8 lessons a month"
-   ],
    "duration_ka": "8 გაკვეთილი თვეში",
    "duration_en": "8 lessons a month",
-   "who_ka": [
-    "ბავშვებისთვის 5 წლიდან",
-    "მათთვისაც, ვისაც ჩოგანი ჯერ არ სჭერია"
-   ],
-   "who_en": [
-    "Children from age 5",
-    "Also for those who have never held a racket"
-   ],
-   "how_ka": [
-    "მოძრაობითა და ბურთით თამაშით ვიწყებთ",
-    "კოორდინაციასა და პირველ დარტყმებს თამაშით ვსწავლობთ",
-    "ბოლოს ბავშვები ერთად თამაშობენ"
-   ],
-   "how_en": [
-    "We start with movement and ball games",
-    "Children learn coordination and first shots through play",
-    "They finish by playing together"
-   ],
    "photo_wide": "/img/ph/balls.webp"
   }
  ]

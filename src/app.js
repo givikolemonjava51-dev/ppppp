@@ -22,6 +22,17 @@ addEventListener('keydown', e => {
 // a page kept by the browser for the back button must not come back with the menu open
 addEventListener('pagehide', () => nav.classList.contains('open') && menu(false));
 
+// phones: one floating booking bar. It comes once the main button of the first screen is above the view and steps aside wherever the page has its own booking step or a form
+const sb = $('.sb');
+if (sb) {
+  const first = $('.h-c .cta'), near = new Set(), flat = matchMedia('(max-width:860px)'), root = document.documentElement; let past = false;
+  const set = () => { const on = flat.matches && past && !near.size; sb.inert = !on; root.classList.toggle('sb-on', on); };
+  const seen = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? near.add(e.target) : near.delete(e.target)); set(); }); $$('.final,.s6-e,.post-b aside,.form,.site-footer,#play').forEach(e => seen.observe(e));
+  if (first) new IntersectionObserver(es => { const e = es.at(-1); past = !e.isIntersecting && e.boundingClientRect.bottom < 80; set(); }, { rootMargin: '-56px 0px 0px 0px' }).observe(first);
+  else { const look = () => { const p = scrollY > 160; if (p !== past) { past = p; set(); } }; addEventListener('scroll', look, { passive: true }); look(); }
+  flat.addEventListener('change', set);
+}
+
 // reveal
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); if (e.target.hasAttribute('data-split')) lines(e.target); e.target.classList.add('in'); } }), { rootMargin: '0px 0px -4% 0px' });
 $$('[data-reveal],[data-mask],[data-split]').forEach(el => io.observe(el));
@@ -32,7 +43,7 @@ document.addEventListener('click', e => { const a = e.target.closest('.ix,.lead-
 // the signature way to the next page: a main button (or the round lime one) leaves a note of where it is, and the next page opens from there as a circle.
 // From a training card its picture and title travel along to the head of the booking page
 document.addEventListener('click', e => {
-  const a = e.target.closest('a.cta,a.bc-go,.nav-actions .btn'); if (!a || a.target || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.origin !== location.origin || a.pathname === location.pathname) return;
+  const a = e.target.closest('a.cta,a.bc-go,.nav-actions .btn,.sb .btn'); if (!a || a.target || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.origin !== location.origin || a.pathname === location.pathname) return;
   const r = ($('.cta-o', a) || a).getBoundingClientRect(), c = a.closest('.bc[data-p]'), p = c && a.search.includes('program=');
   if (p) { const n = [['.bc-s', 'p-box'], ['.who,.bc-ph img', 'p-pic'], ['.bc-t', 'p-ttl']].map(([q, v]) => { const x = $(q, c); x.style.viewTransitionName = v; return x; }), off = () => n.forEach(x => { x.style.viewTransitionName = ''; }); addEventListener('pageshow', off, { once: true }); setTimeout(off, 4000); }
   try { sessionStorage.setItem('go', JSON.stringify({ x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2), t: Date.now(), u: a.pathname, p: p ? 1 : 0 })); } catch {}
@@ -191,7 +202,7 @@ if (t3d && root.classList.contains('can3d')) {
   const keep = change => change();
   const show = () => { const on = root.classList.contains('j3d'); t3d.setAttribute('aria-pressed', on); t3d.setAttribute('aria-label', '3D: ' + t3d.dataset[on ? 'on' : 'off']); t3d.title = t3d.dataset[on ? 'on' : 'off']; };
   const off = () => keep(() => { root.classList.remove('live', 'j3d'); end?.(); end = null; show(); });
-  const on = () => { const w = new IntersectionObserver(es => { if (!es.some(e => e.isIntersecting)) return; w.disconnect(); import('/journey.js').then(m => { end = m.start({ fail: off }) || null; }).catch(off); }, { rootMargin: '150% 0px' }); w.observe(box); };
+  const on = () => { const w = new IntersectionObserver(es => { if (!es.some(e => e.isIntersecting)) return; w.disconnect(); import('/journey.js').then(m => { end = m.start({ fail: off }) || null; }).catch(off); }, { rootMargin: matchMedia('(pointer:coarse)').matches ? '50% 0px' : '150% 0px' }); w.observe(box); };
   const save = v => { try { localStorage.setItem('court3d', v); } catch (e) {} };
   t3d.hidden = false; show();
   t3d.onclick = () => { if (root.classList.contains('j3d')) { save('0'); off(); } else { save('1'); keep(() => { root.classList.add('j3d'); show(); }); on(); } };

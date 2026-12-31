@@ -43,6 +43,8 @@ import { roll, share } from './micro.js';
   const slot = () => cal.live && !monthly() ? S.slot : null;
   const cal = calendar($('.cal'), { evening: X.evening, picked: () => S.slot, price: w => X.deals[`${S.what}-${players()}-${w}`].n + ' ₾', pick: (s, w) => { S.slot = s; S.when = w; S.flex = false; $('.cal-x').hidden = true; save(); draw(true); track('booking_slot', { on: !!s }); } });
   const check = async fresh => { if (!S.program || monthly()) return true; await cal.load(fresh); const lost = S.slot && cal.live && !cal.has(S.slot); if (lost) S.slot = null; $('.cal-x').hidden = !lost; $('.cal-x').textContent = lost ? X.gone : ''; if (lost) { S.step = 2; save(); } draw(); if (lost) $('.cal').scrollIntoView({ block: 'center', behavior: 'instant' }); return !lost; };
+  // on a phone the days are one row that opens
+  const dx = $('.bk-dx'), optional = $('.bk-d legend small').textContent, unfold = on => { dx.setAttribute('aria-expanded', on); $('.bk-d').classList.toggle('open', on); }; dx.onclick = () => unfold(dx.getAttribute('aria-expanded') !== 'true');
   const draw = change => {
     bk.dataset.step = S.step;
     { const h = X.heads[S.step][0], w = h.replace(/\.$/, '').split(' '), nb = document.createElement('span'), dt = document.createElement('i'); nb.className = 'nb'; dt.className = 'dt'; dt.setAttribute('aria-hidden', 'true'); nb.append(w.pop(), dt); h1.replaceChildren(w.join(' ') + ' ', nb); } $('.bk-h .lead').textContent = X.heads[S.step][1];
@@ -62,6 +64,7 @@ import { roll, share } from './micro.js';
       s.querySelector(':scope > small').textContent = P > 1 ? X.each.replace('{x}', m[0][1]) : i.value === 'pack' ? X.lesson.replace('{x}', m[0][1]) : '';
       if (sv) $('em', s).textContent = X.save.replace('{x}', sv[1]);
     });
+    $('.bk-dx small').textContent = S.days.length ? S.days.map(d => $(`[name=days][value="${d}"]+span`).textContent).join(', ') : optional; if (S.flex) unfold(true);
     if (show.cal) { const pk = S.what === 'pack'; $('.cal legend').textContent = pk ? X.pickFirst : X.pickOne; $('.cal .hint').textContent = pk ? X.notePack : X.noteOne; $('.cal-o').hidden = S.flex; cal.draw(); }
     const art = $('.who,.bc-ph img', card()).getAttribute('src'), th = $('.bk-th'); th.dataset.p = S.program;
     for (const [im, v] of [[$('.bk-p img'), art], [$('.bk-i img'), pic]]) if (im.getAttribute('src') !== v) im.src = v;

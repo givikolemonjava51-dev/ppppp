@@ -53,3 +53,10 @@ Fourth tab of the Padel Lab. Words and points: `content/challenge.json`. Where p
 - `sign()` in `src/build.mjs` is the signature button. Only for the few main steps; everything else uses `btn()` or `more()`.
 - Article covers: `cover` (transparent cut-out) and `cover_mark_ka/en` (big sign) in the article, both optional: without them the article photo and the number in the title are used. Activities have `cover` and `mark`.
 - Cut-outs are in `public/img/cover`, 3D objects in `public/img/obj`; `-s.webp` is the half size for phones.
+
+## Phones
+- Styles sit in the "phones" block near the end of `src/style.css`; nothing there applies above 1100px.
+- `.sb` is the floating bar (WhatsApp + booking). `src/app.js` shows it once the first booking button has left the screen and hides it near other booking buttons, the footer, dialogs and the open menu. Booking, pricing and contact pages do not have it, they carry their own buttons.
+- `src/first60.js`: the photo and the clock follow the finger; arrows do the same for keyboard and screen readers.
+- The 3D court loads when it is about half a screen away and stops drawing off screen or in a hidden tab.
+- A training is described by one sentence (`short_*` in `content/programs.json`), its prices, what the price covers and the place. "What you get / who / how" were removed at Giviko's request.
