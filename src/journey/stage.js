@@ -1,6 +1,7 @@
 // The 3D court. Everything is modelled in code (metres, origin under the net), so there are no model files to download.
+import { lens, VIEW } from '../challenge/view.js';
 import {
-  AdditiveBlending, BoxGeometry, BufferAttribute, CanvasTexture, CatmullRomCurve3, CircleGeometry, Color, CylinderGeometry, DirectionalLight, DoubleSide, ExtrudeGeometry, Fog, Group, HemisphereLight, InstancedMesh, MathUtils, Matrix4, Mesh, MeshBasicMaterial, MeshPhysicalMaterial, MeshStandardMaterial, NeutralToneMapping, Path, PCFShadowMap, PerspectiveCamera, PlaneGeometry, PMREMGenerator, PointLight, RepeatWrapping, RingGeometry, Scene, Shape, SphereGeometry, Sprite, SpriteMaterial, SRGBColorSpace, TorusGeometry, TubeGeometry, Vector3, WebGLRenderer
+  AdditiveBlending, BoxGeometry, BufferAttribute, CapsuleGeometry, CanvasTexture, CatmullRomCurve3, CircleGeometry, Color, CylinderGeometry, DirectionalLight, DoubleSide, ExtrudeGeometry, Fog, Group, HemisphereLight, InstancedMesh, MathUtils, Matrix4, Mesh, MeshBasicMaterial, MeshPhysicalMaterial, MeshStandardMaterial, NeutralToneMapping, Path, PCFShadowMap, PerspectiveCamera, PlaneGeometry, PMREMGenerator, PointLight, RepeatWrapping, RingGeometry, Scene, Shape, SphereGeometry, Sprite, SpriteMaterial, SRGBColorSpace, TorusGeometry, TubeGeometry, Vector3, WebGLRenderer
 } from 'three';
 
 const NAVY = 0x172554, BLUE = 0x3455f5, LIME = 0xddfb42, PAPER = 0xf5f5ef, NIGHT = 0x0d1738;
@@ -165,7 +166,8 @@ const SHOT = [
   { p: [-7.5, 3.2, 21], t: [0, 1.2, 0], f: 40, s: [.1, 0], n: [0, .16], d: [0, 0, 0] },
   { p: [.1, 1.6, 9.05], t: [0, 1.48, 7.6], f: 30, s: [.2, 0], n: [0, .25], d: [0, 0, 0], w: .4 },
   { p: [-14.5, 8.6, 12.5], t: [.2, .7, .1], f: 44, s: [.17, .02], n: [0, .2], d: [0, 0, 0] },
-  { p: [0, 24, 9], t: [0, 0, .4], f: 45, s: [.2, 0], n: [0, .25], d: [0, 0, 0] }
+  { p: [0, 24, 9], t: [0, 0, .4], f: 45, s: [.2, 0], n: [0, .25], d: [0, 0, 0] },
+  VIEW
 ];
 
 export function createStage(canvas, { lite = false } = {}) {
@@ -208,28 +210,42 @@ export function createStage(canvas, { lite = false } = {}) {
   const arrows = [0, 1].map(() => { const g = new Group(), mat = basic(PAPER, .95), body = flat(new PlaneGeometry(.13, 1), mat, .034), tip = flat(new CircleGeometry(.32, 3), mat, .034); tip.rotation.z = Math.PI / 2; g.add(body, tip); g.userData = { body, tip }; scene.add(g); return g; });
   for (const [x, z] of [[-2.2, -7.6], [2.2, -7.6]]) { const m = flat(new CircleGeometry(.4, 36), basic(NAVY), .03), r = flat(new RingGeometry(.4, .47, 40), basic(PAPER), .031); m.position.set(x, .03, z); r.position.set(x, .031, z); pair.add(m, r); }
 
-  const S = { p: 0, q: 0, shot: 'volley', form: 'net', part: 'home', spin: 0, spinV: 0, tilt: 0, tiltV: 0, zoneT: 0, wake: 0, rally: 0, lean: [0, 0, 0, 0, 0, 0], drag: false, shotT: 0, mx: 0, my: 0, cx: 0, cy: 0, time: 0, full: false };
+  // the challenge: four players, targets and the flights of src/challenge. Its state is only read here
+  const duel = new Group(); duel.visible = false; scene.add(duel);
+  const skin = [LIME, LIME, PAPER, PAPER].map(c => new MeshStandardMaterial({ color: c, roughness: .7, envMapIntensity: .4, transparent: true })), torso = new CapsuleGeometry(.25, .62, 6, 18), skull = new SphereGeometry(.2, 22, 16);
+  const four = skin.map((m, i) => { const g = new Group(), a = new Mesh(torso, m), b = new Mesh(skull, m); a.position.y = .62; b.position.y = 1.42; a.castShadow = b.castShadow = true; g.add(a, b, flat(new PlaneGeometry(1.5, 1.5), basic(0xffffff, .9, { map: blob }), .014)); if (!i) g.add(flat(new RingGeometry(.6, .72, 48), basic(LIME), .03)); duel.add(g); return g; });
+  const aims = [0, 1, 2].map(() => { const g = new Group(); g.add(flat(new RingGeometry(.54, .64, 44), basic(LIME), .036), flat(new CircleGeometry(.54, 40), basic(LIME, .26), .035)); duel.add(g); return g; });
+  const wires = new Map(), lay = l => { let m = wires.get(l); if (!m) { const geo = new TubeGeometry(new CatmullRomCurve3(l.f.pts.map(q => V(...q)), false, 'centripetal'), 160, .045, 8); m = new Mesh(geo, new MeshBasicMaterial({ color: l.ours ? LIME : PAPER, transparent: true })); m.userData.n = geo.index.count; duel.add(m); wires.set(l, m); } return m; };
+  function drawDuel(a) {
+    const d = S.play; duel.visible = !!d && a > .01; if (!duel.visible) return;
+    four.forEach((g, i) => { g.position.set(d.men[i][0], 0, d.men[i][1]); }); skin.forEach(m => { m.opacity = a; });
+    aims.forEach((g, i) => { const q = d.spots[i]; g.visible = !!q && q.a > .02; if (g.visible) { g.position.set(q.x, 0, q.z); g.children[0].material.opacity = q.a * a; g.children[1].material.opacity = (q.on ? .6 : .26) * q.a * a; } });
+    for (const [l, m] of wires) if (!d.lines.includes(l)) { duel.remove(m); m.geometry.dispose(); m.material.dispose(); wires.delete(l); }
+    d.lines.forEach(l => { const m = lay(l); m.geometry.setDrawRange(0, Math.floor(m.userData.n / 48 * l.k) * 48); m.material.opacity = a * (l.dim ? .35 : 1); });
+  }
+
+  const S = { play: null, p: 0, q: 0, shot: 'volley', form: 'net', part: 'home', spin: 0, spinV: 0, tilt: 0, tiltV: 0, zoneT: 0, wake: 0, rally: 0, lean: [0, 0, 0, 0, 0, 0], drag: false, shotT: 0, mx: 0, my: 0, cx: 0, cy: 0, time: 0, full: false };
   let W = 1, H = 1;
   const near = (i, w = .62) => 1 - smoothstep(Math.abs(S.p - i), w * .45, w); // how present chapter i is
   const show = (o, a) => { o.visible = a > .004; if (o.visible) o.traverse(m => { if (m.material && !Array.isArray(m.material)) { m.material.userData.o ??= m.material.opacity; m.material.opacity = m.material.userData.o * a; } }); };
 
   function camera(dt) {
     const i = Math.min(Math.floor(S.p), SHOT.length - 1), a = SHOT[i], b = SHOT[Math.min(i + 1, SHOT.length - 1)], u = S.p - i, e = u * u * u * (u * (u * 6 - 15) + 10);
-    const narrow = clamp((1.15 - W / H) / .45, 0, 1), P = V(0, 0, 0), T = V(0, 0, 0);
-    const pose = (s, local) => { const t = V(...s.t), p = V(...s.p).add(V(...s.d).multiplyScalar(local)); p.sub(t).multiplyScalar(1 + narrow * (s.w ?? .18)).add(t); return [p, t]; };
+    const slim = clamp((1.15 - W / H) / .45, 0, 1), duelK = clamp(S.p - 3, 0, 1), narrow = lerp(slim, W <= 860 ? 1 : 0, duelK), P = V(0, 0, 0), T = V(0, 0, 0);
+    const pose = (s, local) => { const t = V(...s.t), p = V(...s.p).lerp(V(...(s.np || s.p)), narrow).add(V(...s.d).multiplyScalar(local)); p.sub(t).multiplyScalar(1 + narrow * (s.w ?? .18)).add(t); return [p, t]; };
     const [pa, ta] = pose(a, u > 0 ? 1 : S.q), [pb, tb] = pose(b, 0); P.lerpVectors(pa, pb, e); T.lerpVectors(ta, tb, e);
     const near2 = clamp(1 - Math.abs(S.p - 2), 0, 1) ** 2; S.lean = S.lean.map((v, n) => damp(v, LEAN[S.shot][n], 2.2, dt)); P.add(V(S.lean[0], S.lean[1], S.lean[2]).multiplyScalar(near2)); T.add(V(S.lean[3], S.lean[4], S.lean[5]).multiplyScalar(near2));
-    P.y += Math.sin(e * Math.PI) * [.6, 1.4, 1.4, 0][i]; // rise a little on the way, so the move reads as an arc
+    P.y += Math.sin(e * Math.PI) * [.6, 1.4, 1.4, 1, 0][i]; // rise a little on the way, so the move reads as an arc
     S.cx = damp(S.cx, S.mx, 3, dt); S.cy = damp(S.cy, S.my, 3, dt); const reach = P.distanceTo(T) * .022; P.x += S.cx * reach; P.y -= S.cy * reach * .6;
     cam.position.copy(P); cam.lookAt(T);
-    const base = lerp(a.f, b.f, e); cam.fov = Math.min(2 * Math.atan(Math.tan(base * Math.PI / 360) * Math.max(1, 1.02 / (W / H))) * 180 / Math.PI, 74); cam.aspect = W / H;
+    const angle = s => lerp(s.f, s.nf || s.f, narrow), base = lerp(angle(a), angle(b), e); cam.fov = Math.min(2 * Math.atan(Math.tan(base * Math.PI / 360) * lerp(Math.max(1, 1.02 / (W / H)), lens(W, H), duelK)) * 180 / Math.PI, 74); cam.aspect = W / H;
     const sx = lerp(lerp(a.s[0], b.s[0], e), lerp(a.n[0], b.n[0], e), narrow), sy = lerp(lerp(a.s[1], b.s[1], e), lerp(a.n[1], b.n[1], e), narrow);
     cam.setViewOffset(W, H, -sx * W, sy * H, W, H);
   }
 
   function frame(dt) {
-    S.time += dt; const t = S.time, a0 = near(1, .5), a1 = near(2), a2 = near(3), pos = V(0, 0, 0); let r = .16;
-    camera(dt); show(pair, a2); show(court.userData.front, 1 - smoothstep(S.p, .1, .5)); court.userData.lamps.forEach(l => show(l, 1 - Math.max(a0, a2))); const now = performance.now() / 1000; S.wake += Math.min(now - (S.now ?? now), 1); S.now = now;
+    S.time += dt; const t = S.time, a0 = near(1, .5), a1 = near(2), a2 = near(3), a3 = near(4), pos = V(0, 0, 0); let r = .16;
+    camera(dt); show(pair, a2); show(court.userData.front, 1 - smoothstep(S.p, .1, .5)); court.userData.lamps.forEach(l => show(l, 1 - Math.max(a0, a2, a3))); drawDuel(a3); const now = performance.now() / 1000; S.wake += Math.min(now - (S.now ?? now), 1); S.now = now;
     // around the racket the court sinks into the dark, so nothing competes with it
     pivot.visible = a0 > .004; rim.intensity = 5 * a0; scene.fog.near = lerp(18, 0, a0); scene.fog.far = lerp(58, .9, a0);
     if (pivot.visible) {
@@ -244,7 +260,8 @@ export function createStage(canvas, { lite = false } = {}) {
       for (const [n, l] of Object.entries(lines)) l.g.visible = n === S.shot && a1 > .01;
       L.tube.geometry.setDrawRange(0, Math.floor(L.tube.userData.n / 48 * c / (L.f.pts.length - 1)) * 48); L.tube.material.opacity = a1;
       L.g.userData.rings.forEach(q => { const on = c >= q.userData.at - .5, e = damp(q.userData.e || 0, on ? 1 : 0, 9, dt); q.userData.e = S.full ? 1 : e; q.scale.setScalar(.6 + q.userData.e * .7); q.children.forEach(m => { m.material.opacity = q.userData.e * a1; }); });
-    } else {
+    } else if (S.p > 3.5) { if (S.play) pos.set(...S.play.ball); r = .17; }
+    else {
       // the ball crosses the net three times and rests: enough to see who it goes to
       if (S.rally < 3) S.rally = Math.min(3, S.rally + dt * .55); const u = Math.abs((S.rally + 1) % 2 - 1), f = FORMATION[S.form], to = S.form === 'split' ? V(.4, .2, 5) : V(men[1].position.x * .5, .9, f[0][1] - .4); pos.lerpVectors(V(2.2, .8, -7.2), to, u); pos.y += Math.sin(u * Math.PI) * 1.6; r = .2;
     }
@@ -255,17 +272,18 @@ export function createStage(canvas, { lite = false } = {}) {
     S.zoneT = damp(S.zoneT, 1, 3, dt); const [zx, zz, zw, zd] = OPEN[S.form], za = a2 * S.zoneT; zone.visible = za > .01; zone.position.set(zx, 0, zz); for (const m of [field, tint]) m.scale.set(zw, zd, 1); hatch.repeat.set(zw / .8, zd / .8); field.material.opacity = .5 * za; tint.material.opacity = .13 * za;
     arrows.forEach((g, i) => { const w = PATHS[S.form][i]; g.visible = !!w && za > .01; if (!w) return; const [x, z0, , z1] = w, grow = lerp(z0, z1, S.zoneT), { body, tip } = g.userData; body.scale.y = Math.max(Math.abs(grow - z0), .01); body.position.set(x, .034, (z0 + grow) / 2); tip.position.set(x, .034, grow); tip.rotation.z = z1 < z0 ? Math.PI / 2 : -Math.PI / 2; body.material.opacity = .95 * za; });
     renderer.render(scene, cam);
+    if (S.play && S.p > 3.4) { cam.updateMatrixWorld(); S.play.place((x, y, z) => { const v = V(x, y, z).project(cam); return [(v.x + 1) / 2 * W, (1 - v.y) / 2 * H]; }); }
   }
 
   return {
     resize(w, h) { W = w; H = h; renderer.setPixelRatio(dpr); renderer.setSize(w, h, false); },
     progress(p, q) { S.p = p; S.q = q; }, pointer(x, y) { S.mx = x; S.my = y; },
-    select(kind, v) { S.wake = 0; if (kind === 'shot') { S.shot = v; S.shotT = 0; for (const l of Object.values(lines)) l.g.userData.rings.forEach(q => { q.userData.e = 0; }); } if (kind === 'form') { S.form = v; S.zoneT = 0; S.rally = 0; } if (kind === 'part') { S.part = v; S.spin = S.spinV = S.tilt = S.tiltV = 0; pivot.rotation.y = MathUtils.euclideanModulo(pivot.rotation.y + Math.PI, Math.PI * 2) - Math.PI; } },
+    play(s) { S.play = s; }, select(kind, v) { S.wake = 0; if (kind === 'shot') { S.shot = v; S.shotT = 0; for (const l of Object.values(lines)) l.g.userData.rings.forEach(q => { q.userData.e = 0; }); } if (kind === 'form') { S.form = v; S.zoneT = 0; S.rally = 0; } if (kind === 'part') { S.part = v; S.spin = S.spinV = S.tilt = S.tiltV = 0; pivot.rotation.y = MathUtils.euclideanModulo(pivot.rotation.y + Math.PI, Math.PI * 2) - Math.PI; } },
     drag(dx, dy, on) { S.drag = on; S.wake = 0; if (on) { S.spin += dx * .011; S.spinV = lerp(S.spinV, dx * .66, .5); S.tilt = clamp(S.tilt + dy * .006, -.9, .9); S.tiltV = dy * .2; } },
     turned: () => S.part !== 'home' || Math.abs(S.spin) > .08 || Math.abs(S.tilt) > .08,
     wake() { S.wake = Math.min(S.wake, 4); },
     // is anything still moving? If not, the page can stop drawing
-    busy: () => S.wake < 7 || S.drag || S.p % 1 !== 0 || (S.p === 2 && S.shotT < 1.2) || (S.p === 3 && S.rally < 3),
+    busy: () => S.wake < 7 || S.drag || S.p % 1 !== 0 || (S.p === 2 && S.shotT < 1.2) || (S.p === 3 && S.rally < 3) || (S.p === 4 && !!S.play?.busy),
     // where the markers go: share of the picture, and whether that side of the racket faces us
     spots() { const n = V(0, 0, 1).applyQuaternion(pivot.quaternion), back = n.z < 0; return Object.entries(PART).filter(([, d]) => d[3]).map(([id, d]) => { const [x, y, z] = d[3], v = racket.localToWorld(V(x, y, back ? -z : z)).project(cam); return [id, (v.x + 1) / 2 * W, (1 - v.y) / 2 * H, id === 'frame' || Math.abs(n.z) > .3]; }); },
     dpr(v) { if (v) { dpr = v; renderer.setPixelRatio(dpr); renderer.setSize(W, H, false); } return dpr; },

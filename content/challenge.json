@@ -1,0 +1,80 @@
+{
+ "label_ka": "გამოწვევა", "label_en": "Challenge",
+ "title_ka": "სად დაარტყამდი?", "title_en": "Where would you play?",
+ "text_ka": "რვა სიტუაცია რეალური თამაშიდან. ბურთი მოდის, დრო ჩერდება, გადაწყვეტილება შენია.",
+ "text_en": "Eight situations from real play. The ball comes, time stops, the decision is yours.",
+ "items": [
+  {
+   "id": "two-net", "topic_ka": "დაცვა, როცა ორივე მეტოქე ბადესთანაა", "topic_en": "Defending when both opponents are at the net", "article": "win-the-net",
+   "text_ka": "შენ და პარტნიორი უკან ხართ, მეტოქეები ბადესთან დგანან. ბურთი დაბლა მოდის.", "text_en": "You and your partner are at the back, both opponents stand at the net. The ball comes low.",
+   "options": [
+    { "id": "drive", "points": 0, "label_ka": "ძლიერად, მეტოქისკენ", "label_en": "Hard, straight at them", "text_ka": "ბადესთან მდგომს სწრაფი ბურთი ხელს აძლევს: მოკლე ვოლე და ბურთი უკვე შენგან შორსაა.", "text_en": "A fast ball suits a player at the net: one short volley and it is already far from you." },
+    { "id": "lob", "points": 2, "label_ka": "ლობი, ღრმად", "label_en": "Deep lob", "text_ka": "მეტოქეებს უკან დახევა უწევთ, თქვენ კი ბადესთან მისვლას ასწრებთ. ასე იცვლება როლები.", "text_en": "They have to run back while you two take the net. The roles have changed." },
+    { "id": "feet", "points": 1, "label_ka": "დაბლა, ფეხებში", "label_en": "Low, at their feet", "text_ka": "კარგი არჩევანია, თუ ბურთი ბადეს დაბლა გადაუვლის. ცოტა მაღლა და მეტოქე შეტევას დაიწყებს.", "text_en": "A good choice if the ball stays low over the net. A little higher and they attack it." }
+   ]
+  },
+  {
+   "id": "lob", "topic_ka": "სად მიმართო ლობი", "topic_en": "Where to send the lob", "article": "win-the-net",
+   "text_ka": "ლობის დროა. მეტოქეები ბადესთან დგანან, ორივე მარჯვენა ხელით თამაშობს.", "text_en": "It is time for a lob. Both opponents are at the net and both play right-handed.",
+   "options": [
+    { "id": "corner", "points": 2, "label_ka": "კუთხეში, ბექჰენდის მხარეს", "label_en": "Into the corner, over the backhand", "text_ka": "ბექჰენდის მხრიდან ძლიერად დარტყმა რთულია, კუთხე კი მინებთან თამაშს აიძულებს.", "text_en": "It is hard to hit with power from the backhand side, and the corner makes them play off the glass." },
+    { "id": "middle", "points": 1, "label_ka": "ღრმად, შუაში", "label_en": "Deep, down the middle", "text_ka": "ესეც მუშაობს: მეტოქეებმა ჯერ უნდა გადაწყვიტონ, ვისია ბურთი. ოღონდ ღრმა უნდა იყოს.", "text_en": "This works too: they first have to decide whose ball it is. But it must be deep." },
+    { "id": "short", "points": 0, "label_ka": "დაბალი და მოკლე", "label_en": "Low and short", "text_ka": "მოკლე ლობი მეტოქისთვის საჩუქარია: ბურთი თავს ზემოთაა და სმეში მოდის.", "text_en": "A short lob is a gift: the ball hangs above their head and a smash follows." }
+   ]
+  },
+  {
+   "id": "middle", "topic_ka": "თამაში შუაში", "topic_en": "Playing through the middle", "article": "forehand-volley",
+   "text_ka": "ბადესთან ხარ და ვოლეს დრო გაქვს. მეტოქეები უკან დგანან, ერთმანეთისგან შორს.", "text_en": "You are at the net with time for a volley. The opponents are at the back, far from each other.",
+   "options": [
+    { "id": "middle", "points": 2, "label_ka": "შუაში, ორივეს შორის", "label_en": "Down the middle, between them", "text_ka": "ორივეს ჰგონია, რომ ბურთი მეორისაა. თანაც შუაში ბადე ყველაზე დაბალია და შეცდომის რისკიც მცირდება.", "text_en": "Each thinks the ball is the other's. The net is also lowest in the middle, so you risk less." },
+    { "id": "angle", "points": 1, "label_ka": "მოკლედ, გვერდითა ბადისკენ", "label_en": "Short, towards the side fence", "text_ka": "ლამაზი დარტყმაა და ხშირად ქულასაც მოიტანს, მაგრამ ზუსტი უნდა იყოს.", "text_en": "A beautiful shot that often wins the point, but it has to be precise." },
+    { "id": "player", "points": 0, "label_ka": "პირდაპირ მოთამაშესთან", "label_en": "Straight to a player", "text_ka": "მეტოქე ადგილიდან არ იძვრის და მშვიდად პასუხობს. შენი უპირატესობა დაიკარგა.", "text_en": "The opponent does not even have to move and answers calmly. Your advantage is gone." }
+   ]
+  },
+  {
+   "id": "glass", "topic_ka": "ბურთი მინის შემდეგ", "topic_en": "The ball after the glass", "article": "five-mistakes",
+   "text_ka": "ღრმა ბურთი იატაკს მოხვდა და უკანა მინისკენ მიდის. რას იზამ?", "text_en": "A deep ball has bounced and is on its way to the back glass. What do you do?",
+   "options": [
+    { "id": "low", "points": 1, "label_ka": "დაელოდები და დაბლა ითამაშებ", "label_en": "Wait, then play it low", "text_ka": "ლოდინი სწორია. დაბალი დარტყმაც გამოდგება, თუ ბურთი მინიდან შორს ამოვიდა და წონასწორობა გაქვს.", "text_en": "Waiting is right. The low ball works too, if it came well off the glass and you are balanced." },
+    { "id": "early", "points": 0, "label_ka": "დაარტყამ მინამდე", "label_en": "Hit it before the glass", "text_ka": "ბურთი დაბლაა და სწრაფი, შენ კი უკან იხევ. ასე ის ყველაზე ხშირად ბადეში რჩება.", "text_en": "The ball is low and fast and you are moving back. This is how it most often ends in the net." },
+    { "id": "wait", "points": 2, "label_ka": "დაელოდები და ლობს ითამაშებ", "label_en": "Wait, then lob", "text_ka": "მინა ბურთს ანელებს და გიბრუნებს. შენ დრო გაქვს, მეტოქეებს კი ბადე უნდა დატოვონ.", "text_en": "The glass slows the ball down and gives it back. You have time, and they have to leave the net." }
+   ]
+  },
+  {
+   "id": "forward", "topic_ka": "წინ ერთად გადაადგილება", "topic_en": "Moving forward together", "article": "win-the-net", "move": true,
+   "text_ka": "პარტნიორმა კარგი ლობი ითამაშა, მეტოქეები უკან გარბიან. სად უნდა იდგეთ?", "text_en": "Your partner played a good lob and the opponents are running back. Where should you two be?",
+   "options": [
+    { "id": "both", "points": 2, "label_ka": "ორივე ბადესთან", "label_en": "Both at the net", "text_ka": "წყვილი ერთად მოძრაობს. ბადესთან ორივე კეტავთ სივრცეს და შემდეგი ბურთი თქვენი შეტევაა.", "text_en": "A pair moves as one. Together at the net you close the space, and the next ball is your attack." },
+    { "id": "one", "points": 0, "label_ka": "მხოლოდ შენ, წინ", "label_en": "Only you go forward", "text_ka": "ერთი წინ, მეორე უკან: შუაში სივრცე იხსნება და ბურთიც სწორედ იქ მოდის.", "text_en": "One up, one back: a gap opens in the middle, and that is exactly where the ball comes." },
+    { "id": "stay", "points": 1, "label_ka": "ორივე უკან დარჩებით", "label_en": "Both stay back", "text_ka": "უსაფრთხოა, რადგან ერთად ხართ. მაგრამ კარგი ლობის შემდეგ ბადეს უბრძოლველად თმობთ.", "text_en": "Safe, because you stay together. But after a good lob you give up the net for free." }
+   ]
+  },
+  {
+   "id": "smash", "topic_ka": "სმეშისგან დაცვა", "topic_en": "Defending a smash", "article": "five-mistakes", "move": true,
+   "text_ka": "თქვენი ლობი მოკლე გამოვიდა, მეტოქე სმეშისთვის ემზადება. სად დადგებით?", "text_en": "Your lob was short and an opponent is getting ready to smash. Where do you stand?",
+   "options": [
+    { "id": "net", "points": 0, "label_ka": "წინ გაიქცევით, ბადესთან", "label_en": "Run forward to the net", "text_ka": "სმეში ძალიან სწრაფია: წინ სირბილისას რეაგირებას ვერ მოასწრებთ.", "text_en": "A smash is very fast: running forward, you have no time to react." },
+    { "id": "split", "points": 1, "label_ka": "ერთი წინ, მეორე უკან", "label_en": "One forward, one back", "text_ka": "გამოდგება, თუ ხედავთ, რომ ძლიერი სმეში მინიდან ისევ ბადისკენ დაბრუნდება. ეს გამოცდილებას მოითხოვს.", "text_en": "It works if you can see that a hard smash will come off the glass back to the net. That takes experience." },
+    { "id": "deep", "points": 2, "label_ka": "უკან, ცოტა შუისკენ", "label_en": "Back, a little towards the middle", "text_ka": "უკან დგომა დროს გაძლევთ: ბურთი იატაკს მოხვდება, მინიდან დაგიბრუნდებათ და თამაში გრძელდება.", "text_en": "Standing back buys you time: the ball bounces, comes back off the glass and the point goes on." }
+   ]
+  },
+  {
+   "id": "bandeja", "topic_ka": "ვოლე თუ ბანდეხა", "topic_en": "Volley or bandeja", "article": "forehand-volley",
+   "text_ka": "ბადესთან ხარ. მეტოქის ლობი თავს ზემოთ გივლის და სერვისის ხაზისკენ მიდის.", "text_en": "You are at the net. A lob goes over your head towards the service line.",
+   "options": [
+    { "id": "bandeja", "points": 2, "label_ka": "ბანდეხა, ღრმად კუთხეში", "label_en": "Bandeja, deep into the corner", "text_ka": "თავს ზემოთ, მშვიდად და ღრმად. ბურთი მინასთან დაბლა რჩება, შენ კი ბადესთან ბრუნდები.", "text_en": "Overhead, calm and deep. The ball stays low by the glass and you get back to the net." },
+    { "id": "smash", "points": 0, "label_ka": "სმეში მთელი ძალით", "label_en": "Smash with full power", "text_ka": "ბადიდან შორს ხარ და უკან იხევ. ბურთი მინიდან მაღლა ამოვა და მეტოქე შეტევაზე გადავა.", "text_en": "You are far from the net and moving back. The ball comes high off the glass and they go on the attack." },
+    { "id": "volley", "points": 1, "label_ka": "დაელოდები და ვოლეს ითამაშებ", "label_en": "Let it drop and volley", "text_ka": "შესაძლებელია, თუ ბურთი მხრის სიმაღლეზე ჩამოვა. მაგრამ ამ დროს უკან დახევა მოგიწევს და ბადეს კარგავ.", "text_en": "Possible once the ball drops to your shoulder. But you have to step back and you lose the net." }
+   ]
+  },
+  {
+   "id": "open", "topic_ka": "თავისუფალი სივრცის დანახვა", "topic_en": "Seeing the open space", "article": "win-the-net",
+   "text_ka": "მეტოქეებიდან ერთი წინ დგას, მეორე უკან დარჩა. სად არის ცარიელი ადგილი?", "text_en": "One opponent is up, the other stayed back. Where is the empty space?",
+   "options": [
+    { "id": "back", "points": 0, "label_ka": "ღრმად, უკან მდგომთან", "label_en": "Deep, to the player at the back", "text_ka": "სწორედ იქ თამაშობ, სადაც გელოდებიან. მეტოქეს დრო აქვს და წინ მოსვლასაც ასწრებს.", "text_en": "You play right where they wait for you. They have time and can even move up." },
+    { "id": "gap", "points": 2, "label_ka": "შუაში, ორივეს შორის", "label_en": "Into the gap between them", "text_ka": "წინ მდგომი უკვე ვერ წვდება, უკან მდგომი კი ვერ ასწრებს. ცარიელი ადგილი დიაგონალზეა.", "text_en": "The one in front can no longer reach it, the one behind is too late. The gap is on the diagonal." },
+    { "id": "drop", "points": 1, "label_ka": "მოკლედ, ბადესთან", "label_en": "Short, close to the net", "text_ka": "ესეც თავისუფალი ადგილია: უკან მდგომს გრძელი გზა აქვს. ბურთი ძალიან რბილად უნდა დააგდო.", "text_en": "This is free space too: the player at the back has a long way to run. The ball must land very softly." }
+   ]
+  }
+ ]
+}

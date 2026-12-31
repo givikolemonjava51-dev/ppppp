@@ -26,6 +26,10 @@ The lime ball on the home page is `src/trail.js`. Its two ways (wide and narrow 
 
 `content/first60.json` holds the five parts of the first session (minutes, texts, photo, optional 5-8 s video). `src/first60.js` moves the clock, the photo and the words from one number, the minute. The full story runs only after a press and stops when you leave the section.
 
+## Where would you play?
+
+Fourth tab of the Padel Lab. Words and points: `content/challenge.json`. Where players stand and how the ball flies: `src/challenge/plays.js` (same ids). `main.js` runs the game, the 3D court (`src/journey/stage.js`) or the light canvas (`flat.js`) draws it. Nothing of it loads before the tab is opened. The result stays in the visitor's browser. A link ending in `#play` opens the tab.
+
 ## Motion
 
 `src/depth.js` card layers, `src/micro.js` small interactions, page transitions: `REVEAL` in `src/build.mjs` and the click handler in `src/app.js`. Everything is off with "reduce motion".

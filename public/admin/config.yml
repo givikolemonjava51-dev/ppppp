@@ -750,6 +750,87 @@ collections:
     - name: cta_en
       label: ღილაკი (English)
       widget: string
+  - name: challenge
+    label: სად დაარტყამდი? (Padel Lab)
+    file: content/challenge.json
+    description: რვა სიტუაცია. ქულები 2 = საუკეთესო, 1 = ესეც გამოდგება, 0 = სარისკო. ერთ სიტუაციას რამდენიმე კარგი პასუხიც შეიძლება ჰქონდეს.
+    fields:
+    - name: label_ka
+      label: ჩანართი (ქართული)
+      widget: string
+    - name: label_en
+      label: ჩანართი (English)
+      widget: string
+    - name: title_ka
+      label: სათაური (ქართული)
+      widget: string
+    - name: title_en
+      label: სათაური (English)
+      widget: string
+    - name: text_ka
+      label: ტექსტი (ქართული)
+      widget: text
+    - name: text_en
+      label: ტექსტი (English)
+      widget: text
+    - name: items
+      label: სიტუაციები
+      widget: list
+      allow_add: false
+      allow_remove: false
+      allow_reorder: false
+      summary: '{{topic_ka}}'
+      fields:
+      - name: id
+        label: ID
+        widget: hidden
+      - name: topic_ka
+        label: თემა (ქართული)
+        widget: string
+      - name: topic_en
+        label: თემა (English)
+        widget: string
+      - name: article
+        label: სტატია (მისამართი)
+        widget: string
+      - name: move
+        label: არჩევანი დგომის ადგილია
+        widget: boolean
+        required: false
+      - name: text_ka
+        label: სიტუაცია (ქართული)
+        widget: text
+      - name: text_en
+        label: სიტუაცია (English)
+        widget: text
+      - name: options
+        label: პასუხები
+        widget: list
+        allow_add: false
+        allow_remove: false
+        allow_reorder: false
+        summary: '{{label_ka}}'
+        fields:
+        - name: id
+          label: ID
+          widget: hidden
+        - name: points
+          label: ქულა (0, 1, 2)
+          widget: number
+          min: 0
+          max: 2
+        - name: label_ka
+          label: პასუხი (ქართული)
+          widget: string
+        - name: label_en
+          label: პასუხი (English)
+          widget: string
+        - name: text_ka
+          label: ახსნა (ქართული)
+          widget: text
+        - name: text_en
+          label: ახსნა (English)
+          widget: text
   - name: experience
     label: 3D კორტი (მთავარი გვერდი)
     file: content/experience.json

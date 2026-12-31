@@ -9,8 +9,9 @@ export function start({ fail }) {
   const fit = () => { stage.resize(canvas.clientWidth, canvas.clientHeight); stage.wake(); }; fit(); addEventListener('resize', fit);
 
   // 1, 2 and 3 are the lessons; the camera travels between them when a tab is chosen
+  const onPlay = e => { stage.play(e.detail); e.detail.poke = () => stage.wake(); }; document.addEventListener('court:play', onPlay); if (window.courtPlay) onPlay({ detail: window.courtPlay });
   const open = () => Math.max(0, chapters.findIndex(c => !c.hasAttribute('data-off'))) + 1;
-  let goalP = open(), goalQ = 0, p = goalP, seen = false; const onTab = () => { goalP = open(); stage.select('wake'); if (goalP === 2) stage.select('shot', box.querySelector('.improve .opts [aria-pressed=true]').dataset.v); if (goalP === 3) stage.select('form', box.querySelector('.compete .opts [aria-pressed=true]').dataset.v); }; document.addEventListener('court:tab', onTab);
+  let hurry = 1, goalP = open(), goalQ = 0, p = goalP, seen = false; const onTab = () => { goalP = open(); fit(); hurry = Math.max(1, Math.abs(goalP - p) * .8); stage.select('wake'); if (goalP === 2) stage.select('shot', box.querySelector('.improve .opts [aria-pressed=true]').dataset.v); if (goalP === 3) stage.select('form', box.querySelector('.compete .opts [aria-pressed=true]').dataset.v); }; document.addEventListener('court:tab', onTab);
   const read = () => { const b = box.getBoundingClientRect(); seen = b.top < innerHeight && b.bottom > 0; };
 
   const onPick = e => stage.select(e.detail.kind, e.detail.v), onMove = e => { if (!seen) return; stage.pointer(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1); stage.wake(); };
@@ -28,11 +29,11 @@ export function start({ fail }) {
 
   // draw only while the court is on screen; lower the resolution, then give up, if the device can't keep pace
   let last = performance.now(), slow = 0, count = 0, on = true;
-  const stop = () => { on = false; removeEventListener('resize', fit); document.removeEventListener('court:tab', onTab); removeEventListener('pointermove', onMove); document.removeEventListener('court:pick', onPick); };
+  const stop = () => { on = false; removeEventListener('resize', fit); document.removeEventListener('court:tab', onTab); removeEventListener('pointermove', onMove); document.removeEventListener('court:play', onPlay); document.removeEventListener('court:pick', onPick); };
   const tick = now => {
     if (!on) return; requestAnimationFrame(tick); const ms = now - last, dt = Math.min(ms / 1000, .05); last = now; read(); if (!seen || document.hidden) return;
     if (p === goalP && !stage.busy()) return; // everything is at rest: nothing to draw
-    p += Math.sign(goalP - p) * Math.min(Math.abs(goalP - p), dt * 1.1); if (Math.abs(goalP - p) < .0004) p = goalP;
+    p += Math.sign(goalP - p) * Math.min(Math.abs(goalP - p), dt * 1.1 * hurry); if (Math.abs(goalP - p) < .0004) p = goalP;
     stage.progress(p, goalQ); stage.frame(dt); place(); root.classList.add('live');
     if (ms < 400) { count++; if (ms > 34) slow++; }
     if (count >= 80) { if (slow > 48) { if (stage.dpr() > 1) stage.dpr(Math.max(1, stage.dpr() - .4)); else if (!root.dataset.keep3d) { stop(); fail(); } } count = slow = 0; }

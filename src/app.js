@@ -198,6 +198,14 @@ if (t3d && root.classList.contains('can3d')) {
   if (root.classList.contains('j3d')) on();
 }
 
+// the challenge tab brings its own code and words when it is opened (or about to be)
+const duel = $('#play');
+if (duel) {
+  let got = null; const load = () => got ||= import('/challenge.js').then(m => m.start(duel)).catch(() => { got = null; }), tab = $('#t-play');
+  document.addEventListener('court:tab', () => { if (!duel.hasAttribute('data-off')) load(); });
+  if (location.hash === '#play') { tab.click(); requestAnimationFrame(() => $('.court').scrollIntoView({ behavior: 'instant' })); }
+}
+
 // forms -> prefilled WhatsApp message
 $$('[data-wa-form]').forEach(f => {
   const q = new URLSearchParams(location.search);
