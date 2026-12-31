@@ -28,6 +28,15 @@ $$('[data-reveal],[data-mask],[data-split]').forEach(el => io.observe(el));
 // the picture you click becomes the picture of the next page (cross-document view transition)
 document.addEventListener('click', e => { const a = e.target.closest('.ix,.lead-a'), p = a && $('.ph', a); if (p && !e.metaKey && !e.ctrlKey) { $$('.shot').forEach(x => x.classList.remove('shot')); p.classList.add('shot'); } });
 
+// the signature way to the next page: a main button (or the round lime one) leaves a note of where it is, and the next page opens from there as a circle.
+// From a training card its picture and title travel along to the head of the booking page
+document.addEventListener('click', e => {
+  const a = e.target.closest('a.cta,a.bc-go,.nav-actions .btn'); if (!a || a.target || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.origin !== location.origin || a.pathname === location.pathname) return;
+  const r = ($('.cta-o', a) || a).getBoundingClientRect(), c = a.closest('.bc[data-p]'), p = c && a.search.includes('program=');
+  if (p) { const n = [['.bc-s', 'p-box'], ['.who,.bc-ph img', 'p-pic'], ['.bc-t', 'p-ttl']].map(([q, v]) => { const x = $(q, c); x.style.viewTransitionName = v; return x; }), off = () => n.forEach(x => { x.style.viewTransitionName = ''; }); addEventListener('pageshow', off, { once: true }); setTimeout(off, 4000); }
+  try { sessionStorage.setItem('go', JSON.stringify({ x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2), t: Date.now(), u: a.pathname, p: p ? 1 : 0 })); } catch {}
+});
+
 // a link to a place on this page glides there; everything else scrolls the browser's own way
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 document.addEventListener('click', e => { const a = e.target.closest('a[href*="#"]'); if (calm || !a || e.defaultPrevented || a.pathname !== location.pathname || !a.hash) return; const h = document.documentElement; h.style.scrollBehavior = 'smooth'; setTimeout(() => { h.style.scrollBehavior = ''; }, 900); });

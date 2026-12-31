@@ -55,7 +55,8 @@ import { shape, watch } from './cards.js';
       s.querySelector(':scope > small').textContent = P > 1 ? X.each.replace('{x}', m[0][1]) : i.value === 'pack' ? X.lesson.replace('{x}', m[0][1]) : '';
       if (sv) $('em', s).textContent = X.save.replace('{x}', sv[1]);
     });
-    for (const im of [$('.bk-p img'), $('.bk-i img')]) if (im.getAttribute('src') !== pic) im.src = pic;
+    const art = $('.who,.bc-ph img', card()).getAttribute('src'), th = $('.bk-th'); th.dataset.p = S.program;
+    for (const [im, v] of [[$('.bk-p img'), art], [$('.bk-i img'), pic]]) if (im.getAttribute('src') !== v) im.src = v;
     $('.bk-p b').textContent = $('h2', sum).textContent = title;
     // the summary
     const days = S.days.map(d => X.days[d - 1]);
@@ -74,11 +75,15 @@ import { shape, watch } from './cards.js';
   let seen = false; new IntersectionObserver(es => { seen = es.at(-1).isIntersecting; if (S.step === 3) bar.hidden = seen; }).observe($('.bk-a', sum));
 
   const still = matchMedia('(prefers-reduced-motion:reduce)');
+  // the chosen card and the head of step 2 are the same thing: panel, picture and title travel between them
+  const pair = on => { const c = S.program && card(), h = $('.bk-p'); if (!c) return; [['.bc-s', '.bk-th', 'p-box'], ['.who,.bc-ph img', '.bk-th img', 'p-pic'], ['.bc-t', 'b', 'p-ttl']].forEach(([x, y, n]) => { $(x, c).style.viewTransitionName = on === 1 ? n : ''; $(y, h).style.viewTransitionName = on === 2 ? n : ''; }); };
   const move = (fn, back) => {
-    const act = () => { fn(); const top = bk.getBoundingClientRect().top + scrollY; if (scrollY > top) scrollTo({ top, behavior: 'instant' }); };
+    let was = S.step; const act = () => { fn(); const top = bk.getBoundingClientRect().top + scrollY; if (scrollY > top) scrollTo({ top: Math.max(0, top - $('.nav').offsetHeight), behavior: 'instant' }); };
     if (!document.startViewTransition || still.matches) return act();
     document.documentElement.classList.add('vt-b'); document.documentElement.classList.toggle('vt-back', !!back);
-    const v = document.startViewTransition(act); v.finished.finally(() => document.documentElement.classList.remove('vt-b', 'vt-back'));
+    const near = () => { const r = card()?.getBoundingClientRect(); return r && r.bottom > 0 && r.top < innerHeight; }, to = n => n === 3 ? 0 : n;
+    if (was < 3 && (was > 1 || near())) pair(was);
+    const v = document.startViewTransition(() => { act(); pair(was < 3 && S.step < 3 ? to(S.step) : 0); }); v.finished.finally(() => { pair(0); document.documentElement.classList.remove('vt-b', 'vt-back'); });
   };
   const go = n => { if (n === S.step || (n > 1 && !S.program)) return; const back = n < S.step; move(() => { S.step = n; save(true); draw(); h1.focus({ preventScroll: true }); }, back); track('booking_step', { step: n, program: S.program }); };
 
