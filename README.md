@@ -22,6 +22,14 @@ The About page grid reads `content/about.json`. Journey, flag football and the i
 
 The lime ball on the home page is `src/trail.js`. Its two ways (wide and narrow screens) are in `lay()`. It measures the page and hides itself when its way would cross text or a button.
 
+### Free hours
+
+- `/api/free` (`api/free.js`, a Vercel function; logic in `lib/free.mjs`) asks the club's system, Book&Go, for the coach's working hours and booked sessions and answers with hours only: `{ ok, days: { "2027-01-04": { free, taken } } }` for 28 days, Asia/Tbilisi. Names and types of sessions never leave the server.
+- The coach key is the environment variable `BOOKANDGO_KEY` in the Vercel project. Never put it in this public repository. After adding or changing it, deploy again.
+- Group hours are always taken: `content/calendar.json`.
+- No key, an error, or working hours that can't be read: `{ ok: false }`, and the page keeps the old question about preferred days. There are no made-up hours.
+- The page (`src/calendar.js`) asks when step 2 opens, again on step 3 and once more right before WhatsApp opens. An hour taken meanwhile brings the visitor back to choose another. Nothing is booked by the page: the coach confirms. The club's API has no court availability, so the text says the court is still to be checked.
+
 ## Your first 60 minutes
 
 `content/first60.json` holds the five parts of the first session (minutes, texts, photo, optional 5-8 s video). `src/first60.js` moves the clock, the photo and the words from one number, the minute. The full story runs only after a press and stops when you leave the section.

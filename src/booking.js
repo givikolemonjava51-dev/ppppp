@@ -1,12 +1,13 @@
 // The booking page. One state, three steps. The state lives in the address, so back, refresh, a shared link and the other language all keep it.
 import { shape, watch } from './cards.js';
+import { calendar, say } from './calendar.js';
 import { roll, share } from './micro.js';
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const bk = $('.bk'); if (!bk) return;
   const X = JSON.parse(bk.dataset.bk), form = $('.bk-c'), sum = $('.bk-s'), bar = $('.bk-bar'), h1 = $('.bk-h h1'), lang = $('.lang'), langBase = lang.getAttribute('href'), phone = document.body.dataset.wa;
   const TIME = { day: 'day', evening: 'eve' }, PLAYERS = { individual: '1', pairs: '2' }, ids = $$('.bc').map(c => c.dataset.p);
-  const S = { program: null, what: 'single', when: 'day', fmt: 'month', kid: $('[name=kid]').value, days: [], step: 1 };
+  const S = { program: null, what: 'single', when: 'day', fmt: 'month', kid: $('[name=kid]').value, days: [], step: 1, slot: null, flex: false };
   const has = (n, v) => $$(`[name=${n}]`, form).some(i => i.value === v), track = (n, d) => window.gtag?.('event', n, d);
 
   // address <-> state. Same words as the price page: what, players, time, group
@@ -21,6 +22,7 @@ import { roll, share } from './micro.js';
     if (prog === 'group') S.fmt = what !== 'month' && has('fmt', players) ? players : 'month';
     if (prog === 'kids' && has('kid', group)) S.kid = group;
     S.days = (p.get('days') || '').split('.').filter(d => /^[1-7]$/.test(d));
+    const dt = p.get('date'), at = p.get('at'); S.slot = /^\d{4}-\d\d-\d\d$/.test(dt || '') && /^\d\d:00$/.test(at || '') && !monthly() ? { date: dt, at } : null; if (S.slot) S.when = at >= X.evening ? 'eve' : 'day';
     const n = +p.get('step');
     S.step = !prog ? 1 : n >= 1 && n <= 3 ? n : what ? 3 : 2;
   };
@@ -28,7 +30,7 @@ import { roll, share } from './micro.js';
   const players = () => PLAYERS[S.program] || S.fmt;
   const key = (what = S.what) => S.program === 'kids' ? 'month-' + S.kid : monthly() ? Object.keys(X.deals).find(k => k.startsWith('month-group')) : `${what}-${players()}-${S.when}`;
   const priceQuery = () => monthly() ? { what: 'month', group: key().slice(6) } : { what: S.what, players: players(), time: S.when === 'eve' ? 'evening' : 'day' };
-  const query = (step = S.step) => S.program ? new URLSearchParams({ program: S.program, ...priceQuery(), ...(S.days.length && { days: S.days.join('.') }), step }).toString() : '';
+  const query = (step = S.step) => S.program ? new URLSearchParams({ program: S.program, ...priceQuery(), ...(S.slot && !monthly() ? { date: S.slot.date, at: S.slot.at } : S.days.length && { days: S.days.join('.') }), step }).toString() : '';
   const save = push => {
     const q = query(), url = location.pathname + (q ? '?' + q : '');
     history[push ? 'pushState' : 'replaceState']({ bk: 1 }, '', url); lang.href = langBase + (q ? '?' + q : '');
@@ -37,6 +39,10 @@ import { roll, share } from './micro.js';
 
   const el = (tag, text, c) => { const e = document.createElement(tag); if (text) e.textContent = text; if (c) e.className = c; return e; };
   const card = () => $(`.bc[data-p="${S.program}"]`);
+  // free hours, if the club's calendar answers. A chosen hour is only a wish until I confirm it
+  const slot = () => cal.live && !monthly() ? S.slot : null;
+  const cal = calendar($('.cal'), { evening: X.evening, picked: () => S.slot, price: w => X.deals[`${S.what}-${players()}-${w}`].n + ' ₾', pick: (s, w) => { S.slot = s; S.when = w; S.flex = false; $('.cal-x').hidden = true; save(); draw(true); track('booking_slot', { on: !!s }); } });
+  const check = async fresh => { if (!S.program || monthly()) return true; await cal.load(fresh); const lost = S.slot && cal.live && !cal.has(S.slot); if (lost) S.slot = null; $('.cal-x').hidden = !lost; $('.cal-x').textContent = lost ? X.gone : ''; if (lost) { S.step = 2; save(); } draw(); if (lost) $('.cal').scrollIntoView({ block: 'center', behavior: 'instant' }); return !lost; };
   const draw = change => {
     bk.dataset.step = S.step;
     h1.textContent = X.heads[S.step][0]; $('.bk-h .lead').textContent = X.heads[S.step][1];
@@ -46,7 +52,7 @@ import { roll, share } from './micro.js';
     if (!S.program) { bar.hidden = true; return; }
     const o = X.deals[key()], pic = card().dataset.ph, title = $('.bc-t', card()).textContent;
     // step 2: only what belongs to this training
-    const show = { fmt: S.program === 'group', kid: S.program === 'kids', what: !monthly(), when: !monthly(), days: true };
+    const show = { fmt: S.program === 'group', kid: S.program === 'kids', what: !monthly(), when: !monthly(), cal: cal.live && !monthly(), days: !cal.live || monthly() || S.flex };
     $$('fieldset', form).forEach(f => { f.hidden = f.disabled = !show[f.dataset.f]; });
     for (const n of ['what', 'when', 'fmt', 'kid']) $$(`[name=${n}]`, form).forEach(i => { i.checked = i.value === S[n]; });
     $$('[name=days]', form).forEach(i => { i.checked = S.days.includes(i.value); });
@@ -56,19 +62,21 @@ import { roll, share } from './micro.js';
       s.querySelector(':scope > small').textContent = P > 1 ? X.each.replace('{x}', m[0][1]) : i.value === 'pack' ? X.lesson.replace('{x}', m[0][1]) : '';
       if (sv) $('em', s).textContent = X.save.replace('{x}', sv[1]);
     });
+    if (show.cal) { const pk = S.what === 'pack'; $('.cal legend').textContent = pk ? X.pickFirst : X.pickOne; $('.cal .hint').textContent = pk ? X.notePack : X.noteOne; $('.cal-o').hidden = S.flex; cal.draw(); }
     const art = $('.who,.bc-ph img', card()).getAttribute('src'), th = $('.bk-th'); th.dataset.p = S.program;
     for (const [im, v] of [[$('.bk-p img'), art], [$('.bk-i img'), pic]]) if (im.getAttribute('src') !== v) im.src = v;
     $('.bk-p b').textContent = $('h2', sum).textContent = title;
     // the summary
-    const days = S.days.map(d => X.days[d - 1]);
+    const sl = slot(), pk = S.what === 'pack', days = sl ? [`${pk ? X.first + ': ' : ''}${say(sl.date, sl.at)}`] : show.days ? S.days.map(d => X.days[d - 1]) : [];
+    if (sl && S.step === 3) $('.bk-h .lead').textContent = X.free;
     $('.bk-l', sum).replaceChildren(...o.facts.map(x => el('li', x)), ...(days.length ? [el('li', days.join(', '))] : []));
-    $('.bk-tt span', sum).textContent = o.total; roll($('.bk-tt b', sum), o.n + ' ₾');
+    $('.bk-tt>span', sum).textContent = o.total; roll($('.bk-tt b', sum), o.n + ' ₾');
     $('dl', sum).replaceChildren(...o.money.map(([a, b, s]) => { const d = el('div', '', s ? 'sv' : ''); d.append(el('dt', a), el('dd', b)); return d; }));
-    const href = `https://wa.me/${phone}?text=${encodeURIComponent(o.msg.replace('{d}', days.length ? X.dayLine + days.join(', ') + '\n' : ''))}`;
+    const href = `https://wa.me/${phone}?text=${encodeURIComponent(sl ? o.msg.replace(/🕐.*\n/, '').replace('{d}', (pk ? X.slot1 : X.slot).replace('{t}', say(sl.date, sl.at)) + '\n').replace(/[^\n]+$/, X.ask + (pk ? ' ' + X.rest : '')) : o.msg.replace('{d}', days.length ? X.dayLine + days.join(', ') + '\n' : ''))}`;
     $$('.bk-w').forEach(a => { a.href = href; a.hidden = S.step !== 3; });
     $$('.btn[data-go="3"]').forEach(b => { b.hidden = S.step !== 2; });
     $('.bk-x', sum).hidden = $('.bk-o', sum).hidden = $('.bk-sh', sum).hidden = S.step !== 3;
-    roll($('b', bar), o.n + ' ₾'); $('span', bar).textContent = +o.players > 1 && !monthly() ? X.each.replace('{x}', o.money[0][1]) : o.total;
+    roll($('b', bar), o.n + ' ₾'); $('p>span', bar).textContent = +o.players > 1 && !monthly() ? X.each.replace('{x}', o.money[0][1]) : o.total;
     bar.hidden = S.step === 1 || (S.step === 3 && seen);
     if (change) for (const x of [$('.bk-m', sum), bar]) { x.classList.remove('go'); void x.offsetWidth; x.classList.add('go'); }
   };
@@ -86,7 +94,7 @@ import { roll, share } from './micro.js';
     if (was < 3 && (was > 1 || near())) pair(was);
     const v = document.startViewTransition(() => { act(); pair(was < 3 && S.step < 3 ? to(S.step) : 0); }); v.finished.finally(() => { pair(0); document.documentElement.classList.remove('vt-b', 'vt-back'); });
   };
-  const go = n => { if (n === S.step || (n > 1 && !S.program)) return; const back = n < S.step; move(() => { S.step = n; save(true); draw(); h1.focus({ preventScroll: true }); }, back); track('booking_step', { step: n, program: S.program }); };
+  const go = n => { if (n === S.step || (n > 1 && !S.program)) return; const back = n < S.step; move(() => { S.step = n; save(true); draw(); h1.focus({ preventScroll: true }); }, back); if (n > 1) check(); track('booking_step', { step: n, program: S.program }); };
 
   $$('[data-go]').forEach(b => { b.onclick = () => go(+b.dataset.go); });
   $$('[data-pick]').forEach(a => { a.onclick = e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); S.program = a.dataset.pick; go(2); track('booking_program', { program: S.program }); }; });
@@ -108,11 +116,16 @@ import { roll, share } from './micro.js';
 
   // the address already holds the whole choice, so sharing it is sharing the choice
   $('.bk-sh').onclick = e => { share(e.currentTarget, location.href, document.title); track('booking_share', { choice: key() }); };
-  form.onchange = e => { const { name, value } = e.target; if (name === 'days') S.days = $$('[name=days]:checked', form).map(i => i.value); else S[name] = value; save(); draw(name !== 'days'); track('price_pick', { [name]: value }); };
-  $$('.bk-w').forEach(a => a.addEventListener('click', () => track('booking_whatsapp', { choice: key() })));
-  addEventListener('popstate', () => { const was = S.step; const f = () => { if (location.search) read(location.search); else S.step = 1; lang.href = langBase + location.search; draw(); }; move(f, true); });
+  form.onchange = e => { const { name, value } = e.target; if (name === 'days') S.days = $$('[name=days]:checked', form).map(i => i.value); else S[name] = value; if (name === 'when' && S.slot && (S.slot.at >= X.evening ? 'eve' : 'day') !== value) S.slot = null; save(); if (name === 'fmt') check(); draw(name !== 'days'); track('price_pick', { [name]: value }); };
+  $('.cal-o').onclick = () => { S.flex = true; S.slot = null; save(); draw(true); $('.bk-d input').focus({ preventScroll: true }); $('.bk-d').scrollIntoView({ block: 'nearest', behavior: still.matches ? 'auto' : 'smooth' }); };
+  // the chosen hour is asked about once more right before WhatsApp opens
+  let sure = 0; $$('.bk-w').forEach(a => a.addEventListener('click', async e => {
+    track('booking_whatsapp', { choice: key() }); if (!slot() || Date.now() - sure < 2e4) return;
+    e.preventDefault(); if (a.getAttribute('aria-busy') === 'true') return; a.setAttribute('aria-busy', 'true'); const ok = await check(true); a.removeAttribute('aria-busy'); if (!ok) return; sure = Date.now(); location.href = a.href;
+  }));
+  addEventListener('popstate', () => { const was = S.step; const f = () => { if (location.search) read(location.search); else S.step = 1; lang.href = langBase + location.search; draw(); if (S.step > 1) check(); }; move(f, true); });
 
   if (location.search && /[?&](program|what|players)=/.test(location.search)) { read(location.search); if (S.program) save(); }
   // a plain link to booking starts with nothing chosen
-  draw(); delete bk.dataset.wait;
+  draw(); delete bk.dataset.wait; if (S.step > 1) check();
 })();

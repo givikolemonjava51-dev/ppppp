@@ -750,6 +750,32 @@ collections:
     - name: cta_en
       label: ღილაკი (English)
       widget: string
+  - name: calendar
+    label: ჯგუფების საათები (კალენდარი)
+    file: content/calendar.json
+    description: ამ საათებს დაჯავშნის კალენდარი ყოველთვის დაკავებულად აჩვენებს. თავისუფალი დრო თვითონ მოდის Padelbade-ს სისტემიდან.
+    fields:
+    - name: groups
+      label: ჯგუფები
+      label_singular: ჯგუფი
+      widget: list
+      fields:
+      - name: days
+        label: დღეები
+        widget: select
+        multiple: true
+        options:
+        - {label: ორშაბათი, value: 1}
+        - {label: სამშაბათი, value: 2}
+        - {label: ოთხშაბათი, value: 3}
+        - {label: ხუთშაბათი, value: 4}
+        - {label: პარასკევი, value: 5}
+        - {label: შაბათი, value: 6}
+        - {label: კვირა, value: 0}
+      - name: times
+        label: დაწყების საათები (19:00)
+        widget: list
+        field: {name: time, label: საათი, widget: string}
   - name: challenge
     label: სად დაარტყამდი? (Padel Lab)
     file: content/challenge.json
