@@ -22,7 +22,7 @@ Three steps: training, package, WhatsApp. `src/booking.js` runs it and loads onl
 
 The About page grid reads `content/about.json`. Journey, flag football and the intro video appear only once those fields are filled in.
 
-The lime ball on the home page is `src/trail.js`. Its two ways (wide and narrow screens) are in `lay()`. It measures the page and hides itself when its way would cross text or a button.
+Three sections of the home page (Meet your coach, Your first session, Community) open with a shot, `src/shot.js`: the court line `.ctl` draws itself, a ball flies off it and lands as the full stop of the heading. It plays once and is removed. Nothing follows the scroll.
 
 ### Free hours
 

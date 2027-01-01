@@ -170,7 +170,7 @@ main>.hero{padding:0;height:100svh;min-height:600px;max-height:1080px;background
 /* the entrance: the photo is simply there, then line one, line two, the text and the button. The full stop drops in like a ball. All done in under 1.1 s */
 @media(prefers-reduced-motion:no-preference){.hero h1>span>i{animation:up .5s .15s var(--ease) both}.hero .h-2>i{animation-delay:.25s}/* the mask ends far outside the letters: Safari sets Georgian lower in its line than Chrome does */@keyframes up{from{clip-path:inset(-.4em -.3em 100%);transform:translateY(100%)}to{clip-path:inset(-.4em -.3em -.6em)}}
  .hero h1 .dt{transform-origin:50% 100%;animation:land .5s .6s both}@keyframes land{0%{opacity:0;transform:translateY(-.62em);animation-timing-function:cubic-bezier(.5,0,.9,.6)}8%{opacity:1}46%{transform:none;animation-timing-function:ease-out}54%{transform:scale(1.28,.72);animation-timing-function:cubic-bezier(.2,.6,.4,1)}74%{transform:translateY(-.13em);animation-timing-function:cubic-bezier(.6,0,.8,.4)}92%{transform:scale(1.1,.9)}}
- .h-e{animation:enter .3s .15s var(--ease) both}.h-p,.h-c{animation:enter .3s .5s var(--ease) both}.h-c{animation-delay:.6s}@keyframes enter{from{opacity:0;transform:translateY(14px)}}.pb{animation:fade-in .3s both}}
+ .h-e{animation:enter .3s .15s var(--ease) both}.h-p,.h-c{animation:enter .3s .5s var(--ease) both}.h-c{animation-delay:.6s}@keyframes enter{from{opacity:0;transform:translateY(14px)}}}
 @media(min-width:601px) and (max-width:1400px) and (min-aspect-ratio:1301/1000) and (max-aspect-ratio:3/2){.h-bg{left:11vw;right:-11vw;-webkit-mask:linear-gradient(90deg,transparent,#000 24vw);mask:linear-gradient(90deg,transparent,#000 24vw)}.h-w{--bw:max(300px,100vw - 87svh - var(--pad))}.h-p{max-width:min(34ch,var(--bw))}.h-c{flex-direction:column;align-items:flex-start;gap:24px}}
 @media(max-width:1100px) and (max-aspect-ratio:13/10){main>.hero{height:auto;min-height:min(100svh,1080px);max-height:none;display:flex}.h-bg{inset:0 0 auto;height:66.7vw}.h-w{--bw:min(100vw - 2*var(--pad),620px);width:100%;height:auto;padding-top:56vw;padding-bottom:48px}.h-p{max-width:44ch}}
 @media(max-width:600px){main>.hero{height:auto;max-height:none;display:flex}.h-bg{inset:0 0 auto;height:min(112vw,62svh);-webkit-mask:linear-gradient(#000 62%,transparent 96%);mask:linear-gradient(#000 62%,transparent 96%)}.h-bg img{object-position:50% 20%}.h-w{--bw:calc(100vw - 2*var(--pad));width:100%;height:auto;padding-top:min(94vw,51svh);padding-bottom:32px}.h-e{margin-bottom:16px;font-size:var(--t-lb)}.h-p{margin-top:16px}:lang(en) .h-p{margin-top:28px}.h-c{margin-top:24px}.hero .btn{width:100%}}
@@ -371,7 +371,7 @@ main>.bk-q{background:var(--dark);color:var(--paper);padding:var(--s5) 0}.bk-q .
 .b-x{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:var(--gap)}.b-x p{margin-top:var(--s2);line-height:1.65;max-width:56ch}.b-f{background:var(--tint);display:grid}.b-f>div:last-child{padding:var(--s4)}.b-f .ph{aspect-ratio:3/2}.b-flag{background:var(--dark);color:var(--paper)}.b-flag h2{color:var(--paper)}.b-v h2{margin-bottom:var(--s2)}
 .b-q p{font-size:var(--t-h2)}:lang(ka) .b-q p{font-size:var(--t-h3)}
 /* the ball that travels down the home page: above the backgrounds, under the cards, the big name and the texts */
-main{position:relative}.pb{position:absolute;left:0;top:0;z-index:1;pointer-events:none;will-change:transform}.pb[hidden]{display:none}.pb-on .kk{position:relative;z-index:2}@media print{.pb{display:none}}
+main{position:relative}@media print{}
 @media(max-width:860px){.js .bx-g>.bx-f{opacity:1;transform:translateY(105%)}}@media(max-width:639px){.bc.exp{margin-bottom:0}.bx>div{border-top-left-radius:0}}@media(min-width:640px) and (max-width:860px){.bk-1{--gap:16px;--row:26px;grid-template-columns:repeat(2,minmax(0,1fr));padding-top:8px}}@container (max-width:308px){:lang(ka) .bc h2{font-size:var(--t-body)}.bc-b>.bc-m,.bc-f small{font-size:var(--t-sm)}.bc-f b{font-size:1.5rem}.bc-1 .who{width:146px;right:-8px}.bc-2 .who{width:160px;right:-15px;top:auto;bottom:0}.bc-4 .who{width:116px;right:14px}.bc-c .b1{width:30px;right:1px}.bc-c .b2{display:none}}@media(min-width:861px) and (max-width:1100px){.bc h2{max-width:6em}.bc-m span{display:block}.bc-m i{display:none}}@media(max-width:380px){:lang(ka) .bc h2{font-size:var(--t-card);font-family:var(--sb)}.bc-f small{font-size:var(--t-sm)}}
 .bk button.more{position:relative;background:none;border:0;padding-left:0;padding-right:0;cursor:pointer;font:600 var(--t-ui)/1.4 var(--bd);color:var(--dark)}.bk .bk-s button.more{color:var(--paper)}
 /* final polish */
@@ -488,7 +488,7 @@ main>.final,body:not(.home) main>.final{background:none;color:var(--paper);overf
 .ft a.bc-go::before{inset:0}.ft a.bc-go:focus-visible{outline-offset:-8px;outline-color:var(--dark)}
 .ft-w{font-size:min(20.6vw,19.4rem)}@media(max-width:860px){.ft-w{font-size:var(--t-h2)}.k-h .cta{--h:52px;font-size:var(--t-ui)}.k-h .cta-t{padding-left:20px}.kk{padding-top:30px}}
 /* the way from the trainings to the prices; the three passes stand on the pricing page */
-.pb-on>.meet{z-index:2}.pb-on .crew,.pb-on .k-p{position:relative}.k-p{display:flex;flex-wrap:wrap;align-items:center;gap:10px 32px;margin-top:36px;color:var(--soft);max-width:min(100%,60rem)}
+.k-p{display:flex;flex-wrap:wrap;align-items:center;gap:10px 32px;margin-top:36px;color:var(--soft);max-width:min(100%,60rem)}
 main>.cost{padding:0 0 var(--s6)}.rates{scroll-margin-top:90px}
 @media(max-width:860px){.k-p{display:grid;margin-top:26px;padding-right:44px;justify-items:start}main>.cost{padding-bottom:var(--s5)}.cost .from .bc{height:214px}.cost .from .ps-1{height:272px}.cost .ps-1 .who{height:216px}}
 /* tablets and small laptops: figures give the words their place */
@@ -604,7 +604,7 @@ main:is(:has(>.contact),:has(>.rates),:has(>.bk))~aside .go-up{bottom:20px}.at-e
 @media(max-width:560px){.all thead th{letter-spacing:0}:lang(en) .all thead th{font-size:.75rem}}
 @media(min-width:861px){.bk-h{flex-wrap:nowrap}.bk-h h1{flex:none;max-width:60%}.bk-h .lead{flex:0 1 44ch}:is(.bk-h,.pg-t) .lead{min-height:2lh}}
 @media(max-width:374px){.court [role=tablist]:has(#t-play){gap:10px;justify-content:space-between}.court #t-play,.court [role=tablist]:has(#t-play) [role=tab]{font-size:.75rem;padding-left:0;padding-right:0;letter-spacing:0}}
-.pb-on .crew .hh .dt{visibility:hidden}
+
 
 /* ---------- phones (brief of 2026-12-31): menu, floating booking bar, first screen, package step, sizes for fingers. Nothing here applies above 1100px, most of it only up to 860px ---------- */
 .sb,.s6-a{display:none}
@@ -843,3 +843,9 @@ main>.bk-q{position:relative;isolation:isolate;overflow:clip}.bk-q>.c-bg{z-index
 @media(min-width:861px){[data-step="3"] .bk-s{border-radius:28px;overflow:hidden;clip-path:polygon(0 0,calc(100% - 64px) 0,100% 64px,100% 100%,0 100%)}}
 .bk-a .more.bk-x{margin:0}
 .quiz-s{overflow-x:clip}
+
+/* the shot, src/shot.js: a court line with its centre mark opens the section, the ball lands as the full stop */
+:is(.meet,.s6,.crew){position:relative}.ctl{--c:rgba(23,37,84,.2);position:absolute;z-index:1;top:clamp(28px,3.4vw,56px);right:max(var(--pad),calc((100vw - var(--maxw))/2));width:min(58%,1000px);height:14px;pointer-events:none}.ctl::before,.ctl::after{content:"";position:absolute;background:var(--c);transition:transform .9s var(--ease-2)}.ctl::before{left:0;right:0;top:0;height:2px;transform-origin:0 0}.ctl::after{left:50%;top:2px;width:2px;height:12px;transform-origin:0 0;transition:transform .3s .55s var(--ease)}
+.s6>.ctl{--c:rgba(245,245,239,.26);top:clamp(24px,2.6vw,40px)}.shot-on .ctl:not(.in)::before{transform:scaleX(0)}.shot-on .ctl:not(.in)::after{transform:scaleY(0)}
+.shot-on h2 .dt{opacity:0}.shot-on.shot-in h2 .dt{opacity:1}.crew .hh .dt{background:var(--accent);box-shadow:0 0 0 1.5px var(--dark)}
+.shot{position:absolute;left:0;top:0;z-index:3;overflow:visible;pointer-events:none;color:var(--accent)}.shot-w{fill:none;stroke:var(--blue);stroke-width:1.5;stroke-linecap:round;opacity:.9}.shot.lit .shot-w{stroke:var(--accent)}.shot-b circle{fill:var(--accent);stroke:var(--dark);stroke-width:1.2}.shot-b path{fill:none;stroke:var(--dark);stroke-width:1.3;stroke-linecap:round}
