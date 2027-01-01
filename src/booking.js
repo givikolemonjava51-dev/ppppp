@@ -1,5 +1,5 @@
 // The booking page. One state, three steps. The state lives in the address, so back, refresh, a shared link and the other language all keep it.
-import { shape, watch } from './cards.js';
+import { shape, watch, watchFrame } from './cards.js';
 import { calendar, say } from './calendar.js';
 import { roll, share } from './micro.js';
 (() => {
@@ -43,8 +43,8 @@ import { roll, share } from './micro.js';
   const slot = () => cal.live && !monthly() ? S.slot : null;
   const cal = calendar($('.cal'), { evening: X.evening, picked: () => S.slot, price: w => X.deals[`${S.what}-${players()}-${w}`].n + ' ₾', pick: (s, w) => { S.slot = s; S.when = w; S.flex = false; $('.cal-x').hidden = true; save(); draw(true); track('booking_slot', { on: !!s }); } });
   const check = async fresh => { if (!S.program || monthly()) return true; await cal.load(fresh); const lost = S.slot && cal.live && !cal.has(S.slot); if (lost) S.slot = null; $('.cal-x').hidden = !lost; $('.cal-x').textContent = lost ? X.gone : ''; if (lost) { S.step = 2; save(); } draw(); if (lost) $('.cal').scrollIntoView({ block: 'center', behavior: 'instant' }); return !lost; };
-  // on a phone the days are one row that opens
-  const dx = $('.bk-dx'), optional = $('.bk-d legend small').textContent, unfold = on => { dx.setAttribute('aria-expanded', on); $('.bk-d').classList.toggle('open', on); }; dx.onclick = () => unfold(dx.getAttribute('aria-expanded') !== 'true');
+  // the days are one row that opens
+  const dx = $('.bk-dx'), unfold = on => { dx.setAttribute('aria-expanded', on); $('.bk-d').classList.toggle('open', on); $('.bk-dd').inert = !on; }; dx.onclick = () => unfold(dx.getAttribute('aria-expanded') !== 'true');
   const draw = change => {
     bk.dataset.step = S.step;
     { const h = X.heads[S.step][0], w = h.replace(/\.$/, '').split(' '), nb = document.createElement('span'), dt = document.createElement('i'); nb.className = 'nb'; dt.className = 'dt'; dt.setAttribute('aria-hidden', 'true'); nb.append(w.pop(), dt); h1.replaceChildren(w.join(' ') + ' ', nb); } $('.bk-h .lead').textContent = X.heads[S.step][1];
@@ -59,12 +59,13 @@ import { roll, share } from './micro.js';
     for (const n of ['what', 'when', 'fmt', 'kid']) $$(`[name=${n}]`, form).forEach(i => { i.checked = i.value === S[n]; });
     $$('[name=days]', form).forEach(i => { i.checked = S.days.includes(i.value); });
     if (!monthly()) $$('[name=what]', form).forEach(i => {
-      const d = X.deals[key(i.value)], s = i.nextElementSibling, m = d.money, sv = m.find(x => x[2]), P = +players();
-      $('b', s).textContent = d.n + ' ₾';
-      s.querySelector(':scope > small').textContent = P > 1 ? X.each.replace('{x}', m[0][1]) : i.value === 'pack' ? X.lesson.replace('{x}', m[0][1]) : '';
-      if (sv) $('em', s).textContent = X.save.replace('{x}', sv[1]);
+      const d = X.deals[key(i.value)], c = i.nextElementSibling, m = d.money, sv = m.find(x => x[2]), P = +players(), who = X.people[P], tag = $('.pk-m>span:last-child', c);
+      if (c.dataset.n !== String(P)) { c.dataset.n = P; $('.pk-n', c).innerHTML = who.men; $('.pk-n', c).append(el('span', who.who)); }
+      roll($('b', c), d.n + ' ₾'); $('.pk-p small', c).textContent = who.unit;
+      $('em', c).textContent = P > 1 ? X.each.replace('{x}', m[0][1]) : i.value === 'pack' ? X.lesson.replace('{x}', m[0][1]) : '';
+      tag.hidden = !sv; tag.className = 'sv'; tag.textContent = sv ? X.save.replace('{x}', sv[1]) : '';
     });
-    $('.bk-dx small').textContent = S.days.length ? S.days.map(d => $(`[name=days][value="${d}"]+span`).textContent).join(', ') : optional; if (S.flex) unfold(true);
+    $('small', dx).textContent = S.days.length ? S.days.map(d => $(`[name=days][value="${d}"]+span`).textContent).join(', ') : dx.dataset.none; dx.classList.toggle('has', S.days.length > 0); if (S.flex) unfold(true);
     if (show.cal) { const pk = S.what === 'pack'; $('.cal legend').textContent = pk ? X.pickFirst : X.pickOne; $('.cal .hint').textContent = pk ? X.notePack : X.noteOne; $('.cal-o').hidden = S.flex; cal.draw(); }
     const art = $('.who,.bc-ph img', card()).getAttribute('src'), th = $('.bk-th'); th.dataset.p = S.program;
     for (const [im, v] of [[$('.bk-p img'), art], [$('.bk-i img'), pic]]) if (im.getAttribute('src') !== v) im.src = v;
@@ -79,7 +80,7 @@ import { roll, share } from './micro.js';
     $$('.bk-w').forEach(a => { a.href = href; a.hidden = S.step !== 3; });
     $$('.btn[data-go="3"]').forEach(b => { b.hidden = S.step !== 2; });
     $('.bk-x', sum).hidden = $('.bk-o', sum).hidden = $('.bk-sh', sum).hidden = S.step !== 3;
-    roll($('b', bar), o.n + ' ₾'); $('p>span', bar).textContent = +o.players > 1 && !monthly() ? X.each.replace('{x}', o.money[0][1]) : o.total;
+    roll($('b', bar), o.n + ' ₾'); $('small', bar).textContent = monthly() ? X.monthFee : X.sum; $('p>span', bar).textContent = monthly() ? o.total : +o.players > 1 ? X.each.replace('{x}', o.money[0][1]) : o.pack;
     bar.hidden = S.step === 1 || (S.step === 3 && seen);
     if (change) for (const x of [$('.bk-m', sum), bar]) { x.classList.remove('go'); void x.offsetWidth; x.classList.add('go'); }
   };
@@ -101,7 +102,7 @@ import { roll, share } from './micro.js';
 
   $$('[data-go]').forEach(b => { b.onclick = () => go(+b.dataset.go); });
   $$('[data-pick]').forEach(a => { a.onclick = e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); S.program = a.dataset.pick; go(2); track('booking_program', { program: S.program }); }; });
-  $$('.bc').forEach(watch);
+  $$('.bc,.pk').forEach(watch); watchFrame($('.bk-p'));
 
   // the cards: one open at a time. Opening is only looking, the button inside is what chooses
   const panel = c => c.nextElementSibling, EASE = 480; let ride = 0;

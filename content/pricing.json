@@ -51,6 +51,8 @@
    "program": "group",
    "players": 4,
    "lessons": 8,
+   "minutes": 60,
+   "per_week": 2,
    "note_ka": "კვირაში 2 ვარჯიში, თითო 1 საათი",
    "note_en": "2 sessions a week, 1 hour each"
   },

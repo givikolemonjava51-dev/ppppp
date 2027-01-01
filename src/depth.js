@@ -51,7 +51,7 @@ export const depth = cards => {
   const wake = o => { if (!o.seen || still.matches) return; if (!o.on) { o.on = true; size(o); o.c.classList.add('dp-on'); } live.add(o); if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } };
 
   const eye = new IntersectionObserver(es => es.forEach(e => { const o = all.find(o => o.c === e.target); o.seen = e.isIntersecting; if (!o.seen) { o.at = null; rest(o); } else if (!mouse.matches) wake(o); }));
-  const sized = new ResizeObserver(es => es.forEach(e => { const o = all.find(o => o.c === e.target); if (o.on) size(o); }));
+  const sized = new ResizeObserver(es => es.forEach(e => { const o = all.find(o => o.c === e.target); if (o.on && o.c.offsetParent) size(o); }));
   for (const o of all) {
     eye.observe(o.c); sized.observe(o.c);
     const see = e => { if (e.pointerType !== 'mouse') return; o.at = [e.clientX, e.clientY]; wake(o); }, away = () => { if (o.at) { o.at = null; wake(o); } };

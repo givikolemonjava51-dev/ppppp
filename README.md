@@ -60,3 +60,7 @@ Fourth tab of the Padel Lab. Words and points: `content/challenge.json`. Where p
 - `src/first60.js`: the photo and the clock follow the finger; arrows do the same for keyboard and screen readers.
 - The 3D court loads when it is about half a screen away and stops drawing off screen or in a hidden tab.
 - A training is described by one sentence (`short_*` in `content/programs.json`), its prices, what the price covers and the place. "What you get / who / how" were removed at Giviko's request.
+
+## Booking, step 2
+- Package cards: `pk()` in `src/build.mjs`, looks under "booking, step 2" in `src/style.css`. They use the outline of `src/cards.js` mirrored upwards, so the hollow corner holds the tick. `.pk-e` is the thin edge of an unchosen card.
+- Every number comes from `content/pricing.json`; `minutes` and `per_week` of a monthly package are shown as small facts.

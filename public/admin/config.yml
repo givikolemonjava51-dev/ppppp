@@ -225,6 +225,16 @@ collections:
         value_type: int
         min: 0
         required: true
+      - name: minutes
+        label: ერთი გაკვეთილი, წუთი (თუ ცარიელია, არ გამოჩნდება)
+        widget: number
+        value_type: int
+        required: false
+      - name: per_week
+        label: კვირაში რამდენჯერ (თუ ცარიელია, არ გამოჩნდება)
+        widget: number
+        value_type: int
+        required: false
       - name: note_ka
         label: პირობა მოკლედ (მაგ. დღის საათებში) (ქართული)
         widget: string
