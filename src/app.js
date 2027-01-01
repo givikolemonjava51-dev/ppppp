@@ -123,6 +123,8 @@ if (cfg) {
   cfg.onchange = e => { run(); keep(true); track('price_pick', { [e.target.name]: e.target.value }); }; run(); keep(inUrl); byHash(); addEventListener('hashchange', byHash);
   $$('.from .bc-t').forEach(a => a.addEventListener('click', e => { e.preventDefault(); read(a.search); history.replaceState(history.state, '', a.hash); byHash(); keep(true); }));
 }
+// the full price list: closed on phones until it is asked for
+const ab = $('.all-b'); if (ab) { const x = $('.all-x'), put = on => { ab.setAttribute('aria-expanded', on); ab.closest('.all').classList.toggle('shut', !on); x.inert = !on; }; ab.onclick = () => put(ab.getAttribute('aria-expanded') !== 'true'); put(!matchMedia('(max-width:860px)').matches); }
 if (!$('.bk')) $$('.bc,.cfg .pk').forEach(watch);
 $$('[data-frame]').forEach(e => { watchFrame(e); enterFrame(e); });
 depth($$('.sg-c'));

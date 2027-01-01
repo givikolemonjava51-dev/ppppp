@@ -474,6 +474,19 @@ collections:
     file: content/about.json
     description: ცარიელი ველი გვერდზე არ ჩანს.
     fields:
+    - name: timeline
+      label: ჩემი გზა (მხოლოდ ნამდვილი ფაქტები; ცარიელი სია გვერდზე არ ჩანს)
+      label_singular: ეტაპი
+      widget: list
+      required: false
+      summary: '{{year}} {{title_ka}}'
+      fields:
+      - {name: year, label: წელი, widget: string, required: false}
+      - {name: title_ka, label: სათაური (ქართული), widget: string}
+      - {name: title_en, label: სათაური (English), widget: string}
+      - {name: text_ka, label: ტექსტი (ქართული), widget: text, required: false}
+      - {name: text_en, label: ტექსტი (English), widget: text, required: false}
+      - {name: photo, label: ფოტო, widget: image, required: false}
     - name: quote_ka
       label: შენი ფრაზა (ქართული)
       widget: string
