@@ -1,28 +1,12 @@
 {
- "items": [
-  {
-   "title_ka": "ინდივიდუალური ვარჯიში",
-   "title_en": "Individual lessons",
-   "photo": "/img/cut/card-1.webp",
-   "program": "individual"
-  },
-  {
-   "title_ka": "ვარჯიში წყვილისთვის",
-   "title_en": "Lessons for two",
-   "photo": "/img/cut/card-2.webp",
-   "program": "pairs"
-  },
-  {
-   "title_ka": "ჯგუფური ვარჯიში",
-   "title_en": "Group lessons",
-   "photo": "/img/cut/card-3.webp",
-   "program": "group"
-  },
-  {
-   "title_ka": "ბავშვების აკადემია",
-   "title_en": "Children's academy",
-   "photo": "/img/cut/card-4.webp",
-   "program": "kids"
-  }
- ]
+ "label": "Find your session",
+ "title_ka": "აირჩიე შენი ვარჯიში",
+ "title_en": "Choose your training",
+ "text_ka": "შეარჩიე ფორმატი და გაიგე ფასი.",
+ "text_en": "Pick a format and see the price.",
+ "meta_ka": "1–4 მოთამაშე · ყველა დონე",
+ "meta_en": "1–4 players · all levels",
+ "cta_ka": "დაწყება",
+ "cta_en": "Start",
+ "photo": "/img/giviko-cutout.webp"
 }

@@ -18,11 +18,11 @@ Never add invented prices or testimonials.
 
 ## Booking page (`/booking`, `/en/booking`)
 
-Three steps: training, package, WhatsApp. `src/booking.js` runs it and loads only there. Prices are never written in the page: `deals` in `src/build.mjs` makes every combination from `content/pricing.json`, and the price page, the training windows and booking all read it. The choice lives in the address (`program, what, players, time, group, days, step`), so a link can open any price directly, for example `/booking?what=pack&players=2&time=evening`. The pair price is the total for both; monthly prices are per person or per child. Card photos: `photo_wide` in `content/programs.json`.
+Three steps: training (the finder, see "From a training card to booking"), package, WhatsApp. `src/booking.js` runs it and loads only there. Prices are never written in the page: `deals` in `src/build.mjs` makes every combination from `content/pricing.json`, and the price page, the training windows and booking all read it. The choice lives in the address (`program, what, players, time, group, days, step`), so a link can open any price directly, for example `/booking?what=pack&players=2&time=evening`. The pair price is the total for both; monthly prices are per person or per child. Card photos: `photo_wide` in `content/programs.json`.
 
 The About page grid reads `content/about.json`. Journey, flag football and the intro video appear only once those fields are filled in.
 
-Three sections of the home page (Meet your coach, Your first session, Community) open with a shot, `src/shot.js`: the court line `.ctl` draws itself, a ball flies off it and lands as the full stop of the heading. It plays once and is removed. Nothing follows the scroll.
+Three sections of the home page (Your first session, Meet your coach, Community) open with a shot, `src/shot.js`: the court line `.ctl` draws itself, a ball flies off it and lands as the full stop of the heading. It plays once and is removed. Nothing follows the scroll.
 
 ### Free hours
 
@@ -81,9 +81,11 @@ Tokens are in `:root` at the top of `src/style.css`: corner sizes (`--b-r`, `--b
 
 ## From a training card to booking
 
-A card on the home page or on the first step of `/booking` opens the training view (`tview()` in `src/build.mjs`, `src/training.js`): the same card, smaller, and the price calculator under it with that training already chosen. Its address can be shared: `/?training=pairs&what=pack&players=2&time=evening`, `/?training=group&what=month&group=group-4`.
+The home page has one card (`finderCard()` in `src/build.mjs`, words and photo in `content/services.json`). It opens the training finder (`tview()`, `src/training.js`): who the training is for, how many players, packages, time and price on one screen. Nobody picks a training by name. The answers decide it, and the card at the top shows the one that fits (the four original cards lie on one another).
 
-There is one calculator. `calc()` draws it and `src/calc.js` runs it, on `/pricing` and in the view. All prices come from `deals`, never from the page. In the view the form has `data-t` (the training). It opens on the card's own number of players, and the visitor can pick any number from 1 to 4: 1 is individual, 2 is pairs, 3 and 4 are the group training, and the card at the top, the address, the booking page and the WhatsApp text follow. The group training asks how people come (`ways()`): "join" is the monthly group of 4, "own" opens the single lesson and the package for 3 or 4. It is the same `what=month` seen from the other side, so the address did not change. The children's academy has its own two groups instead; the button goes to `/booking?program=…`, which opens on its last step with everything filled in. On `/pricing` the button opens WhatsApp as before.
+General booking links go to `/booking`, which opens the finder at once. On the home page and on `/booking` they open it in place. `src/find.js` decides: an address with a package (`what`) goes straight to the summary, one without it (`?program=pairs`) opens the finder on that training. Without JavaScript `/booking` shows its four cards. The finder's address can be shared: `/?training=pairs&what=pack&players=2&time=evening`, `/?training=group&what=month&group=group-4`. Keep old addresses working.
+
+There is one calculator. `calc()` draws it and `src/calc.js` runs it, on `/pricing` and in the view. All prices come from `deals`, never from the page. In the view the form has `data-t` (the training). It opens on the card's own number of players, and the visitor can pick any number from 1 to 4: 1 is individual, 2 is pairs, 3 and 4 are the group training, and the card at the top, the address, the booking page and the WhatsApp text follow. Joining the monthly group is a fifth answer to the same question (`join()`, `who=join` in the form, still `what=month` in the address), so it cannot be mixed up with a group of your own. The children's academy has its own two groups instead; the button goes to `/booking?program=…`, which opens on its last step with everything filled in. On `/pricing` the button opens WhatsApp as before.
 
 The single lesson and the 8-lesson package show their own prices before they are chosen (`whats()` and `offers()`). The saving is `single × pack_lessons − pack` and the percent is that over the single price, both worked out in `deals`; if the package saves nothing, the badge and the strip are not shown. Monthly groups and the academy have no such comparison.
 

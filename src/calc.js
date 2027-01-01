@@ -1,13 +1,14 @@
 // The price calculator: one component for the price page and for the training view on the home page (calc() in build.mjs draws it).
 // Every price comes ready from build.mjs in data-cfg; this file only finds the one that was chosen.
-// In the training view the form carries data-t, the training. The number of players decides it (1 individual, 2 pairs, 3 and 4 group); the children's academy has its own groups
+// In the training finder the form carries data-t, the training, and nobody picks it by name: the audience and the number of players decide (1 individual, 2 pairs, 3 and 4 a group of your own).
+// "join" is the fifth answer to "how many of you": one person looking for the monthly group. The children's academy has its own two groups
 import { roll } from './micro.js';
-const TIME = { day: 'day', evening: 'eve' }, PLAYERS = { individual: '1', pairs: '2', group: '4' };
+const TIME = { day: 'day', evening: 'eve' }, PLAYERS = { individual: '1', pairs: '2', group: 'join' };
 export const calculator = (cfg, strip, changed = () => {}) => {
   const $ = (s, r = cfg) => r.querySelector(s), $$ = (s, r = cfg) => [...r.querySelectorAll(s)];
   const O = JSON.parse(cfg.dataset.cfg), val = n => $(`[name=${n}]:checked`)?.value, T = () => cfg.dataset.t;
-  const group = () => T() === 'kids' ? val('month') : val('what') !== 'month' ? '' : T() ? cfg.dataset.m : val('month');
-  const players = () => val('who'), training = () => T() === 'kids' ? 'kids' : ({ 1: 'individual', 2: 'pairs' })[players()] || 'group';
+  const joins = () => val('who') === 'join', group = () => T() === 'kids' ? val('month') : T() ? joins() ? cfg.dataset.m : '' : val('what') === 'month' ? val('month') : '';
+  const players = () => joins() ? '4' : val('who'), training = () => val('aud') === 'kids' ? 'kids' : ({ 1: 'individual', 2: 'pairs' })[val('who')] || 'group';
   const key = () => group() ? 'month-' + group() : `${val('what')}-${players()}-${val('when')}`;
   // one booking button at a time. The bar with the price stays while the main button is off screen and leaves once all of it is visible.
   // It comes back only when more than half of the button is gone, so it cannot flicker on the edge. On the price page it also needs the choices on screen
@@ -20,12 +21,12 @@ export const calculator = (cfg, strip, changed = () => {}) => {
   // the same words the booking page reads, so the whole choice travels in a link
   const write = () => new URLSearchParams(group() ? { what: 'month', group: group() } : { what: val('what'), players: players(), time: val('when') === 'eve' ? 'evening' : 'day' }).toString();
   const set = (n, v) => { const i = v && $(`[name=${n}][value="${CSS.escape(v)}"]`); if (i) i.checked = true; return !!i; };
-  const read = q => { const p = new URLSearchParams(q), w = p.get('what'); set('what', w); set('who', p.get('players')); set('when', TIME[p.get('time')]); set('month', p.get('group')); fit(); };
-  // the monthly group is for four: with fewer people it gives way to what was chosen before it. Joining a group and the monthly price are one choice, seen from two sides
-  let own = 'single'; const fit = () => { if (!T() || T() === 'kids') return; if (players() !== '4' && val('what') === 'month') set('what', own); if (val('what') !== 'month') own = val('what'); set('fmt', val('what') === 'month' ? 'join' : 'own'); };
-  const way = v => { if (v === 'join') { set('who', '4'); set('what', 'month'); } else if (val('what') === 'month') set('what', own); };
-  // a card opens on its own number of players, the group card on the monthly group
-  const start = id => { cfg.dataset.t = id; if (id === 'kids') return; set('who', PLAYERS[id]); if (id === 'group') set('what', 'month'); fit(); };
+  const read = q => {
+    const p = new URLSearchParams(q), w = p.get('what'), g = p.get('group'); set('what', w); set('who', p.get('players')); set('when', TIME[p.get('time')]); set('month', g);
+    if (T() && w === 'month') g?.startsWith('kids') ? set('aud', 'kids') : T() !== 'kids' && set('who', 'join');
+  };
+  // where a link for one training starts. The group training without more details is the monthly group
+  const start = id => { cfg.dataset.t = id; set('aud', id === 'kids' ? 'kids' : 'adult'); set('who', PLAYERS[id]); };
   // the two offers for the same people and the same hours, and what the package saves against single lessons
   const pc = $('.c-pc'), sv = $('.c-sv'); let was = null;
   const offers = () => {
@@ -36,7 +37,6 @@ export const calculator = (cfg, strip, changed = () => {}) => {
     if (v) { const [all, each] = $$('b', sv); roll(all, v[1]); each.parentNode.hidden = !v[3]; roll(each, v[3] || ''); each.nextElementSibling.textContent = v[4]; }
   };
   const run = () => {
-    fit();
     const o = O[key()], g = group();
     $$('[data-for]').forEach(f => { const on = T() ? f.dataset.for.split(' ').includes(T()) && !(g && f.dataset.one) : f.dataset.for.split(' ').includes(val('what')); f.classList.toggle('off', !on); f.inert = !on; });
     $('.c-any').classList.toggle('off', !o.any);
@@ -50,5 +50,5 @@ export const calculator = (cfg, strip, changed = () => {}) => {
     $$('.c-court circle').forEach((c, i) => c.classList.toggle('on', [0, 2, 3, 1].indexOf(i) < o.players));
     changed(o);
   };
-  return { run, read, write, set, start, training, way, deal: () => O[key()] };
+  return { run, read, write, set, start, training, joins, deal: () => O[key()] };
 };

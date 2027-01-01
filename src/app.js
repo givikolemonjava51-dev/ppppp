@@ -125,7 +125,7 @@ if (cfg) {
 }
 if (!$('.bk')) $$('.bc,.cfg .pk').forEach(watch);
 $$('[data-frame]').forEach(e => { watchFrame(e); enterFrame(e); });
-depth($$('.kk .bc,.bk-1 .bc'));
+depth($$('.sg-c'));
 // the footer has the same hollow corner, with the way back up in it. The WhatsApp button leaves the corner free
 const foot = $('.ft'); if (foot) { watch(foot); new IntersectionObserver(es => es.forEach(e => document.documentElement.classList.toggle('at-end', e.isIntersecting))).observe($('.bc-go', foot)); $('.bc-go', foot).onclick = e => { e.preventDefault(); scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); $('.brand').focus({ preventScroll: true }); }; }
 trainings(track);

@@ -316,37 +316,40 @@ collections:
         - label: ფასის გარეშე
           value: ''
   - name: services
-    label: ვარჯიშების ქარდები (მთავარი გვერდი)
+    label: ვარჯიშის შერჩევის ბარათი (მთავარი გვერდი)
     file: content/services.json
     fields:
-    - name: items
-      label: ვარჯიშების ქარდები (მთავარი გვერდი)
-      widget: list
-      label_singular: ქარდი
-      summary: '{{title_ka}}'
-      fields:
-      - name: title_ka
-        label: სახელი (ქართული)
-        widget: string
-      - name: title_en
-        label: სახელი (English)
-        widget: string
-      - name: photo
-        label: ფოტო
-        widget: image
-        hint: ატვირთე დიდი ფოტო, სასურველია 1500 პიქსელზე განიერი.
-      - name: program
-        label: ვარჯიში
-        widget: select
-        options:
-        - label: ინდივიდუალური ვარჯიში
-          value: individual
-        - label: ვარჯიში წყვილისთვის
-          value: pairs
-        - label: ჯგუფური ვარჯიში
-          value: group
-        - label: ბავშვების აკადემია
-          value: kids
+    - name: label
+      label: პატარა წარწერა (ინგლისურად)
+      widget: string
+    - name: title_ka
+      label: სათაური (ქართული)
+      widget: string
+    - name: title_en
+      label: სათაური (English)
+      widget: string
+    - name: text_ka
+      label: ტექსტი (ქართული)
+      widget: string
+    - name: text_en
+      label: ტექსტი (English)
+      widget: string
+    - name: meta_ka
+      label: პატარა ინფორმაცია (ქართული)
+      widget: string
+    - name: meta_en
+      label: პატარა ინფორმაცია (English)
+      widget: string
+    - name: cta_ka
+      label: ღილაკი (ქართული)
+      widget: string
+    - name: cta_en
+      label: ღილაკი (English)
+      widget: string
+    - name: photo
+      label: ფოტო
+      widget: image
+      hint: ამოჭრილი ფიგურა გამჭვირვალე ფონით.
   - name: videos
     label: ვიდეოები
     file: content/videos.json

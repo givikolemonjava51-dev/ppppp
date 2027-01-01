@@ -2,6 +2,7 @@
 import { shape, watch, watchFrame } from './cards.js';
 import { calendar, say } from './calendar.js';
 import { roll, share } from './micro.js';
+import { wants } from './find.js';
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const bk = $('.bk'); if (!bk) return;
@@ -100,12 +101,11 @@ import { roll, share } from './micro.js';
     const clean = () => { pair(0); document.documentElement.classList.remove('vt-b', 'vt-back'); };
     try { const v = document.startViewTransition(() => { act(); pair(was < 3 && S.step < 3 ? to(S.step) : 0); }); v.ready.catch(() => {}); v.finished.then(clean, clean); } catch { act(); clean(); }
   };
-  const go = n => { if (n === S.step || (n > 1 && !S.program)) return; const back = n < S.step; move(() => { S.step = n; save(true); draw(); h1.focus({ preventScroll: true }); }, back); if (n > 1) check(); track('booking_step', { step: n, program: S.program }); };
+  // the first step is the training finder (src/training.js), opened on what is chosen now
+  const go = n => { if (n === 1) return dispatchEvent(new CustomEvent('find', { detail: '?' + query() })); if (n === S.step || (n > 1 && !S.program)) return; const back = n < S.step; move(() => { S.step = n; save(true); draw(); h1.focus({ preventScroll: true }); }, back); if (n > 1) check(); track('booking_step', { step: n, program: S.program }); };
 
   $$('[data-go]').forEach(b => { b.onclick = () => go(+b.dataset.go); });
   $$('.bc,.pk').forEach(watch); watchFrame($('.bk-p'));
-
-  // the cards themselves open the price calculator: src/training.js, as on the home page
 
   // the address already holds the whole choice, so sharing it is sharing the choice
   $('.bk-sh').onclick = e => { share(e.currentTarget, location.href, document.title); track('booking_share', { choice: key() }); };
@@ -118,12 +118,12 @@ import { roll, share } from './micro.js';
     track('booking_whatsapp', { choice: key() }); if (!slot() || Date.now() - sure < 2e4) return;
     e.preventDefault(); if (a.getAttribute('aria-busy') === 'true') return; a.setAttribute('aria-busy', 'true'); const ok = await check(true); a.removeAttribute('aria-busy'); if (!ok) return; sure = Date.now(); location.href = a.href;
   }));
-  // while the calculator is open the address is its own (?training=)
-  const calc = () => /[?&]training=/.test(location.search); let over = calc();
+  // while the finder is open the address is its own (?training=), and closing it changes nothing here
+  const finder = () => /[?&]training=/.test(location.search); let over = finder();
   addEventListener('tv:open', () => { over = true; });
-  addEventListener('popstate', () => { const mine = over; over = calc(); if (over || mine && S.step === 1 && /^$|[?&]step=1\b/.test(location.search)) return; const f = () => { if (location.search) read(location.search); else S.step = 1; lang.href = langBase + location.search; draw(); if (S.step > 1) check(); }; move(f, true); });
+  addEventListener('popstate', () => { const mine = over; over = finder(); if (over || mine && (!S.program || location.search === '?' + query())) { if (!over) lang.href = langBase + location.search; return; } const f = () => { if (location.search) read(location.search); else S.step = 1; lang.href = langBase + location.search; draw(); if (S.step > 1) check(); }; move(f, true); });
 
-  if (!over && location.search && /[?&](program|what|players)=/.test(location.search)) { read(location.search); if (S.program) save(); }
+  if (!over && !wants(location.search)) { read(location.search); if (S.program && S.step > 1) save(); }
   // a plain link to booking starts with nothing chosen
   draw(); delete bk.dataset.wait; if (S.step > 1) check();
 })();
