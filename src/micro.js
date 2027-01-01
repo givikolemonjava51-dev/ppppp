@@ -66,10 +66,16 @@ if (strip) {
 const KEY = 'saved', read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } };
 export const saved = { has: s => read().includes(s), get n() { return read().length; } };
 const MARK = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>';
+// a short word that it worked, with the way to the saved list
+let note, off; const toast = on => {
+  if (!note) { note = document.createElement('div'); note.className = 'tst'; note.setAttribute('role', 'status'); document.body.append(note); note.addEventListener('click', e => { const a = e.target.closest('a'); if (a && $('#grid')) { e.preventDefault(); dispatchEvent(new Event('hub:saved')); note.classList.remove('on'); } }); }
+  note.innerHTML = `<span>${MARK}${on ? ka ? 'სტატია შენახულია' : 'Article saved' : ka ? 'შენახულებიდან წაიშალა' : 'Removed from saved'}</span>${on ? `<a href="${ka ? '' : '/en'}/padel-hub?c=saved">${ka ? 'ნახე' : 'View'}</a>` : ''}`; note.classList.toggle('off', !on);
+  void note.offsetWidth; note.classList.add('on'); clearTimeout(off); off = setTimeout(() => note.classList.remove('on'), on ? 3600 : 2000);
+};
 export const saves = after => $$('[data-save]').forEach(host => {
   const s = host.dataset.save, b = document.createElement('button'), word = host.hasAttribute('data-word'); b.type = 'button'; b.className = 'sv-b' + (word ? ' sv-w' : '');
   const draw = () => { const on = saved.has(s); b.setAttribute('aria-pressed', on); b.innerHTML = MARK + (word ? `<span>${on ? ka ? 'შენახულია' : 'Saved' : ka ? 'შეინახე' : 'Save'}</span>` : ''); if (!word) b.setAttribute('aria-label', (ka ? 'შეინახე: ' : 'Save: ') + $('.bc-t', host).textContent); };
-  b.onclick = () => { const l = read(), on = l.includes(s); try { localStorage.setItem(KEY, JSON.stringify(on ? l.filter(x => x !== s) : [...l, s])); } catch {} draw(); if (!on && !still.matches) $('.i', b).animate([{ transform: 'scale(.6)' }, { transform: 'scale(1.25)', offset: .6 }, { transform: 'none' }], { duration: 260, easing: 'ease-out' }); after?.(); };
+  b.onclick = () => { const l = read(), on = l.includes(s); try { localStorage.setItem(KEY, JSON.stringify(on ? l.filter(x => x !== s) : [...l, s])); } catch {} draw(); toast(!on); if (!on && !still.matches) $('.i', b).animate([{ transform: 'translateY(-9px) scale(.7)' }, { transform: 'translateY(2px) scale(1.16)', offset: .6 }, { transform: 'none' }], { duration: 280, easing: 'ease-out' }); after?.(); };
   draw(); host.append(b);
 });
 

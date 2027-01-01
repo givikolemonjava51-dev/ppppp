@@ -182,23 +182,35 @@ $$('[data-wa-form]').forEach(f => {
   };
 });
 
-// hub search and filter
+// Padel Hub: search, categories and saved articles. The choice stays in the address, so coming back from an article finds the same list
 const grid = $('#grid');
 if (grid) {
-  const input = $('#q'), chips = $$('.chips button'), cards = $$('[data-cat]', grid);
-  let cat = new URLSearchParams(location.search).get('c') || '';
-  if (!chips.some(c => c.dataset.f === cat)) cat = '';
-  const run = () => {
-    const words = input.value.toLowerCase().trim().split(/\s+/).filter(Boolean); let n = 0;
-    cards.forEach(c => { const ok = (!cat || (cat === 'saved' ? saved.has(c.dataset.save) : c.dataset.cat === cat)) && words.every(w => c.dataset.text.includes(w)); c.hidden = !ok; n += ok; }); grid.classList.toggle('some', n < cards.length);
-    $('#none').hidden = n > 0; chips.forEach(c => c.setAttribute('aria-pressed', c.dataset.f === cat));
+  const input = $('#q'), clear = $('.q-x'), row = $('.hc>div'), all = $$('[data-f]'), mine = $('.sv-a'), cards = $$('[data-cat]', grid), none = $('#none'), empty = $('#empty'), said = $('#hn'), lang = $('.lang'), base = lang.getAttribute('href'), from = new URLSearchParams(location.search);
+  let cat = from.get('c') || '', was = ''; if (!all.some(c => c.dataset.f === cat)) cat = ''; input.value = from.get('q') || '';
+  const pill = document.createElement('i'); pill.setAttribute('aria-hidden', 'true'); row.prepend(pill);
+  // the navy pill slides to the chosen category, and the row brings it into view
+  const slide = () => { const b = $('[aria-pressed=true]', row); pill.style.opacity = b ? 1 : 0; if (!b) return; pill.style.transform = `translate(${b.offsetLeft}px,${b.offsetTop}px)`; pill.style.width = b.offsetWidth + 'px'; pill.style.height = b.offsetHeight + 'px'; if (row.scrollWidth > row.clientWidth) row.scrollTo({ left: b.offsetLeft - (row.clientWidth - b.offsetWidth) / 2, behavior: calm ? 'auto' : 'smooth' }); };
+  const edges = () => { row.parentElement.classList.toggle('l', row.scrollLeft > 6); row.parentElement.classList.toggle('r', row.scrollLeft < row.scrollWidth - row.clientWidth - 6); };
+  const run = first => {
+    const text = input.value.toLowerCase().trim(), words = text.split(/\s+/).filter(Boolean), q = new URLSearchParams(location.search); let n = 0;
+    const show = cards.map(c => (!cat || (cat === 'saved' ? saved.has(c.dataset.save) : c.dataset.cat === cat)) && words.every(w => c.dataset.text.includes(w)));
+    cards.forEach((c, i) => { c.hidden = !show[i]; n += show[i]; }); grid.classList.toggle('some', n < cards.length); grid.classList.toggle('odd', n % 2 > 0);
+    const kept = cards.some(c => saved.has(c.dataset.save)), nil = cat === 'saved' && !kept && !words.length; empty.hidden = n > 0 || !nil; none.hidden = n > 0 || nil;
+    all.forEach(c => c.setAttribute('aria-pressed', c.dataset.f === cat)); clear.hidden = !input.value; slide(); said.textContent = first === true ? '' : said.dataset.t.replace('{n}', n);
+    cat ? q.set('c', cat) : q.delete('c'); text ? q.set('q', text) : q.delete('q'); const s = q.toString() ? '?' + q : ''; if (first !== true) history.replaceState(history.state, '', location.pathname + s); lang.href = base + s;
+    const now = show.join(); if (first !== true && now !== was && !calm) cards.forEach((c, i) => show[i] && c.animate([{ opacity: 0, translate: '0 10px' }, { opacity: 1, translate: '0 0' }], { duration: 240, easing: 'ease-out' })); was = now;
   };
-  // articles kept for later get their own choice in the row, once there is one
-  const mine = document.createElement('button'), kept = () => { const n = cards.filter(c => c.dataset.save && saved.has(c.dataset.save)).length; mine.hidden = !n; mine.textContent = `${document.documentElement.lang === 'ka' ? 'შენახული' : 'Saved'} (${n})`; if (!n && cat === 'saved') cat = ''; run(); };
-  mine.type = 'button'; mine.dataset.f = 'saved'; $('.chips').append(mine); chips.push(mine); saves(kept);
-  chips.forEach(c => c.onclick = () => { cat = c.dataset.f; run(); });
-  input.oninput = run; kept();
+  const go = f => { cat = f; run(); }, count = () => { const n = cards.filter(c => saved.has(c.dataset.save)).length; $('b', mine).textContent = n; mine.classList.toggle('has', n > 0); };
+  all.forEach(c => { c.onclick = () => go(c === mine && cat === 'saved' ? '' : c.dataset.f); });
+  input.oninput = () => run(); clear.onclick = () => { input.value = ''; run(); input.focus(); }; input.onkeydown = e => { if (e.key === 'Escape' && input.value) { e.preventDefault(); clear.onclick(); } };
+  $$('.nil .btn').forEach(b => { b.onclick = () => { input.value = ''; go(''); $('button', row).focus({ preventScroll: true }); }; });
+  addEventListener('hub:saved', () => { go('saved'); $('.hub').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); });
+  saves(() => { count(); run(); }); count(); run(true); edges(); document.fonts?.ready.then(() => { pill.style.transition = 'none'; slide(); void pill.offsetWidth; pill.style.transition = ''; }); row.addEventListener('scroll', edges, { passive: true }); new ResizeObserver(() => { slide(); edges(); }).observe(row);
 } else saves();
+
+// an article: a thin line at the top shows how much of it is read
+const rp = $('.rp');
+if (rp) { const text = $('.post .prose'); let due = 0; const draw = () => { due = 0; const r = text.getBoundingClientRect(); rp.style.transform = `scaleX(${Math.min(1, Math.max(0, scrollY / Math.max(1, r.bottom + scrollY - innerHeight * .8))).toFixed(4)})`; }; addEventListener('scroll', () => { due ||= requestAnimationFrame(draw); }, { passive: true }); draw(); }
 
 // quiz
 const quiz = $('#quiz');
