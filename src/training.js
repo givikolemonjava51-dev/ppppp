@@ -1,6 +1,7 @@
 // A training card on the home page or on the first step of booking opens into its own view: the same card, smaller, and under it the price calculator with this training already chosen.
 // The view has an address (/?training=pairs&what=pack…), so it can be shared, and the phone's back button closes it
 import { calculator } from './calc.js';
+import { handOn } from './share.js';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 export const trainings = track => {
   const tv = $('.tv'); if (!tv?.showModal) return;
@@ -10,10 +11,11 @@ export const trainings = track => {
   const plain = location.pathname + (rest.size ? '?' + rest : '');
   // the line under the name follows the choice: how many play
   const calc = calculator(cfg, strip, o => { const who = o.chips.find(c => /^p\d|^kid/.test(c[0])), m = $('.bc-m span', head(cfg.dataset.t)); if (who && m) m.textContent = who[1]; });
+  const hand = handOn(tv, () => ({ o: calc.deal(), title: $('h2', head(cur)).textContent, url: `${location.origin}${tv.dataset.home}?${query()}`, id: cur, track }));
   let y0 = history.state?.y ?? null, held = null, cur = null, leaving = false, next = null, on = 0; // the way back in history takes a moment: a card pressed meanwhile waits for it
   const query = () => `training=${cfg.dataset.t}&${calc.write()}`, link = q => { if (q && !held) held = lang.map(a => a.getAttribute('href')); lang.forEach((a, i) => { a.href = q ? `${base}?${q}` : held?.[i] || base; }); if (!q) held = null; };
   const address = () => { const q = query(); link(q); history.replaceState(history.state, '', `${location.pathname}?${q}${rest.size ? '&' + rest : ''}`); };
-  const fill = id => { cfg.dataset.t = id; $$('.tv-c', tv).forEach(c => { c.hidden = c.dataset.c !== id; }); $$('[data-to]', list).forEach(b => b.dataset.to === id ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')); tv.setAttribute('aria-label', $('h2', head(id)).textContent); calc.run(); };
+  const fill = id => { cfg.dataset.t = id; $$('.tv-c', tv).forEach(c => { c.hidden = c.dataset.c !== id; }); $$('[data-to]', list).forEach(b => b.dataset.to === id ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')); tv.setAttribute('aria-label', $('h2', head(id)).textContent); calc.run(); hand.name(id); };
   const menu = open => { list.classList.toggle('open', open); list.inert = !open; pick.setAttribute('aria-expanded', open); };
   // the same pieces in both places: panel with the number, person, text. The browser moves them from one to the other and back
   const names = (e, v) => [['.bc-s', 'k-box'], ['.bc-c', 'k-man'], ['.bc-b', 'k-ttl']].forEach(([s, n]) => { const x = $(s, e); if (x) x.style.viewTransitionName = v ? n : ''; });
@@ -51,6 +53,7 @@ export const trainings = track => {
   // another training: the package and the time already chosen stay, the card changes
   $$('[data-to]', list).forEach(b => { b.onclick = () => { const id = b.dataset.to, go = () => { cur = id; calc.start(id); fill(id); menu(false); tv.scrollTop = 0; if (history.state?.k) history.replaceState({ ...history.state, k: id }, ''); address(); pick.focus({ preventScroll: true }); }; if (id === cur) return menu(false); track('training_change', { to: id }); document.startViewTransition && !still.matches ? document.startViewTransition(go) : go(); }; });
   cfg.onchange = e => {
+    if (e.target.name === 'fmt') calc.way(e.target.value);
     const id = calc.training();
     if (id !== cur) { cur = id; fill(id); const h = head(id); h.classList.remove('sw'); void h.offsetWidth; h.classList.add('sw'); if (history.state?.k) history.replaceState({ ...history.state, k: id }, ''); } else calc.run();
     address(); try { sessionStorage.setItem('cfg', calc.write()); } catch {} track('price_pick', { [e.target.name]: e.target.value }); };

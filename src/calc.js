@@ -9,14 +9,21 @@ export const calculator = (cfg, strip, changed = () => {}) => {
   const group = () => T() === 'kids' ? val('month') : val('what') !== 'month' ? '' : T() ? cfg.dataset.m : val('month');
   const players = () => val('who'), training = () => T() === 'kids' ? 'kids' : ({ 1: 'individual', 2: 'pairs' })[players()] || 'group';
   const key = () => group() ? 'month-' + group() : `${val('what')}-${players()}-${val('when')}`;
-  // phones: while the choices are on screen and the result is below them, a slim strip keeps the price and the button in reach
-  const seen = new Map(), act = $('.cfg-r .btn'), look = new IntersectionObserver(es => { es.forEach(e => seen.set(e.target, e.isIntersecting)); strip.hidden = !(seen.get($('.cfg-c')) && !seen.get(act)); }); look.observe($('.cfg-c')); look.observe(act);
+  // one booking button at a time. The bar with the price stays while the main button is off screen and leaves once all of it is visible.
+  // It comes back only when more than half of the button is gone, so it cannot flicker on the edge. On the price page it also needs the choices on screen
+  const act = $('.cfg-r .btn'), box = strip.closest('.tv'); let main = false, near = !!box, typing = false;
+  const bar = () => { const on = near && !main && !typing; strip.classList.toggle('on', on); strip.inert = !on; };
+  new IntersectionObserver(es => { const r = es.at(-1).intersectionRatio; main = main ? r > .5 : r > .98; bar(); }, { root: box, rootMargin: box ? '-54px 0px 0px' : '0px', threshold: [0, .25, .5, .75, .981, 1] }).observe(act);
+  if (!box) new IntersectionObserver(es => { near = es.at(-1).isIntersecting; bar(); }).observe($('.cfg-c'));
+  // a keyboard on a phone leaves little room: no bar over it
+  window.visualViewport?.addEventListener('resize', () => { const v = visualViewport, was = typing; typing = v.scale < 1.05 && innerHeight - v.height > 160; if (was !== typing) bar(); });
   // the same words the booking page reads, so the whole choice travels in a link
   const write = () => new URLSearchParams(group() ? { what: 'month', group: group() } : { what: val('what'), players: players(), time: val('when') === 'eve' ? 'evening' : 'day' }).toString();
   const set = (n, v) => { const i = v && $(`[name=${n}][value="${CSS.escape(v)}"]`); if (i) i.checked = true; return !!i; };
   const read = q => { const p = new URLSearchParams(q), w = p.get('what'); set('what', w); set('who', p.get('players')); set('when', TIME[p.get('time')]); set('month', p.get('group')); fit(); };
-  // the monthly group is for four: with fewer people it gives way to a single lesson
-  const fit = () => { if (!T() || T() === 'kids') return; const four = players() === '4', l = $('.c-what [value=month]').closest('label'); if (!four && val('what') === 'month') set('what', 'single'); l.hidden = !four; l.parentNode.classList.toggle('sg-3', four); };
+  // the monthly group is for four: with fewer people it gives way to what was chosen before it. Joining a group and the monthly price are one choice, seen from two sides
+  let own = 'single'; const fit = () => { if (!T() || T() === 'kids') return; if (players() !== '4' && val('what') === 'month') set('what', own); if (val('what') !== 'month') own = val('what'); set('fmt', val('what') === 'month' ? 'join' : 'own'); };
+  const way = v => { if (v === 'join') { set('who', '4'); set('what', 'month'); } else if (val('what') === 'month') set('what', own); };
   // a card opens on its own number of players, the group card on the monthly group
   const start = id => { cfg.dataset.t = id; if (id === 'kids') return; set('who', PLAYERS[id]); if (id === 'group') set('what', 'month'); fit(); };
   const run = () => {
@@ -35,5 +42,5 @@ export const calculator = (cfg, strip, changed = () => {}) => {
     $$('.c-court circle').forEach((c, i) => c.classList.toggle('on', [0, 2, 3, 1].indexOf(i) < o.players));
     changed(o);
   };
-  return { run, read, write, set, start, training };
+  return { run, read, write, set, start, training, way, deal: () => O[key()] };
 };
