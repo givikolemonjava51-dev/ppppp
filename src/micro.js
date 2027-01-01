@@ -38,7 +38,7 @@ if (nav && matchMedia('(hover:hover)').matches) {
 const top = $('.go-up');
 if (top) {
   const ring = $('circle+circle', top); let raf = 0;
-  const draw = () => { raf = 0; const h = document.documentElement.scrollHeight - innerHeight, k = h > 0 ? Math.min(1, scrollY / h) : 0; ring.style.strokeDashoffset = 100 - k * 100; const on = scrollY > innerHeight * .9; top.classList.toggle('on', on); top.tabIndex = on ? 0 : -1; };
+  const draw = () => { raf = 0; const h = document.documentElement.scrollHeight - innerHeight, k = h > 0 ? Math.min(1, scrollY / h) : 0; ring.style.strokeDashoffset = 100 - k * 100; const on = scrollY > innerHeight * 1.6; top.classList.toggle('on', on); top.tabIndex = on ? 0 : -1; };
   addEventListener('scroll', () => { raf ||= requestAnimationFrame(draw); }, { passive: true }); addEventListener('resize', draw); draw();
   top.onclick = () => { scrollTo({ top: 0, behavior: still.matches ? 'auto' : 'smooth' }); $('.brand').focus({ preventScroll: true }); };
 }

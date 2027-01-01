@@ -87,6 +87,8 @@ if (!calm && matchMedia('(hover:hover) and (pointer:fine)').matches) {
   document.documentElement.addEventListener('pointerleave', () => { on = false; ball.classList.remove('on'); drop(); });
 }
 
+// photos fade in over their placeholder once they are really there
+$$('.ph img[loading=lazy],.cv-i img,.loc-v img').forEach(i => { if (i.complete) return; i.classList.add('wait'); const ok = () => i.classList.remove('wait'); i.addEventListener('load', ok, { once: true }); i.addEventListener('error', ok, { once: true }); });
 // WhatsApp clicks as conversions
 document.addEventListener('click', e => { const a = e.target.closest('a[href^="https://wa.me"]'); if (a) track('whatsapp_click', { page: location.pathname }); });
 
@@ -173,8 +175,11 @@ if (duel) {
 $$('[data-wa-form]').forEach(f => {
   const q = new URLSearchParams(location.search);
   $$('[data-param]', f).forEach(s => { const o = [...s.options].find(o => o.dataset.id === q.get(s.dataset.param)); if (o) { o.selected = true; const x = s.closest('details'); if (x) x.open = true; } });
+  // an empty name is explained under the field, not in a browser bubble
+  const name = $('.jf-n input', f), note = name && $('em', name.parentNode), bad = on => { name.parentNode.classList.toggle('bad', on); name.setAttribute('aria-invalid', on); note.textContent = on ? note.dataset.t : ''; };
+  if (name) { f.noValidate = true; name.addEventListener('input', () => bad(false)); }
   f.onsubmit = e => {
-    e.preventDefault();
+    e.preventDefault(); if (name && !name.value.trim()) { bad(true); name.focus(); return; }
     const d = new FormData(f), lines = [...new Set(d.keys())].map(k => [k.replace(/[?:]$/, ''), d.getAll(k).filter(Boolean).join(', ')]).filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`);
     track('form_whatsapp', { page: location.pathname });
     const url = wa(f.dataset.waForm + '\n\n' + lines.join('\n'));

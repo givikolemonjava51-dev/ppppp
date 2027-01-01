@@ -73,7 +73,7 @@ Fourth tab of the Padel Lab. Words and points: `content/challenge.json`. Where p
 - `faq()` and `.fqs` in `src/app.js`: one answer open at a time, arrow keys move between questions, without scripts all answers are open.
 
 ## Buttons and shared pieces
-Tokens are in `:root` at the top of `src/style.css`: corner sizes (`--b-r`, `--b-c`, `--rad`, `--cut`), icon strokes (`--ik` and its sizes), press scale `--tap`, and one clock for motion (`--press --hov --sel --acc --rev`).
+Tokens are in `:root` at the top of `src/style.css`: corner sizes (`--b-r`, `--b-c`, `--rad`, `--cut`), icon strokes (`--ik` and its sizes), press scale `--sq`, and one clock for motion (`--press --hov --sel --acc --rev`).
 - `sign()` in `src/build.mjs`: the signature button with a round arrow, for the few big steps.
 - `go()`: the main action everywhere else, lime with an arrow in its own box. `go-l` is the larger one.
 - `btn()`: small lime button; with `line` it is the outlined second choice.
@@ -83,4 +83,4 @@ Tokens are in `:root` at the top of `src/style.css`: corner sizes (`--b-r`, `--b
 
 A card on the home page opens the training view (`tview()` in `src/build.mjs`, `src/training.js`): the same card, smaller, and the price calculator under it with that training already chosen. Its address can be shared: `/?training=pairs&what=pack&players=2&time=evening`, `/?training=group&what=month&group=group-4`.
 
-There is one calculator. `calc()` draws it and `src/calc.js` runs it, on `/pricing` and in the view. All prices come from `deals`, never from the page. In the view the form has `data-t` (the training), which fixes the number of players and hides what does not apply; the button goes to `/booking?program=…`, which opens on its last step with everything filled in. On `/pricing` the button opens WhatsApp as before.
+There is one calculator. `calc()` draws it and `src/calc.js` runs it, on `/pricing` and in the view. All prices come from `deals`, never from the page. In the view the form has `data-t` (the training). It opens on the card's own number of players, and the visitor can pick any number from 1 to 4: 1 is individual, 2 is pairs, 3 and 4 are the group training, and the card at the top, the address, the booking page and the WhatsApp text follow. The monthly group is offered only for 4. The children's academy has its own two groups instead; the button goes to `/booking?program=…`, which opens on its last step with everything filled in. On `/pricing` the button opens WhatsApp as before.

@@ -31,7 +31,9 @@ export const trainings = track => {
     const v = document.startViewTransition(() => { act(); names(id ? a : h); names(id ? h : a, 1); });
     v.finished.finally(() => { if (t !== on) return; names(a); names(h); root.classList.remove('vt-k', 'vt-out'); });
   };
-  const show = id => { if (leaving) { next = id; return; } history.pushState({ k: id }, ''); cfg.dataset.t = id; address(); set(id); };
+  const show = id => { if (leaving) { next = id; return; } history.pushState({ k: id }, ''); calc.start(id); address(); set(id); };
+  // an address may ask for another number of people than the training it names: the number wins
+  const load = id => { calc.start(id); calc.read(location.search); return cfg.dataset.t = calc.training(); };
   // opened from a shared link there is no page to go back to: the view just closes
   const bye = () => { if (history.state?.k) { leaving = true; history.back(); } else history.replaceState(null, '', plain); set(null); };
   $$('.kk [data-p]').forEach((a, i) => { a.onclick = e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); show(a.dataset.p); track('service_open', { n: i + 1 }); }; });
@@ -41,8 +43,11 @@ export const trainings = track => {
   pick.onclick = () => menu(!list.classList.contains('open'));
   tv.addEventListener('pointerdown', e => { if (list.classList.contains('open') && !e.target.closest('.tv-b')) menu(false); });
   // another training: the package and the time already chosen stay, the card changes
-  $$('[data-to]', list).forEach(b => { b.onclick = () => { const id = b.dataset.to, go = () => { cur = id; fill(id); menu(false); tv.scrollTop = 0; if (history.state?.k) history.replaceState({ k: id }, ''); address(); pick.focus({ preventScroll: true }); }; if (id === cur) return menu(false); track('training_change', { to: id }); document.startViewTransition && !still.matches ? document.startViewTransition(go) : go(); }; });
-  cfg.onchange = e => { calc.run(); address(); try { sessionStorage.setItem('cfg', calc.write()); } catch {} track('price_pick', { [e.target.name]: e.target.value }); };
-  addEventListener('popstate', () => { leaving = false; const p = new URLSearchParams(location.search), id = ids.includes(p.get('training')) ? p.get('training') : null; if (id) calc.read(location.search); set(id); if (id) address(); if (next) { const n = next; next = null; show(n); } });
-  if (ids.includes(asked)) { calc.read(location.search); set(asked, false); address(); }
+  $$('[data-to]', list).forEach(b => { b.onclick = () => { const id = b.dataset.to, go = () => { cur = id; calc.start(id); fill(id); menu(false); tv.scrollTop = 0; if (history.state?.k) history.replaceState({ k: id }, ''); address(); pick.focus({ preventScroll: true }); }; if (id === cur) return menu(false); track('training_change', { to: id }); document.startViewTransition && !still.matches ? document.startViewTransition(go) : go(); }; });
+  cfg.onchange = e => {
+    const id = calc.training();
+    if (id !== cur) { cur = id; fill(id); const h = head(id); h.classList.remove('sw'); void h.offsetWidth; h.classList.add('sw'); if (history.state?.k) history.replaceState({ k: id }, ''); } else calc.run();
+    address(); try { sessionStorage.setItem('cfg', calc.write()); } catch {} track('price_pick', { [e.target.name]: e.target.value }); };
+  addEventListener('popstate', () => { leaving = false; const p = new URLSearchParams(location.search), got = p.get('training'), id = ids.includes(got) ? load(got) : null; set(id); if (id) calc.run(); if (id) address(); if (next) { const n = next; next = null; show(n); } });
+  if (ids.includes(asked)) { set(load(asked), false); address(); }
 };
