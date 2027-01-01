@@ -929,3 +929,4 @@ img.wait{opacity:0}.ph img,.cv-i img,.loc-v img{transition:transform var(--rev) 
 @media(max-width:359px){.sg-c.bc{--pop:10px;height:230px}.sg-c .bc-b{padding-right:calc(100% - 122px)}:lang(ka) .sg-c.bc h2,.sg-c.bc h2{font-size:1.25rem}.sg-c .lbl{font-size:.625rem;letter-spacing:.02em}.sg-p{font-size:.875rem}.gr-c.bc{--go:44px}.gr-p{width:35%}.gr-c .bc-b{padding-left:36%;padding-right:2px}.gr-c.bc h3{font-size:1.0625rem}}
 .sg-m i{font-style:normal}@media(max-width:599px){.sg-m i{display:block;height:0;overflow:hidden}}
 .k1{overflow-x:clip}@media(min-width:600px) and (max-width:719px){.gr-n{grid-template-columns:auto;gap:2px}.gr-n span:first-child b{font-size:2.25rem}.gr-t{margin-top:6px}}
+@media(min-width:600px) and (max-width:719px){.gr-c.bc{height:214px}}
