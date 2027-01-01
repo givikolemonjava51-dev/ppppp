@@ -570,12 +570,33 @@ collections:
       - name: name
         label: სახელი
         widget: string
+      - name: level_ka
+        label: დონე (მაგ. დამწყები) (ქართული)
+        widget: string
+        required: false
+      - name: level_en
+        label: დონე (მაგ. beginner) (English)
+        widget: string
+        required: false
+      - name: format
+        label: ვარჯიშის ტიპი
+        widget: select
+        required: false
+        options:
+        - label: ინდივიდუალური
+          value: individual
+        - label: წყვილისთვის
+          value: pairs
+        - label: ჯგუფური
+          value: group
+        - label: ბავშვების აკადემია
+          value: kids
       - name: about_ka
-        label: ვინ არის (მაგ. ვარჯიშობს 6 თვეა) (ქართული)
+        label: რამდენი ხანია ვარჯიშობს (მაგ. 6 თვე) (ქართული)
         widget: string
         required: false
       - name: about_en
-        label: ვინ არის (მაგ. ვარჯიშობს 6 თვეა) (English)
+        label: რამდენი ხანია ვარჯიშობს (მაგ. 6 months) (English)
         widget: string
         required: false
       - name: text_ka

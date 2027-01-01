@@ -130,6 +130,14 @@ depth($$('.sg-c'));
 const foot = $('.ft'); if (foot) { watch(foot); new IntersectionObserver(es => es.forEach(e => document.documentElement.classList.toggle('at-end', e.isIntersecting))).observe($('.bc-go', foot)); $('.bc-go', foot).onclick = e => { e.preventDefault(); scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); $('.brand').focus({ preventScroll: true }); }; }
 trainings(track);
 
+// student stories: the browser scrolls the row, the arrows move it by one card, the line and the number follow
+const rail = $('.sts-r');
+if (rail) {
+  const li = $$('.st', rail), box = $('.sts-n'), [back, on] = $$('button', box), draw = () => { const m = rail.scrollWidth - rail.clientWidth, k = m > 0 ? Math.min(1, Math.max(0, rail.scrollLeft / m)) : 1; box.hidden = m < 4; $('b', box).textContent = Math.round(k * (li.length - 1)) + 1; $('i>i', box).style.transform = `scaleX(${(1 / li.length + k * (1 - 1 / li.length)).toFixed(3)})`; back.disabled = rail.scrollLeft < 4; on.disabled = rail.scrollLeft > m - 4; };
+  rail.addEventListener('scroll', draw, { passive: true }); new ResizeObserver(draw).observe(rail); draw();
+  [back, on].forEach(b => { b.onclick = () => rail.scrollBy({ left: b.dataset.d * (li[1] ? li[1].offsetLeft - li[0].offsetLeft : rail.clientWidth), behavior: calm ? 'auto' : 'smooth' }); });
+}
+
 // films: the first press loads and plays, then the browser's own controls are there. One plays at a time, and it stops when it leaves the screen
 const films = $$('.film');
 if (films.length) {
