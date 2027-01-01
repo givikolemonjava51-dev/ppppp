@@ -350,6 +350,30 @@ collections:
       label: ფოტო
       widget: image
       hint: ამოჭრილი ფიგურა გამჭვირვალე ფონით.
+    - name: group_label
+      label: აბონემენტი, პატარა წარწერა (ინგლისურად)
+      widget: string
+    - name: group_title_ka
+      label: აბონემენტი, სათაური (ქართული)
+      widget: string
+    - name: group_title_en
+      label: აბონემენტი, სათაური (English)
+      widget: string
+    - name: group_text_ka
+      label: აბონემენტი, ტექსტი (ქართული)
+      widget: string
+    - name: group_text_en
+      label: აბონემენტი, ტექსტი (English)
+      widget: string
+    - name: group_cta_ka
+      label: აბონემენტი, ღილაკი (ქართული)
+      widget: string
+    - name: group_cta_en
+      label: აბონემენტი, ღილაკი (English)
+      widget: string
+    - name: group_photo
+      label: აბონემენტი, ფოტო
+      widget: image
   - name: videos
     label: ვიდეოები
     file: content/videos.json

@@ -8,5 +8,13 @@
  "meta_en": "1–4 players · all levels",
  "cta_ka": "დაწყება",
  "cta_en": "Start",
- "photo": "/img/cut/duo.webp"
+ "photo": "/img/cut/duo.webp",
+ "group_label": "Monthly group",
+ "group_title_ka": "ჯგუფური აბონემენტი",
+ "group_title_en": "Monthly group training",
+ "group_text_ka": "მარტო ხარ და ჯგუფს ეძებ?",
+ "group_text_en": "On your own and looking for a group?",
+ "group_cta_ka": "შემომიერთე ჯგუფში",
+ "group_cta_en": "Add me to a group",
+ "group_photo": "/img/ph/drill.webp"
 }
