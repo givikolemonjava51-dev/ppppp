@@ -21,8 +21,8 @@ export const roll = (el, text) => {
   const was = el.dataset.v ?? el.textContent; el.dataset.v = text; if (was === text && el.textContent === text) return;
   if (still.matches || !el.animate) { el.textContent = text; return; }
   const n = text.length, old = was.padStart(n).slice(-n), up = parseInt(text.replace(/\D/g, '')) >= parseInt(was.replace(/\D/g, '') || 0) ? 1 : -1; let k = 0;
-  el.replaceChildren(...[...text].map((c, i) => { const s = document.createElement('span'); s.className = 'rd'; s.textContent = c; if (c !== old[i]) { s.animate([{ transform: `translateY(${up * 70}%)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 320, delay: k++ * 45, easing: EASE, fill: 'backwards' }); } return s; }));
-  clearTimeout(el._t); el._t = setTimeout(() => { el.textContent = text; }, 700);
+  el.replaceChildren(...[...text].map((c, i) => { const s = document.createElement('span'); s.className = 'rd'; s.textContent = c; if (c !== old[i]) { s.animate([{ transform: `translateY(${up * 70}%)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 220, delay: k++ * 15, easing: EASE, fill: 'backwards' }); } return s; }));
+  clearTimeout(el._t); el._t = setTimeout(() => { el.textContent = text; }, 400);
 };
 
 // --- the line under the current page in the header slides to the link you point at, and home again

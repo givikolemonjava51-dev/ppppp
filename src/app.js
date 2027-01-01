@@ -110,21 +110,20 @@ $$('[role=tablist]').forEach(list => {
 // price configurator: three choices, one price, one button
 const cfg = $('.cfg');
 if (cfg) {
-  const O = JSON.parse(cfg.dataset.cfg), val = n => $(`[name=${n}]:checked`, cfg).value, out = $('.c-out', cfg), strip = $('.c-bar');
+  const O = JSON.parse(cfg.dataset.cfg), val = n => $(`[name=${n}]:checked`, cfg).value, strip = $('.c-bar');
   // phones: while the choices are on screen and the result is below them, a slim strip keeps the price and the button in reach
   const seen = new Map(), look = new IntersectionObserver(es => { es.forEach(e => seen.set(e.target, e.isIntersecting)); strip.hidden = !(seen.get($('.cfg-c', cfg)) && !seen.get($('.cfg-r .btn', cfg))); }); look.observe($('.cfg-c', cfg)); look.observe($('.cfg-r .btn', cfg));
   const run = () => {
     const what = val('what'), k = what === 'month' ? 'month-' + val('month') : `${what}-${val('who')}-${val('when')}`, o = O[k];
-    $$('[data-for]', cfg).forEach(f => { f.hidden = !f.dataset.for.split(' ').includes(what); });
-    $('.c-any', cfg).classList.toggle('off', !o.any); cfg.classList.toggle('eve', what !== 'month' && val('when') === 'eve');
-    $('.c-line', cfg).textContent = o.line; roll($('.c-n strong', cfg), o.n); $('.c-tag', cfg).textContent = o.tag; $('.cfg-r .btn', cfg).href = o.wa;
-    const line = r => { const d = document.createElement('div'); for (const [t, x] of [['dt', r[0]], ['dd', r[1]]]) d.appendChild(document.createElement(t)).textContent = x; return d; };
-    $('.c-rows', cfg).replaceChildren(...o.rows.map(line));
+    $$('[data-for]', cfg).forEach(f => { const on = f.dataset.for.split(' ').includes(what); f.classList.toggle('off', !on); f.inert = !on; });
+    $('.c-any', cfg).classList.toggle('off', !o.any);
+    $('.c-line', cfg).textContent = o.line; roll($('.c-n strong', cfg), o.n); $('.c-tag', cfg).textContent = o.tag; cfg.dataset.what = what; $('.cfg-r .btn', cfg).href = o.wa;
+    $('.c-ch', cfg).replaceChildren(...o.chips.map(([ic, x]) => { const c = document.createElement('span'), w = document.createElement('span'); w.textContent = x; c.append($(`[data-i="${ic}"] .i`, cfg).cloneNode(true), w); return c; }));
+    $$('.c-rows>div', cfg).forEach((d, i) => { const c = o.cells[i]; d.hidden = !c; if (c) { d.firstChild.textContent = c[0]; roll(d.lastChild, c[1]); } });
     const sv = $('.c-save', cfg), [h, all, each] = sv.children, v = o.save; sv.hidden = !v;
     if (v) { h.textContent = v[0]; all.firstChild.textContent = v[1]; all.lastChild.textContent = v[2]; each.hidden = !v[3]; each.firstChild.textContent = v[3]; each.lastChild.textContent = v[4]; }
     $('b', strip).textContent = o.n + ' ₾'; $('span', strip).textContent = o.tag; $('.btn', strip).href = o.wa;
     $$('.c-court circle', cfg).forEach((c, i) => c.classList.toggle('on', [0, 2, 3, 1].indexOf(i) < o.players));
-    out.classList.remove('go'); void out.offsetWidth; out.classList.add('go');
   };
   // the choice lives in the address, so a refresh, a shared link and the other language open the same price. It is also kept for this visit, for coming back from another page
   const KEY = 'cfg', lang = $('.lang'), base = lang.getAttribute('href'), TIME = { day: 'day', evening: 'eve' };
@@ -140,7 +139,7 @@ if (cfg) {
 }
 // service cards: a card grows into a window with everything about that training, and shrinks back into the card.
 // Close button, Esc, a click outside, the phone's back button and a pull down on the picture all close it
-if (!$('.bk')) $$('.bc').forEach(watch);
+if (!$('.bk')) $$('.bc,.cfg .pk').forEach(watch);
 $$('[data-frame]').forEach(e => { watchFrame(e); enterFrame(e); });
 depth($$('.kk .bc,.bk-1 .bc'));
 // the footer has the same hollow corner, with the way back up in it. The WhatsApp button leaves the corner free
