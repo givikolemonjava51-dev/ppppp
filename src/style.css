@@ -1014,3 +1014,4 @@ main>.acts.on-dark+.join{padding-top:var(--sec)}
 main>.pick{padding-top:0}.pick .k1{padding-top:0}main>.pick+.faq{padding-top:0}
 @media(max-width:860px){.contact .wy{gap:10px;margin-top:4px}.wy .wy-2{flex-direction:column;align-items:flex-start;gap:12px;padding:16px 12px 16px 16px}.wy .wy-1{min-height:92px;padding:16px 16px 16px 18px}.wy-2 span>span{font-size:.8125rem;white-space:nowrap}}
 .contact .split>.wy{display:grid}@media(max-width:860px){.contact .split{align-items:stretch}}.am-t{margin-bottom:0}@media(max-width:860px){.acts .wrap h2{max-width:none}}
+.c-q>.c-in.off{display:grid;opacity:.4;visibility:visible}.c-month.c-in.off{display:none}

@@ -42,6 +42,8 @@ export const calculator = (cfg, strip, changed = () => {}) => {
   const rs = $('.c-rs'); rs.onclick = () => { plain(); set('aud', 'adult'); set('who', '1'); cfg.dispatchEvent(new Event('change')); $('input', $('.cfg-c')).focus({ preventScroll: true }); };
   // the monthly group under the 1-4 choice: its button opens and closes it. Once it is chosen the whole view is about the group, and .gm-b leads back to the 1-4 choice
   const jo = $('.c-jo'), jb = $('.jo-h'); let whoWas = null; const unfold = on => { jo.classList.toggle('open', on); jb.setAttribute('aria-expanded', on); $('.jo-x').inert = !on; }; if (jo) { jb.onclick = () => unfold(!jo.classList.contains('open')); $('.gm-b').onclick = () => { set('who', '1'); cfg.dispatchEvent(new Event('change')); }; }
+  // the price page: with a monthly group chosen the two questions above it rest. Pressing one of their answers goes back to a private training with that answer
+  const q = $('.c-q'); if (q) q.onclick = e => { if (val('what') !== 'month') return; const l = $$('label', q).find(l => { const r = l.getBoundingClientRect(); return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom; }); if (!l) return; set('what', 'single'); $('input', l).checked = true; cfg.dispatchEvent(new Event('change')); };
   const run = () => {
     const o = O[key()], g = group();
     $$('[data-for]').forEach(f => { const on = T() ? f.dataset.for.split(' ').includes(T()) && !(g && f.dataset.one) && !(joins() ? f.dataset.solo : f.dataset.join) : f.dataset.for.split(' ').includes(val('what')); f.classList.toggle('off', !on); f.inert = !on; });
