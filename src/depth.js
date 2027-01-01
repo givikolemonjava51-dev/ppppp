@@ -36,7 +36,7 @@ export const depth = cards => {
       // where it wants to be. Read first, write after
       if (still.matches) { rest(o); continue; }
       if (mouse.matches) {
-        if (o.at && !o.c.matches('.exp,.out')) { const r = o.c.getBoundingClientRect(), k = v => Math.max(-1, Math.min(1, v * 2 - 1)); o.tx = k((o.at[0] - r.left) / r.width); o.ty = k((o.at[1] - r.top) / r.height); } else o.tx = o.ty = 0;
+        if (o.at && !o.c.matches('.out')) { const r = o.c.getBoundingClientRect(), k = v => Math.max(-1, Math.min(1, v * 2 - 1)); o.tx = k((o.at[0] - r.left) / r.width); o.ty = k((o.at[1] - r.top) / r.height); } else o.tx = o.ty = 0;
         o.flat = false;
       } else { const r = o.c.getBoundingClientRect(); o.tx = 0; o.ty = Math.max(-1, Math.min(1, ((r.top + r.height / 2) / innerHeight - .5) * 2)); o.flat = true; }
     }

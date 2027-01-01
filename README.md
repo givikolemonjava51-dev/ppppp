@@ -81,6 +81,6 @@ Tokens are in `:root` at the top of `src/style.css`: corner sizes (`--b-r`, `--b
 
 ## From a training card to booking
 
-A card on the home page opens the training view (`tview()` in `src/build.mjs`, `src/training.js`): the same card, smaller, and the price calculator under it with that training already chosen. Its address can be shared: `/?training=pairs&what=pack&players=2&time=evening`, `/?training=group&what=month&group=group-4`.
+A card on the home page or on the first step of `/booking` opens the training view (`tview()` in `src/build.mjs`, `src/training.js`): the same card, smaller, and the price calculator under it with that training already chosen. Its address can be shared: `/?training=pairs&what=pack&players=2&time=evening`, `/?training=group&what=month&group=group-4`.
 
 There is one calculator. `calc()` draws it and `src/calc.js` runs it, on `/pricing` and in the view. All prices come from `deals`, never from the page. In the view the form has `data-t` (the training). It opens on the card's own number of players, and the visitor can pick any number from 1 to 4: 1 is individual, 2 is pairs, 3 and 4 are the group training, and the card at the top, the address, the booking page and the WhatsApp text follow. The monthly group is offered only for 4. The children's academy has its own two groups instead; the button goes to `/booking?program=…`, which opens on its last step with everything filled in. On `/pricing` the button opens WhatsApp as before.

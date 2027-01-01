@@ -6,7 +6,7 @@ import { roll, share } from './micro.js';
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const bk = $('.bk'); if (!bk) return;
   const X = JSON.parse(bk.dataset.bk), form = $('.bk-c'), sum = $('.bk-s'), bar = $('.bk-bar'), h1 = $('.bk-h h1'), lang = $('.lang'), langBase = lang.getAttribute('href'), phone = document.body.dataset.wa;
-  const TIME = { day: 'day', evening: 'eve' }, PLAYERS = { individual: '1', pairs: '2' }, ids = $$('.bc').map(c => c.dataset.p);
+  const TIME = { day: 'day', evening: 'eve' }, PLAYERS = { individual: '1', pairs: '2' }, ids = $$('.bk-1 .bc').map(c => c.dataset.p);
   const S = { program: null, what: 'single', when: 'day', fmt: 'month', kid: $('[name=kid]').value, days: [], step: 1, slot: null, flex: false };
   const has = (n, v) => $$(`[name=${n}]`, form).some(i => i.value === v), track = (n, d) => window.gtag?.('event', n, d);
 
@@ -50,7 +50,7 @@ import { roll, share } from './micro.js';
     { const h = X.heads[S.step][0], w = h.replace(/\.$/, '').split(' '), nb = document.createElement('span'), dt = document.createElement('i'); nb.className = 'nb'; dt.className = 'dt'; dt.setAttribute('aria-hidden', 'true'); nb.append(w.pop(), dt); h1.replaceChildren(w.join(' ') + ' ', nb); } $('.bk-h .lead').textContent = X.heads[S.step][1];
     $$('.bk-n button').forEach((b, i) => { b.disabled = i > 0 && !S.program; b.toggleAttribute('data-done', i + 1 < S.step); i + 1 === S.step ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'); });
     $('.bk-1').hidden = S.step !== 1; $('.bk-2').hidden = S.step === 1; $('.bk-q').hidden = S.step !== 1; form.hidden = S.step !== 2;
-    $$('.bc').forEach(c => c.classList.toggle('on', c.dataset.p === S.program));
+    $$('.bk-1 .bc').forEach(c => c.classList.toggle('on', c.dataset.p === S.program));
     if (!S.program) { bar.hidden = true; return; }
     const o = X.deals[key()], pic = card().dataset.ph, title = $('.bc-t', card()).textContent;
     // step 2: only what belongs to this training
@@ -102,22 +102,9 @@ import { roll, share } from './micro.js';
   const go = n => { if (n === S.step || (n > 1 && !S.program)) return; const back = n < S.step; move(() => { S.step = n; save(true); draw(); h1.focus({ preventScroll: true }); }, back); if (n > 1) check(); track('booking_step', { step: n, program: S.program }); };
 
   $$('[data-go]').forEach(b => { b.onclick = () => go(+b.dataset.go); });
-  $$('[data-pick]').forEach(a => { a.onclick = e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); S.program = a.dataset.pick; go(2); track('booking_program', { program: S.program }); }; });
   $$('.bc,.pk').forEach(watch); watchFrame($('.bk-p'));
 
-  // the cards: one open at a time. Opening is only looking, the button inside is what chooses
-  const panel = c => c.nextElementSibling, EASE = 480; let ride = 0;
-  $$('.bx').forEach(x => { x.inert = true; });
-  const set = (c, on) => { const x = panel(c); c.classList.toggle('exp', on); x.classList.toggle('open', on); x.inert = !on; $('.bc-t', c).setAttribute('aria-expanded', on); shape(c); };
-  // while one closes above and another opens, the header you pressed stays where your finger is; it only glides up if the details would open off screen
-  const hold = (c, on) => {
-    cancelAnimationFrame(ride); const from = c.getBoundingClientRect().top, t0 = performance.now(), calm = still.matches; let to = from;
-    if (on) { const h = c.offsetHeight, room = innerHeight - (from + h); if (room < 280) to = Math.max(76, Math.min(from, innerHeight - h - 280)); } if (from < 76) to = 76;
-    const step = now => { const k = calm ? 1 : Math.min(1, (now - t0) / EASE), e = 1 - (1 - k) ** 3, d = c.getBoundingClientRect().top - (from + (to - from) * e); if (Math.abs(d) > .5) scrollBy({ top: d, behavior: 'instant' }); if (k < 1) ride = requestAnimationFrame(step); };
-    ride = requestAnimationFrame(step);
-  };
-  for (const e of ['wheel', 'touchmove']) addEventListener(e, () => cancelAnimationFrame(ride), { passive: true });
-  $$('.bc').forEach(c => { c.onclick = () => { const on = !c.classList.contains('exp'); hold(c, on); $$('.bc.exp').forEach(o => o !== c && set(o, false)); set(c, on); if (on) track('booking_details', { program: c.dataset.p }); }; });
+  // the cards themselves open the price calculator: src/training.js, as on the home page
 
   // the address already holds the whole choice, so sharing it is sharing the choice
   $('.bk-sh').onclick = e => { share(e.currentTarget, location.href, document.title); track('booking_share', { choice: key() }); };
@@ -130,9 +117,12 @@ import { roll, share } from './micro.js';
     track('booking_whatsapp', { choice: key() }); if (!slot() || Date.now() - sure < 2e4) return;
     e.preventDefault(); if (a.getAttribute('aria-busy') === 'true') return; a.setAttribute('aria-busy', 'true'); const ok = await check(true); a.removeAttribute('aria-busy'); if (!ok) return; sure = Date.now(); location.href = a.href;
   }));
-  addEventListener('popstate', () => { const was = S.step; const f = () => { if (location.search) read(location.search); else S.step = 1; lang.href = langBase + location.search; draw(); if (S.step > 1) check(); }; move(f, true); });
+  // while the calculator is open the address is its own (?training=)
+  const calc = () => /[?&]training=/.test(location.search); let over = calc();
+  addEventListener('tv:open', () => { over = true; });
+  addEventListener('popstate', () => { const mine = over; over = calc(); if (over || mine && S.step === 1 && /^$|[?&]step=1\b/.test(location.search)) return; const f = () => { if (location.search) read(location.search); else S.step = 1; lang.href = langBase + location.search; draw(); if (S.step > 1) check(); }; move(f, true); });
 
-  if (location.search && /[?&](program|what|players)=/.test(location.search)) { read(location.search); if (S.program) save(); }
+  if (!over && location.search && /[?&](program|what|players)=/.test(location.search)) { read(location.search); if (S.program) save(); }
   // a plain link to booking starts with nothing chosen
   draw(); delete bk.dataset.wait; if (S.step > 1) check();
 })();
