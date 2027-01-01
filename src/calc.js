@@ -26,6 +26,15 @@ export const calculator = (cfg, strip, changed = () => {}) => {
   const way = v => { if (v === 'join') { set('who', '4'); set('what', 'month'); } else if (val('what') === 'month') set('what', own); };
   // a card opens on its own number of players, the group card on the monthly group
   const start = id => { cfg.dataset.t = id; if (id === 'kids') return; set('who', PLAYERS[id]); if (id === 'group') set('what', 'month'); fit(); };
+  // the two offers for the same people and the same hours, and what the package saves against single lessons
+  const pc = $('.c-pc'), sv = $('.c-sv'); let was = null;
+  const offers = () => {
+    const at = k => O[`${k}-${players()}-${val('when')}`], one = at('single'), pack = at('pack'), v = pack.save;
+    for (const [k, o] of [['single', one], ['pack', pack]]) { const p = $(`[data-k=${k}]`), u = p.nextElementSibling, c = k === 'pack' ? o.cells.at(-1) : o.players > 1 && o.cells[0]; roll($('b', p), o.n + ' ₾'); u.hidden = !c; if (c) { roll($('b', u), c[1]); const w = u.lastElementChild; w.textContent = o.players > 1 ? w.dataset.more : w.dataset.one; } }
+    pc.hidden = !v; if (v) { const t = `−${v[5]}%`; if (was !== t) { pc.textContent = t; if (was !== null) { pc.classList.remove('pop'); void pc.offsetWidth; pc.classList.add('pop'); } was = t; } }
+    const on = !!v && val('what') === 'pack'; sv.classList.toggle('on', on); sv.inert = !on;
+    if (v) { const [all, each] = $$('b', sv); roll(all, v[1]); each.parentNode.hidden = !v[3]; roll(each, v[3] || ''); each.nextElementSibling.textContent = v[4]; }
+  };
   const run = () => {
     fit();
     const o = O[key()], g = group();
@@ -34,8 +43,7 @@ export const calculator = (cfg, strip, changed = () => {}) => {
     $('.c-line').textContent = o.line; roll($('.c-n strong'), o.n); $('.c-tag').textContent = o.tag; cfg.dataset.what = g ? 'month' : val('what');
     $('.c-ch').replaceChildren(...o.chips.map(([ic, x]) => { const c = document.createElement('span'), w = document.createElement('span'); w.textContent = x; c.append($(`[data-i="${ic}"] .i`).cloneNode(true), w); return c; }));
     $$('.c-rows>div').forEach((d, i) => { const c = o.cells[i]; d.hidden = !c; if (c) { d.firstChild.textContent = c[0]; roll(d.lastChild, c[1]); } });
-    const sv = $('.c-save'), [h, all, each] = sv.children, v = o.save; sv.hidden = !v;
-    if (v) { h.textContent = v[0]; all.firstChild.textContent = v[1]; all.lastChild.textContent = v[2]; each.hidden = !v[3]; each.firstChild.textContent = v[3]; each.lastChild.textContent = v[4]; }
+    offers();
     $('b', strip).textContent = o.n + ' ₾'; $('span', strip).textContent = o.tag;
     // the price page writes on WhatsApp; the training view goes on to the booking page with everything already chosen
     act.href = $('.btn', strip).href = T() ? `${cfg.dataset.book}?program=${T()}&${write()}` : o.wa;

@@ -85,6 +85,8 @@ A card on the home page or on the first step of `/booking` opens the training vi
 
 There is one calculator. `calc()` draws it and `src/calc.js` runs it, on `/pricing` and in the view. All prices come from `deals`, never from the page. In the view the form has `data-t` (the training). It opens on the card's own number of players, and the visitor can pick any number from 1 to 4: 1 is individual, 2 is pairs, 3 and 4 are the group training, and the card at the top, the address, the booking page and the WhatsApp text follow. The group training asks how people come (`ways()`): "join" is the monthly group of 4, "own" opens the single lesson and the package for 3 or 4. It is the same `what=month` seen from the other side, so the address did not change. The children's academy has its own two groups instead; the button goes to `/booking?program=…`, which opens on its last step with everything filled in. On `/pricing` the button opens WhatsApp as before.
 
+The single lesson and the 8-lesson package show their own prices before they are chosen (`whats()` and `offers()`). The saving is `single × pack_lessons − pack` and the percent is that over the single price, both worked out in `deals`; if the package saves nothing, the badge and the strip are not shown. Monthly groups and the academy have no such comparison.
+
 The bar with the price (`.c-bar`, `src/calc.js`) shows while the main booking button is off screen and leaves once all of it is visible. It returns only when half of the button is gone, so it does not flicker.
 
 Sharing is `src/share.js`: the phone's own share sheet, or a box with "copy the link" and WhatsApp. The message is made from the price entry on screen and the link is the calculator's address on the home page of the same language.
