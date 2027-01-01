@@ -74,9 +74,9 @@ import { wants } from './find.js';
     // the summary
     const sl = slot(), pk = S.what === 'pack', days = sl ? [`${pk ? X.first + ': ' : ''}${say(sl.date, sl.at)}`] : show.days ? S.days.map(d => X.days[d - 1]) : [];
     if (sl && S.step === 3) $('.bk-h .lead').textContent = X.free;
-    $('.bk-l', sum).replaceChildren(...o.facts.map(x => el('li', x)), ...(days.length ? [el('li', days.join(', '))] : []));
+    $('.bk-l', sum).replaceChildren(...[...o.facts, ...(days.length ? [[X.wish[sl ? 0 : 1], days.join(', '), 1]] : [])].map(([k, v, w]) => { const d = el('div', '', w ? 'w' : ''); d.append(el('dt', k), el('dd', v)); return d; }));
     $('.bk-tt>span', sum).textContent = o.total; roll($('.bk-tt b', sum), o.n + ' ₾');
-    $('dl', sum).replaceChildren(...o.money.map(([a, b, s]) => { const d = el('div', '', s ? 'sv' : ''); d.append(el('dt', a), el('dd', b)); return d; }));
+    $('.bk-m dl', sum).replaceChildren(...o.money.map(([a, b, s]) => { const d = el('div', '', s ? 'sv' : ''); d.append(el('dt', a), el('dd', b)); return d; }));
     const href = `https://wa.me/${phone}?text=${encodeURIComponent(sl ? o.msg.replace(/🕐.*\n/, '').replace('{d}', (pk ? X.slot1 : X.slot).replace('{t}', say(sl.date, sl.at)) + '\n').replace(/[^\n]+$/, X.ask + (pk ? ' ' + X.rest : '')) : o.msg.replace('{d}', days.length ? X.dayLine + days.join(', ') + '\n' : ''))}`;
     $$('.bk-w').forEach(a => { a.href = href; a.hidden = S.step !== 3; });
     $$('.btn[data-go="3"]').forEach(b => { b.hidden = S.step !== 2; });

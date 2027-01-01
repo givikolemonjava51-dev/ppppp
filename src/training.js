@@ -13,13 +13,14 @@ export const trainings = track => {
   KEYS.forEach(k => rest.delete(k));
   const plain = location.pathname + (rest.size ? '?' + rest : '');
   // the line under the name follows the choice. A group of your own and the group one joins must never look the same
-  const calc = calculator(cfg, strip, o => { const who = o.chips.find(c => /^p\d|^kid/.test(c[0]))?.[1], id = cfg.dataset.t, m = $('.bc-m span', head(id)); if (who && m) m.textContent = id === 'kids' ? L('ჯგუფში ', '') + who + L('', ' in a group') : id !== 'group' ? who : calc.joins() ? L('თვიური, ', 'Monthly, ') + who : L('საკუთარი, ', 'Your own, ') + who; });
-  const hand = handOn(tv, () => ({ o: calc.deal(), title: $('h2', head(cur)).textContent + (cur !== 'group' ? '' : calc.joins() ? L(', თვიური ჯგუფი', ', monthly group') : L(', საკუთარი ჯგუფი', ', your own group')), url: `${location.origin}${tv.dataset.home}?${query()}`, id: cur, track }));
-  let y0 = history.state?.y ?? null, held = null, cur = null, leaving = false, next = null, on = 0, src = null; // the way back in history takes a moment: a card pressed meanwhile waits for it
+  const GM = L('ჯგუფური აბონემენტი', 'Monthly group');
+  const calc = calculator(cfg, strip, o => { const t3 = $('h2', head('group')); t3.dataset.t ??= t3.textContent; t3.textContent = cfg.dataset.t === 'group' && calc.joins() ? GM : t3.dataset.t; tv.classList.toggle('gm', calc.joins()); const who = o.chips.find(c => /^p\d|^kid/.test(c[0]))?.[1], id = cfg.dataset.t, m = $('.bc-m span', head(id)); if (who && m) m.textContent = id === 'kids' ? L('ჯგუფში ', '') + who + L('', ' in a group') : id !== 'group' ? who : calc.joins() ? L('თვიური, ', 'Monthly, ') + who : L('საკუთარი, ', 'Your own, ') + who; });
+  const hand = handOn(tv, () => ({ o: calc.deal(), title: $('h2', head(cur)).textContent + (cur !== 'group' ? '' : calc.joins() ? '' : L(', საკუთარი ჯგუფი', ', your own group')), url: `${location.origin}${tv.dataset.home}?${query()}`, id: cur, track }));
+  let was = false, y0 = history.state?.y ?? null, held = null, cur = null, leaving = false, next = null, on = 0, src = null; // the way back in history takes a moment: a card pressed meanwhile waits for it
   const query = () => `training=${cfg.dataset.t}&${calc.write()}`, link = q => { if (q && !held) held = lang.map(a => a.getAttribute('href')); lang.forEach((a, i) => { a.href = q ? `${base}?${q}` : held?.[i] || base; }); if (!q) held = null; };
   const address = () => { const q = query(); link(q); history.replaceState(history.state, '', `${location.pathname}?${q}${rest.size ? '&' + rest : ''}`); };
   // the four original cards lie on one another and only the one that fits is seen; style.css moves from one to the next
-  const fill = id => { cfg.dataset.t = id; heads.forEach(c => { c.hidden = c.dataset.c !== id; }); calc.run(); hand.name(id); };
+  const fill = id => { cfg.dataset.t = id; heads.forEach(c => { c.hidden = c.dataset.c !== id; }); calc.run(); was = calc.joins(); hand.name(id); };
   const name = (e, v) => { const x = e && $('.bc-s', e); if (x) x.style.viewTransitionName = v ? 'k-box' : ''; };
   // closing leaves the page exactly where it was. The browser puts its own remembered place after popstate, so this looks once more a frame later
   const back = () => { if (y0 === null) return; const y = y0, go = () => scrollTo({ top: y, behavior: 'instant' }); go(); requestAnimationFrame(go); };
@@ -65,8 +66,9 @@ export const trainings = track => {
   $('.tv-x', tv).onclick = bye;
   // the other language takes the place of this one, so Back still leads out of the finder
   $('.tv-en', tv).onclick = e => { if (e.metaKey || e.ctrlKey || e.shiftKey || history.state?.k) return; e.preventDefault(); location.replace(e.currentTarget.href); };
+  const turn = () => { const j = calc.joins(); if (j === was) return; was = j; const up = () => tv.scrollTo({ top: 0, behavior: 'instant' }); tv.style.overflowAnchor = 'none'; up(); requestAnimationFrame(() => { up(); requestAnimationFrame(() => { tv.style.overflowAnchor = ''; }); }); $(j ? '.c-gm' : '[name=who]:checked', cfg)?.focus({ preventScroll: true }); };
   cfg.onchange = e => {
-    const id = calc.training(); if (id !== cur) { cur = id; fill(id); } else calc.run();
+    const id = calc.training(); if (id !== cur) { cur = id; fill(id); } else calc.run(); turn();
     address(); try { sessionStorage.setItem('cfg', calc.write()); } catch {} track('price_pick', { [e.target.name]: e.target.value }); };
   addEventListener('popstate', () => { leaving = false; y0 = history.state?.y ?? y0; const q = location.search, id = ids.includes(new URLSearchParams(q).get('training')) ? load(q) : null; if (id && id === cur) fill(id); set(id); if (id) address(); if (next) { const n = next; next = null; show(...n); } });
   const q = location.search; if (booking ? wants(q) : ids.includes(new URLSearchParams(q).get('training'))) { set(load(q), false); address(); }

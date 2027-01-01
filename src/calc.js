@@ -7,7 +7,7 @@ const TIME = { day: 'day', evening: 'eve' }, PLAYERS = { individual: '1', pairs:
 export const calculator = (cfg, strip, changed = () => {}) => {
   const $ = (s, r = cfg) => r.querySelector(s), $$ = (s, r = cfg) => [...r.querySelectorAll(s)];
   const O = JSON.parse(cfg.dataset.cfg), val = n => $(`[name=${n}]:checked`)?.value, T = () => cfg.dataset.t;
-  const joins = () => val('who') === 'join', group = () => T() === 'kids' ? val('month') : T() ? joins() ? cfg.dataset.m : '' : val('what') === 'month' ? val('month') : '';
+  const joins = () => val('who') === 'join' && val('aud') !== 'kids', group = () => T() === 'kids' ? val('month') : T() ? joins() ? cfg.dataset.m : '' : val('what') === 'month' ? val('month') : '';
   const players = () => joins() ? '4' : val('who'), training = () => val('aud') === 'kids' ? 'kids' : ({ 1: 'individual', 2: 'pairs' })[val('who')] || 'group';
   const key = () => group() ? 'month-' + group() : `${val('what')}-${players()}-${val('when')}`;
   // one booking button at a time. The bar with the price stays while the main button is off screen and leaves once all of it is visible.
@@ -40,15 +40,18 @@ export const calculator = (cfg, strip, changed = () => {}) => {
   };
   // back to the first answers: the form reports it like any other change
   const rs = $('.c-rs'); rs.onclick = () => { plain(); set('aud', 'adult'); set('who', '1'); cfg.dispatchEvent(new Event('change')); $('input', $('.cfg-c')).focus({ preventScroll: true }); };
+  // the monthly group under the 1-4 choice: its button opens and closes it. Once it is chosen the whole view is about the group, and .gm-b leads back to the 1-4 choice
+  const jo = $('.c-jo'), jb = $('.jo-h'); let whoWas = null; const unfold = on => { jo.classList.toggle('open', on); jb.setAttribute('aria-expanded', on); $('.jo-x').inert = !on; }; if (jo) { jb.onclick = () => unfold(!jo.classList.contains('open')); $('.gm-b').onclick = () => { set('who', '1'); cfg.dispatchEvent(new Event('change')); }; }
   const run = () => {
     const o = O[key()], g = group();
-    $$('[data-for]').forEach(f => { const on = T() ? f.dataset.for.split(' ').includes(T()) && !(g && f.dataset.one) : f.dataset.for.split(' ').includes(val('what')); f.classList.toggle('off', !on); f.inert = !on; });
+    $$('[data-for]').forEach(f => { const on = T() ? f.dataset.for.split(' ').includes(T()) && !(g && f.dataset.one) && !(joins() ? f.dataset.solo : f.dataset.join) : f.dataset.for.split(' ').includes(val('what')); f.classList.toggle('off', !on); f.inert = !on; });
     $('.c-any').classList.toggle('off', !o.any);
     $('.c-line').textContent = o.line; roll($('.c-n strong'), o.n); $('.c-tag').textContent = o.tag; cfg.dataset.what = g ? 'month' : val('what');
     $('.c-ch').replaceChildren(...o.chips.map(([ic, x]) => { const c = document.createElement('span'), w = document.createElement('span'); w.textContent = x; c.append($(`[data-i="${ic}"] .i`).cloneNode(true), w); return c; }));
     $$('.c-rows>div').forEach((d, i) => { const c = o.cells[i]; d.hidden = !c; if (c) { d.firstChild.textContent = c[0]; roll(d.lastChild, c[1]); } });
+    cfg.classList.toggle('gm', joins()); if (jo && whoWas !== val('who')) { whoWas = val('who'); unfold(false); }
     offers(); rs.hidden = write() === 'what=single&players=1&time=day';
-    $('b', strip).textContent = o.n + ' ₾'; $('span', strip).textContent = o.tag;
+    roll($('b', strip), o.n + ' ₾'); $('p>span', strip).textContent = o.tag;
     // the price page writes on WhatsApp; the training view goes on to the booking page with everything already chosen
     act.href = $('.btn', strip).href = T() ? `${cfg.dataset.book}?program=${T()}&${write()}` : o.wa;
     $$('.c-court circle').forEach((c, i) => c.classList.toggle('on', [0, 2, 3, 1].indexOf(i) < o.players));
