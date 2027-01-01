@@ -8,7 +8,7 @@ export const calculator = (cfg, strip, changed = () => {}) => {
   const $ = (s, r = cfg) => r.querySelector(s), $$ = (s, r = cfg) => [...r.querySelectorAll(s)];
   const O = JSON.parse(cfg.dataset.cfg), val = n => $(`[name=${n}]:checked`)?.value, T = () => cfg.dataset.t;
   const joins = () => val('who') === 'join' && val('aud') !== 'kids', group = () => T() === 'kids' ? val('month') : T() ? joins() ? cfg.dataset.m : '' : val('what') === 'month' ? val('month') : '';
-  const players = () => joins() ? '4' : val('who'), training = () => val('aud') === 'kids' ? 'kids' : ({ 1: 'individual', 2: 'pairs' })[val('who')] || 'group';
+  const players = () => val('who') === 'join' ? '4' : val('who'), training = () => val('aud') === 'kids' ? 'kids' : ({ 1: 'individual', 2: 'pairs' })[val('who')] || 'group';
   const key = () => group() ? 'month-' + group() : `${val('what')}-${players()}-${val('when')}`;
   // one booking button at a time. The bar with the price stays while the main button is off screen and leaves once all of it is visible.
   // It comes back only when more than half of the button is gone, so it cannot flicker on the edge. On the price page it also needs the choices on screen
