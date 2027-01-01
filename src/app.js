@@ -35,7 +35,7 @@ if (sb) {
 
 // reveal
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); if (e.target.hasAttribute('data-split')) lines(e.target); e.target.classList.add('in'); } }), { rootMargin: '0px 0px -4% 0px' });
-$$('[data-reveal],[data-mask],[data-split],.in4-m,.loc').forEach(el => io.observe(el));
+$$('[data-reveal],[data-mask],[data-split],.in4-m,.loc,.jr ol').forEach(el => io.observe(el));
 
 // questions: one answer open at a time, the open one can close too
 $$('.fqs').forEach(box => {
