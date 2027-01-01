@@ -20,7 +20,7 @@ export const trainings = track => {
   const query = () => `training=${cfg.dataset.t}&${calc.write()}`, link = q => { if (q && !held) held = lang.map(a => a.getAttribute('href')); lang.forEach((a, i) => { a.href = q ? `${base}?${q}` : held?.[i] || base; }); if (!q) held = null; };
   const address = () => { const q = query(); link(q); history.replaceState(history.state, '', `${location.pathname}?${q}${rest.size ? '&' + rest : ''}`); };
   // the four original cards lie on one another and only the one that fits is seen; style.css moves from one to the next
-  const fill = id => { cfg.dataset.t = id; heads.forEach(c => { c.hidden = c.dataset.c !== id; }); calc.run(); was = calc.joins(); hand.name(id); };
+  const fill = id => { cfg.dataset.t = id; heads.forEach(c => { c.hidden = c.dataset.c !== id; }); calc.run(); hand.name(id); };
   const name = (e, v) => { const x = e && $('.bc-s', e); if (x) x.style.viewTransitionName = v ? 'k-box' : ''; };
   // closing leaves the page exactly where it was. The browser puts its own remembered place after popstate, so this looks once more a frame later
   const back = () => { if (y0 === null) return; const y = y0, go = () => scrollTo({ top: y, behavior: 'instant' }); go(); requestAnimationFrame(go); };
@@ -28,7 +28,7 @@ export const trainings = track => {
     if (id === cur) return;
     const from = cur, t = ++on; cur = id;
     const act = () => {
-      if (id) { fill(id); if (!tv.open) { root.style.setProperty('--sw', innerWidth - root.clientWidth + 'px'); tv.showModal(); } tv.scrollTop = 0; tv.focus({ preventScroll: true }); }
+      if (id) { fill(id); was = calc.joins(); if (!tv.open) { root.style.setProperty('--sw', innerWidth - root.clientWidth + 'px'); tv.showModal(); } tv.scrollTop = 0; tv.focus({ preventScroll: true }); }
       else { tv.close(); link(''); (src?.isConnected ? src : card && $('.bc-t', card) || $('.bk h1'))?.focus({ preventScroll: true }); back(); }
     };
     // from the big card the panel travels into the view and back; from a plain button the view just slides in
