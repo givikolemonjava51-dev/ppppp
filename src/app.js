@@ -30,7 +30,7 @@ const sb = $('.sb');
 if (sb) {
   const first = $('.h-c .cta'), near = new Set(), flat = matchMedia('(max-width:860px)'), root = document.documentElement; let past = false;
   const set = () => { const on = flat.matches && past && !near.size; sb.inert = !on; root.classList.toggle('sb-on', on); };
-  const seen = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? near.add(e.target) : near.delete(e.target)); set(); }); $$('.final,.s6-e,.post-b aside,.jf,.site-footer,#play').forEach(e => seen.observe(e));
+  const seen = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? near.add(e.target) : near.delete(e.target)); set(); }); $$('.final,.s6-e,.post-b aside,.jf,.am-n,.site-footer,#play,.k1,.ch-t,.pn .btn').forEach(e => seen.observe(e));
   if (first) new IntersectionObserver(es => { const e = es.at(-1); past = !e.isIntersecting && e.boundingClientRect.bottom < 80; set(); }, { rootMargin: '-56px 0px 0px 0px' }).observe(first);
   else { const look = () => { const p = scrollY > 160; if (p !== past) { past = p; set(); } }; addEventListener('scroll', look, { passive: true }); look(); }
   flat.addEventListener('change', set);
@@ -94,8 +94,10 @@ $$('.ph img[loading=lazy],.cv-i img,.loc-v img').forEach(i => { if (i.complete) 
 document.addEventListener('click', e => { const a = e.target.closest('a[href^="https://wa.me"]'); if (a) track('whatsapp_click', { page: location.pathname }); });
 
 // header: out of the way going down, back as soon as you go up
-const bar = $('.nav'); let y0 = scrollY;
-addEventListener('scroll', () => { const y = scrollY; bar.classList.toggle('top', y < 40); if (Math.abs(y - y0) > 6) { document.documentElement.classList.toggle('down', y > y0); bar.classList.toggle('away', y > y0 && y > 300 && !nav.classList.contains('open') && !bar.contains(document.activeElement?.matches(':focus-visible') ? document.activeElement : null)); y0 = y; } }, { passive: true });
+// It turns only after a clear move (24 px down, 10 px up), so a resting thumb cannot make it flicker
+const bar = $('.nav'); let y0 = scrollY, down = false;
+addEventListener('scroll', () => { const y = scrollY; bar.classList.toggle('top', y < 40); if (down ? y > y0 : y < y0) { y0 = y; } else if (down ? y0 - y > 10 || y < 40 : y - y0 > 24) { down = !down; y0 = y; document.documentElement.classList.toggle('down', down); }
+  bar.classList.toggle('away', down && y > 300 && !nav.classList.contains('open') && !bar.contains(document.activeElement?.matches(':focus-visible') ? document.activeElement : null)); }, { passive: true });
 bar.classList.toggle('top', scrollY < 40); bar.addEventListener('focusin', () => bar.classList.remove('away'));
 
 // buttons that change what the court shows (they swap the text on their own if the 3D court is off)

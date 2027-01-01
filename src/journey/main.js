@@ -17,7 +17,7 @@ export function start({ fail }) {
   const onPick = e => stage.select(e.detail.kind, e.detail.v), onMove = e => { if (!seen) return; stage.pointer(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1); stage.wake(); };
   document.addEventListener('court:pick', onPick); if (!phone) addEventListener('pointermove', onMove, { passive: true });
   const grab = box.querySelector('.grab'); let x0 = null, y0 = 0;
-  grab.onpointerdown = e => { x0 = e.clientX; y0 = e.clientY; grab.setPointerCapture(e.pointerId); };
+  grab.onpointerdown = e => { grab.classList.add('used'); x0 = e.clientX; y0 = e.clientY; grab.setPointerCapture(e.pointerId); };
   grab.onpointermove = e => { if (x0 === null) return; stage.drag(e.clientX - x0, e.pointerType === 'touch' ? 0 : e.clientY - y0, true); x0 = e.clientX; y0 = e.clientY; };
   grab.onpointerup = grab.onpointercancel = () => { x0 = null; stage.drag(0, 0, false); };
   box.querySelectorAll('.improve [aria-pressed=true],.compete [aria-pressed=true]').forEach(b => stage.select(b.dataset.kind, b.dataset.v));

@@ -328,12 +328,6 @@ collections:
     - name: title_en
       label: სათაური (English)
       widget: string
-    - name: text_ka
-      label: ტექსტი (ქართული)
-      widget: string
-    - name: text_en
-      label: ტექსტი (English)
-      widget: string
     - name: meta_ka
       label: პატარა ინფორმაცია (ქართული)
       widget: string

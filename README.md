@@ -96,3 +96,27 @@ The bar with the price (`.c-bar`, `src/calc.js`) shows while the main booking bu
 Sharing is `src/share.js`: the phone's own share sheet, or a box with "copy the link" and WhatsApp. The message is made from the price entry on screen and the link is the calculator's address on the home page of the same language.
 
 Never put a class on `<html>` that is also a component: `html.sb` once matched the phone bar `.sb{display:none}` and the whole page went blank on computers with a permanent scrollbar. Headless browsers hide scrollbars, so test with `ignoreDefaultArgs: ['--hide-scrollbars']`.
+
+## Prices, links and what is remembered
+
+- `findUrl(key)` in `src/build.mjs` turns a price key (`pack-2-day`, `month-group-4`) into a link to the finder. Use it, or `bookUrl`, for every price on the site, so the people, the package and the hours always arrive with the link.
+- The order of the questions is fixed: who, how many, day or evening, then the packages with their prices, because the prices depend on the first answers. On `/pricing` the two questions above the packages rest while a monthly group is chosen; pressing one of them goes back to private training.
+- With the monthly group chosen the finder shows `groupView()` instead of the questions. It opens only from links that name the group.
+- The last private choice is kept for the visit in `sessionStorage` (`keepChoice`, `kept` in `src/find.js`). An address always wins. A monthly group or the academy is never brought back from memory. Nothing personal is stored.
+
+## Sections that wait for real content
+
+- Player stories: `stories()` shows nothing while `content/testimonials.json` is empty. To look at it locally: `STORIES=/path/test.json npm run build`. Never commit made-up stories.
+- "My way" on the About page: `timeline` in `content/about.json`, hidden while empty.
+
+## Trainings, prices, community, contact
+
+- `/coaching`: five panels (`SHOW`), each with its prices as links.
+- `/pricing`: calculator first, then the packages, then the full list (`.all`). The list is closed on phones and shows cards instead of a table.
+- `/community`: six cards (`.am`, `content/activities.json`). A card and its interest in the form are one choice (`src/app.js`).
+- `/contact`: WhatsApp, phone, Instagram, place, then the same two training cards as at home.
+
+## Header, bar and timing
+
+- The header turns only after a clear move (24 px down, 10 px up). When it gets lower, a margin gives the height back, so the page under it does not move. Keep the two in step.
+- Timings are the variables `--press --hov --sel --acc --rev` and `--ease` at the top of `src/style.css`. No bouncing curves.
