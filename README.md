@@ -71,3 +71,9 @@ Fourth tab of the Padel Lab. Words and points: `content/challenge.json`. Where p
 - Class `cut` (and `cut-l`) is the brand box in plain CSS: soft corners, one cut corner, a fine edge. Colours by `--fill` and `--edge`, size by `--cut`.
 - Motion tokens: `--press --hov --sel --acc --rev`.
 - `faq()` and `.fqs` in `src/app.js`: one answer open at a time, arrow keys move between questions, without scripts all answers are open.
+
+## From a training card to booking
+
+A card on the home page opens the training view (`tview()` in `src/build.mjs`, `src/training.js`): the same card, smaller, and the price calculator under it with that training already chosen. Its address can be shared: `/?training=pairs&what=pack&players=2&time=evening`, `/?training=group&what=month&group=group-4`.
+
+There is one calculator. `calc()` draws it and `src/calc.js` runs it, on `/pricing` and in the view. All prices come from `deals`, never from the page. In the view the form has `data-t` (the training), which fixes the number of players and hides what does not apply; the button goes to `/booking?program=…`, which opens on its last step with everything filled in. On `/pricing` the button opens WhatsApp as before.

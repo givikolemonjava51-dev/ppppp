@@ -1,6 +1,8 @@
 import { enterFrame, watch, watchFrame } from './cards.js';
 import { depth } from './depth.js';
-import { lines, roll, saved, saves, share } from './micro.js';
+import { calculator } from './calc.js';
+import { trainings } from './training.js';
+import { lines, saved, saves, share } from './micro.js';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const track = (name, data) => window.gtag && gtag('event', name, data);
 const wa = text => `https://wa.me/${document.body.dataset.wa}?text=${encodeURIComponent(text)}`;
@@ -108,28 +110,10 @@ $$('[role=tablist]').forEach(list => {
   pickTab(bs[0]);
 });
 // price configurator: three choices, one price, one button
-const cfg = $('.cfg');
+const cfg = $('.cfg:not(.cfg-t)');
 if (cfg) {
-  const O = JSON.parse(cfg.dataset.cfg), val = n => $(`[name=${n}]:checked`, cfg).value, strip = $('.c-bar');
-  // phones: while the choices are on screen and the result is below them, a slim strip keeps the price and the button in reach
-  const seen = new Map(), look = new IntersectionObserver(es => { es.forEach(e => seen.set(e.target, e.isIntersecting)); strip.hidden = !(seen.get($('.cfg-c', cfg)) && !seen.get($('.cfg-r .btn', cfg))); }); look.observe($('.cfg-c', cfg)); look.observe($('.cfg-r .btn', cfg));
-  const run = () => {
-    const what = val('what'), k = what === 'month' ? 'month-' + val('month') : `${what}-${val('who')}-${val('when')}`, o = O[k];
-    $$('[data-for]', cfg).forEach(f => { const on = f.dataset.for.split(' ').includes(what); f.classList.toggle('off', !on); f.inert = !on; });
-    $('.c-any', cfg).classList.toggle('off', !o.any);
-    $('.c-line', cfg).textContent = o.line; roll($('.c-n strong', cfg), o.n); $('.c-tag', cfg).textContent = o.tag; cfg.dataset.what = what; $('.cfg-r .btn', cfg).href = o.wa;
-    $('.c-ch', cfg).replaceChildren(...o.chips.map(([ic, x]) => { const c = document.createElement('span'), w = document.createElement('span'); w.textContent = x; c.append($(`[data-i="${ic}"] .i`, cfg).cloneNode(true), w); return c; }));
-    $$('.c-rows>div', cfg).forEach((d, i) => { const c = o.cells[i]; d.hidden = !c; if (c) { d.firstChild.textContent = c[0]; roll(d.lastChild, c[1]); } });
-    const sv = $('.c-save', cfg), [h, all, each] = sv.children, v = o.save; sv.hidden = !v;
-    if (v) { h.textContent = v[0]; all.firstChild.textContent = v[1]; all.lastChild.textContent = v[2]; each.hidden = !v[3]; each.firstChild.textContent = v[3]; each.lastChild.textContent = v[4]; }
-    $('b', strip).textContent = o.n + ' ₾'; $('span', strip).textContent = o.tag; $('.btn', strip).href = o.wa;
-    $$('.c-court circle', cfg).forEach((c, i) => c.classList.toggle('on', [0, 2, 3, 1].indexOf(i) < o.players));
-  };
   // the choice lives in the address, so a refresh, a shared link and the other language open the same price. It is also kept for this visit, for coming back from another page
-  const KEY = 'cfg', lang = $('.lang'), base = lang.getAttribute('href'), TIME = { day: 'day', evening: 'eve' };
-  const set = (n, v) => { const i = v && $(`[name=${n}][value="${CSS.escape(v)}"]`, cfg); if (i) i.checked = true; return !!i; };
-  const read = q => { const p = new URLSearchParams(q); set('what', p.get('what')); set('who', p.get('players')); set('when', TIME[p.get('time')]); set('month', p.get('group')); };
-  const write = () => new URLSearchParams(val('what') === 'month' ? { what: 'month', group: val('month') } : { what: val('what'), players: val('who'), time: val('when') === 'eve' ? 'evening' : 'day' }).toString();
+  const { run, read, write, set } = calculator(cfg, $('.c-bar')), KEY = 'cfg', lang = $('.lang'), base = lang.getAttribute('href');
   const keep = url => { const q = write(); lang.href = `${base}?${q}`; if (url) { try { sessionStorage.setItem(KEY, q); } catch {} const p = new URLSearchParams(location.search); ['what', 'players', 'time', 'group'].forEach(k => p.delete(k)); const rest = p.toString(); history.replaceState(history.state, '', `${location.pathname}?${q}${rest ? '&' + rest : ''}`); } };
   const byHash = () => { if (set('what', location.hash.slice(1))) { run(); keep(); requestAnimationFrame(() => scrollTo({ top: Math.max(0, scrollY + cfg.getBoundingClientRect().top - 96), behavior: 'instant' })); } };
   const inUrl = new URLSearchParams(location.search).has('what');
@@ -137,52 +121,12 @@ if (cfg) {
   cfg.onchange = e => { run(); keep(true); track('price_pick', { [e.target.name]: e.target.value }); }; run(); keep(inUrl); byHash(); addEventListener('hashchange', byHash);
   $$('.from .bc-t').forEach(a => a.addEventListener('click', e => { e.preventDefault(); history.replaceState(history.state, '', a.hash); byHash(); }));
 }
-// service cards: a card grows into a window with everything about that training, and shrinks back into the card.
-// Close button, Esc, a click outside, the phone's back button and a pull down on the picture all close it
 if (!$('.bk')) $$('.bc,.cfg .pk').forEach(watch);
 $$('[data-frame]').forEach(e => { watchFrame(e); enterFrame(e); });
 depth($$('.kk .bc,.bk-1 .bc'));
 // the footer has the same hollow corner, with the way back up in it. The WhatsApp button leaves the corner free
 const foot = $('.ft'); if (foot) { watch(foot); new IntersectionObserver(es => es.forEach(e => document.documentElement.classList.toggle('at-end', e.isIntersecting))).observe($('.bc-go', foot)); $('.bc-go', foot).onclick = e => { e.preventDefault(); scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); $('.brand').focus({ preventScroll: true }); }; }
-const kd = $$('.kd');
-if (kd.length && kd[0].showModal) {
-  const cardOf = id => $(`[data-k="${id}"]`), still = matchMedia('(prefers-reduced-motion:reduce)'), root = document.documentElement;
-  let cur = null, leaving = false, next = null; // the way back in history takes a moment: a card pressed meanwhile waits for it
-  const set = (id, move = true) => {
-    if (id === cur) return;
-    const from = cur; cur = id;
-    const d = document.getElementById(id || from), a = cardOf(d.id), act = () => {
-      if (from) { const w = document.getElementById(from); w.close(); w.style.translate = ''; cardOf(from).classList.remove('out'); $('.bc-t', cardOf(from)).focus({ preventScroll: true }); }
-      if (id) { root.classList.toggle('sb', innerWidth > root.clientWidth); d.showModal(); $('.kd-b', d).scrollTop = 0; a.classList.add('out'); }
-    };
-    const box = a.getBoundingClientRect(), seen = box.bottom > 0 && box.top < innerHeight && box.right > 0 && box.left < innerWidth;
-    if (!move || !document.startViewTransition || still.matches || !seen || (id && from)) return act();
-    // the same three pieces in both places: blue panel, person, title. The browser moves them from one to the other
-    const name = on => [['.bc-s', '.kd-a', 'k-box'], ['.who,.bc-ph img', '.kd-a img', 'k-man'], ['.bc-b', '.kd-a h2', 'k-ttl']].forEach(([x, y, n]) => { $(x, a).style.viewTransitionName = on === 'card' ? n : ''; $(y, d).style.viewTransitionName = on === 'win' ? n : ''; });
-    root.classList.add('vt-k'); root.classList.toggle('vt-out', !id); name(id ? 'card' : 'win');
-    const v = document.startViewTransition(() => { act(); name(id ? 'win' : 'card'); });
-    v.finished.finally(() => { if (cur !== id) return; name(); root.classList.remove('vt-k', 'vt-out'); });
-  };
-  const show = id => { if (leaving) { next = id; return; } history.pushState({ k: id }, ''); set(id); };
-  const bye = () => { if (history.state?.k === cur) { leaving = true; history.back(); } set(null); };
-  $$('[data-k]').forEach((a, i) => { a.onclick = e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.target.closest('.bc-go')) return; e.preventDefault(); show(a.dataset.k); track('service_open', { n: i + 1 }); }; });
-  // the pictures inside the windows load once the cards are near, so a window never opens empty
-  new IntersectionObserver((es, io) => { if (es.some(e => e.isIntersecting)) { io.disconnect(); $$('.kd-a img').forEach(o => { const i = new Image(); i.sizes = o.sizes; i.srcset = o.srcset; i.src = o.src; o.removeAttribute('loading'); }); } }, { rootMargin: '600px' }).observe($('.kk'));
-  kd.forEach(d => {
-    d.onclick = e => { if (e.target === d || e.target.closest('.kd-x')) bye(); };
-    d.addEventListener('cancel', e => { if (e.target !== d) return; e.preventDefault(); bye(); });
-    d.addEventListener('close', () => { if (cur === d.id) { cardOf(d.id).classList.remove('out'); cur = null; if (history.state?.k === d.id) { leaving = true; history.back(); } } });
-    // the chosen price goes to the footer and its button, and to the price page if they look there next
-    d.addEventListener('change', e => { const o = e.target.dataset; if (!o.wa) return; const f = $('.kd-f', d); $('b', f).textContent = o.n; $('span', f).textContent = o.t; $('.btn', f).href = o.wa; f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); try { sessionStorage.setItem('cfg', o.q); } catch {} track('price_pick', { window: o.q }); });
-    // phones: pull the window down by its picture to close
-    const grip = $('.kd-a', d); let y0 = null, dy = 0, t0 = 0;
-    grip.addEventListener('pointerdown', e => { if (innerWidth > 860 || e.pointerType === 'mouse') return; y0 = e.clientY; dy = 0; t0 = e.timeStamp; grip.setPointerCapture(e.pointerId); d.classList.add('drag'); });
-    grip.addEventListener('pointermove', e => { if (y0 === null) return; dy = Math.max(0, e.clientY - y0); d.style.translate = `0 ${dy}px`; });
-    const drop = e => { if (y0 === null) return; y0 = null; d.classList.remove('drag'); if (e.type === 'pointerup' && (dy > 120 || (dy > 30 && dy / (e.timeStamp - t0) > .6))) bye(); else d.style.translate = ''; };
-    grip.addEventListener('pointerup', drop); grip.addEventListener('pointercancel', drop);
-  });
-  addEventListener('popstate', () => { leaving = false; set(history.state?.k || null); if (next) { const id = next; next = null; show(id); } }); if (history.state?.k && document.getElementById(history.state.k)) set(history.state.k, false);
-}
+trainings(track);
 
 // films: the first press loads and plays, then the browser's own controls are there. One plays at a time, and it stops when it leaves the screen
 const films = $$('.film');

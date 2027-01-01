@@ -80,6 +80,7 @@ import { roll, share } from './micro.js';
     $$('.bk-w').forEach(a => { a.href = href; a.hidden = S.step !== 3; });
     $$('.btn[data-go="3"]').forEach(b => { b.hidden = S.step !== 2; });
     $('.bk-x', sum).hidden = $('.bk-o', sum).hidden = $('.bk-sh', sum).hidden = S.step !== 3;
+    $('.bk-dy').hidden = S.step !== 3 || days.length > 0;
     roll($('b', bar), o.n + ' ₾'); $('small', bar).textContent = monthly() ? X.monthFee : X.sum; $('p>span', bar).textContent = monthly() ? o.total : +o.players > 1 ? X.each.replace('{x}', o.money[0][1]) : o.pack;
     bar.hidden = S.step === 1 || (S.step === 3 && seen);
     if (change) for (const x of [$('.bk-m', sum), bar]) { x.classList.remove('go'); void x.offsetWidth; x.classList.add('go'); }
@@ -120,6 +121,8 @@ import { roll, share } from './micro.js';
 
   // the address already holds the whole choice, so sharing it is sharing the choice
   $('.bk-sh').onclick = e => { share(e.currentTarget, location.href, document.title); track('booking_share', { choice: key() }); };
+  // arriving with the package already chosen (from the calculator), the time is the only thing left to say, if they want to
+  $('.bk-dy').onclick = () => { go(2); if (!cal.live || monthly()) unfold(true); const to = cal.live && !monthly() ? $('.cal') : $('.bk-d'); setTimeout(() => to.scrollIntoView({ block: 'center', behavior: still.matches ? 'auto' : 'smooth' }), 450); };
   form.onchange = e => { const { name, value } = e.target; if (name === 'days') S.days = $$('[name=days]:checked', form).map(i => i.value); else S[name] = value; if (name === 'when' && S.slot && (S.slot.at >= X.evening ? 'eve' : 'day') !== value) S.slot = null; save(); if (name === 'fmt') check(); draw(name !== 'days'); track('price_pick', { [name]: value }); };
   $('.cal-o').onclick = () => { S.flex = true; S.slot = null; save(); draw(true); $('.bk-d input').focus({ preventScroll: true }); $('.bk-d').scrollIntoView({ block: 'nearest', behavior: still.matches ? 'auto' : 'smooth' }); };
   // the chosen hour is asked about once more right before WhatsApp opens
