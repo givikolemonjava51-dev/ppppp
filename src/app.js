@@ -35,7 +35,7 @@ if (sb) {
 
 // reveal
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); if (e.target.hasAttribute('data-split')) lines(e.target); e.target.classList.add('in'); } }), { rootMargin: '0px 0px -4% 0px' });
-$$('[data-reveal],[data-mask],[data-split],.in4-m').forEach(el => io.observe(el));
+$$('[data-reveal],[data-mask],[data-split],.in4-m,.loc').forEach(el => io.observe(el));
 
 // questions: one answer open at a time, the open one can close too
 $$('.fqs').forEach(box => {
@@ -317,3 +317,8 @@ if (photo && !calm && CSS.supports('animation-timeline:scroll()') && !navigator.
     await Promise.all([get(`/img/hero/${at}-mask.webp`), get(`/img/hero/${at}-plate.webp`), im.decode()]); photo.after(rim, near);
   } catch {}
 }), { once: true });
+// copy the address
+$$('[data-copy]').forEach(b => { const s = $('span', b), was = s.textContent; let t; b.onclick = async () => {
+  try { await navigator.clipboard.writeText(b.dataset.copy); } catch { const f = document.createElement('textarea'); f.value = b.dataset.copy; f.style.cssText = 'position:fixed;opacity:0'; document.body.append(f); f.select(); document.execCommand('copy'); f.remove(); b.focus(); }
+  b.classList.add('ok'); s.textContent = b.dataset.done; clearTimeout(t); t = setTimeout(() => { b.classList.remove('ok'); s.textContent = was; }, 2200);
+}; });
