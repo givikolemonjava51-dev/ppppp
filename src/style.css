@@ -765,7 +765,7 @@ main>.jr{padding-top:0}.jr ol{--n:clamp(76px,7.6vw,116px);list-style:none;displa
 @media(max-width:860px) and (prefers-reduced-motion:no-preference){.js .jr li::before{transform:scaleY(0)}.js .jr li::after{transform:scaleX(0)}}
 
 /* ---------- the training view: a home card opens into the calculator (src/training.js) ---------- */
-html:has(.tv[open]){overflow:hidden}html.sb:has(.tv[open]){scrollbar-gutter:stable}
+html:has(.tv[open]){overflow:hidden}html:has(.tv[open]) body{padding-right:var(--sw,0px)}
 .tv{border:0;padding:0;margin:0;width:100%;height:100dvh;max-width:none;max-height:none;background:var(--paper);color:var(--dark);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;outline:0}.tv::backdrop{background:var(--paper)}
 .tv-b{position:sticky;top:0;z-index:30;background:var(--paper);padding-top:env(safe-area-inset-top)}.tv-b>.wrap{display:flex;align-items:center;gap:6px;height:64px}.tv-b button,.tv-en{min-height:48px;border:0;background:none;color:var(--dark);font:600 var(--t-ui)/1.2 var(--sb);display:inline-flex;align-items:center;gap:9px;cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent}
 .tv-x{margin-left:-6px;padding:0 10px 0 6px}.tv-b .i{width:22px;height:22px;transition:transform var(--hov) var(--ease)}.tv-ch{margin-left:auto;padding:0 8px}.tv-ch span{border-bottom:1.5px solid var(--line);padding-bottom:2px;transition:border-color var(--hov)}.tv-ch .i{width:18px;height:18px;color:var(--blue)}.tv-ch[aria-expanded=true] .i{transform:rotate(180deg)}.tv-en{min-width:44px;justify-content:center;margin-right:-8px}.tv-b :is(button,a):focus-visible{outline:3px solid var(--blue);outline-offset:-3px;border-radius:14px}

@@ -97,7 +97,8 @@ import { roll, share } from './micro.js';
     document.documentElement.classList.add('vt-b'); document.documentElement.classList.toggle('vt-back', !!back);
     const near = () => { const r = card()?.getBoundingClientRect(); return r && r.bottom > 0 && r.top < innerHeight; }, to = n => n === 3 ? 0 : n;
     if (was < 3 && (was > 1 || near())) pair(was);
-    const v = document.startViewTransition(() => { act(); pair(was < 3 && S.step < 3 ? to(S.step) : 0); }); v.finished.finally(() => { pair(0); document.documentElement.classList.remove('vt-b', 'vt-back'); });
+    const clean = () => { pair(0); document.documentElement.classList.remove('vt-b', 'vt-back'); };
+    try { const v = document.startViewTransition(() => { act(); pair(was < 3 && S.step < 3 ? to(S.step) : 0); }); v.ready.catch(() => {}); v.finished.then(clean, clean); } catch { act(); clean(); }
   };
   const go = n => { if (n === S.step || (n > 1 && !S.program)) return; const back = n < S.step; move(() => { S.step = n; save(true); draw(); h1.focus({ preventScroll: true }); }, back); if (n > 1) check(); track('booking_step', { step: n, program: S.program }); };
 
