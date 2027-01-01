@@ -43,7 +43,9 @@ export const trainings = track => {
     } catch { once(); clean(); }
   };
   // what an address asks for. Links to the booking page say "program", links to the finder say "training"; the number of people wins over the name
-  const load = q => { const p = new URLSearchParams(q), w = p.get('what'), g = p.get('group') || '', n = p.get('players'), id = [p.get('training'), p.get('program'), w === 'month' && g.split('-')[0], { 1: 'individual', 2: 'pairs', 3: 'group', 4: 'group' }[n]].find(x => ids.includes(x)) || 'individual'; calc.start(id); calc.read(q); return cfg.dataset.t = calc.training(); };
+  // An address that asks for nothing brings back what was chosen earlier in this visit
+  const kept = () => { try { return sessionStorage.getItem('cfg') || ''; } catch { return ''; } };
+  const load = q => { if (!['training', 'program', 'what', 'players', 'group'].some(k => new URLSearchParams(q).has(k))) q = kept(); const p = new URLSearchParams(q), w = p.get('what'), g = p.get('group') || '', n = p.get('players'), id = [p.get('training'), p.get('program'), w === 'month' && g.split('-')[0], { 1: 'individual', 2: 'pairs', 3: 'group', 4: 'group' }[n]].find(x => ids.includes(x)) || 'individual'; calc.start(id); calc.read(q); return cfg.dataset.t = calc.training(); };
   const show = (q, el) => { if (cur) return; if (leaving) { next = [q, el]; return; } src = el || null; y0 = scrollY; history.pushState({ k: 1, y: y0 }, ''); dispatchEvent(new Event('tv:open')); const id = load(q); address(); set(id); };
   // Back. Opened on this page: one step back in history. Opened by a link from another page of the site: back to that page. Opened from outside: the home page
   const bye = () => {

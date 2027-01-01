@@ -121,7 +121,7 @@ if (cfg) {
   const inUrl = new URLSearchParams(location.search).has('what');
   if (inUrl) read(location.search); else try { read(sessionStorage.getItem(KEY) || ''); } catch {}
   cfg.onchange = e => { run(); keep(true); track('price_pick', { [e.target.name]: e.target.value }); }; run(); keep(inUrl); byHash(); addEventListener('hashchange', byHash);
-  $$('.from .bc-t').forEach(a => a.addEventListener('click', e => { e.preventDefault(); history.replaceState(history.state, '', a.hash); byHash(); }));
+  $$('.from .bc-t').forEach(a => a.addEventListener('click', e => { e.preventDefault(); read(a.search); history.replaceState(history.state, '', a.hash); byHash(); keep(true); }));
 }
 if (!$('.bk')) $$('.bc,.cfg .pk').forEach(watch);
 $$('[data-frame]').forEach(e => { watchFrame(e); enterFrame(e); });

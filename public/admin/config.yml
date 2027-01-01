@@ -345,19 +345,19 @@ collections:
       widget: image
       hint: ამოჭრილი ფიგურა გამჭვირვალე ფონით.
     - name: group_label_ka
-      label: აბონიმენტი, პატარა წარწერა (ქართული)
+      label: აბონემენტი, პატარა წარწერა (ქართული)
       widget: string
     - name: group_label_en
-      label: აბონიმენტი, პატარა წარწერა (English)
+      label: აბონემენტი, პატარა წარწერა (English)
       widget: string
     - name: group_title_ka
-      label: აბონიმენტი, სათაური (ქართული)
+      label: აბონემენტი, სათაური (ქართული)
       widget: string
     - name: group_title_en
-      label: აბონიმენტი, სათაური (English)
+      label: აბონემენტი, სათაური (English)
       widget: string
     - name: group_photo
-      label: აბონიმენტი, ფოტო
+      label: აბონემენტი, ფოტო
       widget: image
   - name: videos
     label: ვიდეოები

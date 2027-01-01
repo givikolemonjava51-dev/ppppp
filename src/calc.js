@@ -26,7 +26,9 @@ export const calculator = (cfg, strip, changed = () => {}) => {
     if (T() && w === 'month') g?.startsWith('kids') ? set('aud', 'kids') : T() !== 'kids' && set('who', 'join');
   };
   // where a link for one training starts. The group training without more details is the monthly group
-  const start = id => { cfg.dataset.t = id; set('aud', id === 'kids' ? 'kids' : 'adult'); set('who', PLAYERS[id]); };
+  // it always starts from one lesson in the daytime, so a card never opens on something chosen earlier
+  const plain = () => { set('what', 'single'); set('when', 'day'); const m = $('[name=month]'); if (m) m.checked = true; };
+  const start = id => { plain(); cfg.dataset.t = id; set('aud', id === 'kids' ? 'kids' : 'adult'); set('who', PLAYERS[id]); };
   // the two offers for the same people and the same hours, and what the package saves against single lessons
   const pc = $('.c-pc'), sv = $('.c-sv'); let was = null;
   const offers = () => {
@@ -36,6 +38,8 @@ export const calculator = (cfg, strip, changed = () => {}) => {
     const on = !!v && val('what') === 'pack'; sv.classList.toggle('on', on); sv.inert = !on;
     if (v) { const [all, each] = $$('b', sv); roll(all, v[1]); each.parentNode.hidden = !v[3]; roll(each, v[3] || ''); each.nextElementSibling.textContent = v[4]; }
   };
+  // back to the first answers: the form reports it like any other change
+  const rs = $('.c-rs'); rs.onclick = () => { plain(); set('aud', 'adult'); set('who', '1'); cfg.dispatchEvent(new Event('change')); $('input', $('.cfg-c')).focus({ preventScroll: true }); };
   const run = () => {
     const o = O[key()], g = group();
     $$('[data-for]').forEach(f => { const on = T() ? f.dataset.for.split(' ').includes(T()) && !(g && f.dataset.one) : f.dataset.for.split(' ').includes(val('what')); f.classList.toggle('off', !on); f.inert = !on; });
@@ -43,7 +47,7 @@ export const calculator = (cfg, strip, changed = () => {}) => {
     $('.c-line').textContent = o.line; roll($('.c-n strong'), o.n); $('.c-tag').textContent = o.tag; cfg.dataset.what = g ? 'month' : val('what');
     $('.c-ch').replaceChildren(...o.chips.map(([ic, x]) => { const c = document.createElement('span'), w = document.createElement('span'); w.textContent = x; c.append($(`[data-i="${ic}"] .i`).cloneNode(true), w); return c; }));
     $$('.c-rows>div').forEach((d, i) => { const c = o.cells[i]; d.hidden = !c; if (c) { d.firstChild.textContent = c[0]; roll(d.lastChild, c[1]); } });
-    offers();
+    offers(); rs.hidden = write() === 'what=single&players=1&time=day';
     $('b', strip).textContent = o.n + ' ₾'; $('span', strip).textContent = o.tag;
     // the price page writes on WhatsApp; the training view goes on to the booking page with everything already chosen
     act.href = $('.btn', strip).href = T() ? `${cfg.dataset.book}?program=${T()}&${write()}` : o.wa;
