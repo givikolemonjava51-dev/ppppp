@@ -641,6 +641,11 @@ collections:
       - name: text_en
         label: აღწერა (English)
         widget: text
+      - name: icon
+        label: აიქონი
+        widget: select
+        required: false
+        options: [friends, p4, repeat, match, trophy, coach, racket, ball, calendar]
       - name: mark
         label: დიდი ნიშანი ქარდზე
         widget: string

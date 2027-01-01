@@ -27,7 +27,7 @@ const sb = $('.sb');
 if (sb) {
   const first = $('.h-c .cta'), near = new Set(), flat = matchMedia('(max-width:860px)'), root = document.documentElement; let past = false;
   const set = () => { const on = flat.matches && past && !near.size; sb.inert = !on; root.classList.toggle('sb-on', on); };
-  const seen = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? near.add(e.target) : near.delete(e.target)); set(); }); $$('.final,.s6-e,.post-b aside,.form,.site-footer,#play').forEach(e => seen.observe(e));
+  const seen = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? near.add(e.target) : near.delete(e.target)); set(); }); $$('.final,.s6-e,.post-b aside,.jf,.site-footer,#play').forEach(e => seen.observe(e));
   if (first) new IntersectionObserver(es => { const e = es.at(-1); past = !e.isIntersecting && e.boundingClientRect.bottom < 80; set(); }, { rootMargin: '-56px 0px 0px 0px' }).observe(first);
   else { const look = () => { const p = scrollY > 160; if (p !== past) { past = p; set(); } }; addEventListener('scroll', look, { passive: true }); look(); }
   flat.addEventListener('change', set);
@@ -284,7 +284,19 @@ if (quiz) {
 
 
 // an activity card ticks itself in the form below
-$$('[data-int]').forEach(a => a.addEventListener('click', () => { const b = $$('#join input[type=checkbox]')[+a.dataset.int]; if (b) b.checked = true; }));
+// community form: how many interests are marked; an activity card marks its own one, brings the form into view and lights the chip up for a moment
+const ch = $('.jf-i');
+if (ch) {
+  const boxes = $$('input', ch), out = $('.jf-c', ch), count = () => { const n = boxes.filter(b => b.checked).length; out.textContent = n ? out.dataset.t.replace('{n}', n) : ''; out.classList.toggle('on', !!n); };
+  ch.addEventListener('change', count); count(); addEventListener('pageshow', count);
+  $$('[data-int]').forEach(a => a.addEventListener('click', e => {
+    const b = boxes[+a.dataset.int]; if (!b) return; e.preventDefault(); b.checked = true; count();
+    const r = ch.getBoundingClientRect(), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, chip = b.parentNode; let done = 0;
+    const show = () => { if (done++) return; chip.classList.remove('hey'); void chip.offsetWidth; chip.classList.add('hey'); b.focus({ preventScroll: true }); };
+    history.replaceState(history.state, '', a.hash);
+    scrollTo({ top: scrollY + r.top - Math.max(88, (innerHeight - r.height) / 2), behavior: calm ? 'auto' : 'smooth' }); addEventListener('scrollend', show, { once: true }); setTimeout(show, calm ? 50 : 1100);
+  }));
+}
 
 // the gift card leans a little towards the pointer
 const gift = $('.gf'); if (gift && matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)').matches) {
