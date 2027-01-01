@@ -22,7 +22,7 @@ Three steps: training (the finder, see "From a training card to booking"), packa
 
 The About page grid reads `content/about.json`. Journey, flag football and the intro video appear only once those fields are filled in.
 
-Three sections of the home page (Your first session, Meet your coach, Community) open with a shot, `src/shot.js`: the court line `.ctl` draws itself, a ball flies off it and lands as the full stop of the heading. It plays once and is removed. Nothing follows the scroll.
+Three sections of the home page (Meet your coach, Your first session, Community) open with a shot, `src/shot.js`: the court line `.ctl` draws itself, a ball flies off it and lands as the full stop of the heading. It plays once and is removed. Nothing follows the scroll.
 
 ### Free hours
 

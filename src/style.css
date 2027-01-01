@@ -917,3 +917,6 @@ img.wait{opacity:0}.ph img,.cv-i img,.loc-v img{transition:transform var(--rev) 
 @media(min-width:861px){.tv .tv-c .bc-m{max-width:none}}@media(max-width:374px){:lang(ka) .tv .tv-c.bc-1 h2{font-size:1rem}}
 .tv-w{overflow-x:clip}
 @media(max-width:599px){.sg-c{--d1:calc(100% - 256px);--d2:calc(100% - 308px)}.sg-c :is(.bc-l:not(.bc-l2),.sg-f){clip-path:polygon(0 var(--d1),100% var(--d2),100% 100%,0 100%)}}@media(max-width:374px){.sg-c{--d1:calc(100% - 280px);--d2:calc(100% - 318px)}}
+/* students on the home card */
+.sg-c .who{height:calc(100% + 2px);right:11.5%}
+@media(max-width:860px){.sg-c .who{height:min(112vw,500px);right:auto;left:50%;margin:0;translate:-50% 0}}
