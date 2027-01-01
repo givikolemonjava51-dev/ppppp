@@ -697,10 +697,6 @@ collections:
         widget: string
         required: false
         hint: 1-3 სიმბოლო, მაგ. +1
-      - name: cover
-        label: ამოჭრილი ფოტო (PNG ან WebP გამჭვირვალე ფონით)
-        widget: image
-        required: false
   - name: first60
     label: პირველი 60 წუთი (მთავარი გვერდი)
     file: content/first60.json

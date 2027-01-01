@@ -2,6 +2,7 @@ import { enterFrame, watch, watchFrame } from './cards.js';
 import { depth } from './depth.js';
 import { calculator } from './calc.js';
 import { trainings } from './training.js';
+import { kept, keepChoice } from './find.js';
 import { lines, saved, saves, share } from './micro.js';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const track = (name, data) => window.gtag && gtag('event', name, data);
@@ -115,11 +116,11 @@ $$('[role=tablist]').forEach(list => {
 const cfg = $('.cfg:not(.cfg-t)');
 if (cfg) {
   // the choice lives in the address, so a refresh, a shared link and the other language open the same price. It is also kept for this visit, for coming back from another page
-  const { run, read, write, set } = calculator(cfg, $('.c-bar')), KEY = 'cfg', lang = $('.lang'), base = lang.getAttribute('href');
-  const keep = url => { const q = write(); lang.href = `${base}?${q}`; if (url) { try { sessionStorage.setItem(KEY, q); } catch {} const p = new URLSearchParams(location.search); ['what', 'players', 'time', 'group'].forEach(k => p.delete(k)); const rest = p.toString(); history.replaceState(history.state, '', `${location.pathname}?${q}${rest ? '&' + rest : ''}`); } };
+  const { run, read, write, set } = calculator(cfg, $('.c-bar')), lang = $('.lang'), base = lang.getAttribute('href');
+  const keep = url => { const q = write(); lang.href = `${base}?${q}`; if (url) { keepChoice(q); const p = new URLSearchParams(location.search); ['what', 'players', 'time', 'group'].forEach(k => p.delete(k)); const rest = p.toString(); history.replaceState(history.state, '', `${location.pathname}?${q}${rest ? '&' + rest : ''}`); } };
   const byHash = () => { if (set('what', location.hash.slice(1))) { run(); keep(); requestAnimationFrame(() => scrollTo({ top: Math.max(0, scrollY + cfg.getBoundingClientRect().top - 96), behavior: 'instant' })); } };
   const inUrl = new URLSearchParams(location.search).has('what');
-  if (inUrl) read(location.search); else try { read(sessionStorage.getItem(KEY) || ''); } catch {}
+  if (inUrl) read(location.search); else read(kept());
   cfg.onchange = e => { run(); keep(true); track('price_pick', { [e.target.name]: e.target.value }); }; run(); keep(inUrl); byHash(); addEventListener('hashchange', byHash);
   $$('.from .bc-t').forEach(a => a.addEventListener('click', e => { e.preventDefault(); read(a.search); history.replaceState(history.state, '', a.hash); byHash(); keep(true); }));
 }
@@ -254,19 +255,14 @@ if (quiz) {
 }
 
 
-// an activity card ticks itself in the form below
-// community form: how many interests are marked; an activity card marks its own one, brings the form into view and lights the chip up for a moment
+// community: an activity card and its interest in the form are one choice, whichever of the two is pressed
 const ch = $('.jf-i');
 if (ch) {
-  const boxes = $$('input', ch), out = $('.jf-c', ch), count = () => { const n = boxes.filter(b => b.checked).length; out.textContent = n ? out.dataset.t.replace('{n}', n) : ''; out.classList.toggle('on', !!n); };
+  const boxes = $$('input', ch), cards = $$('[data-int]'), next = $('.am-n'), out = $('.jf-c', ch), say = $('p', next), count = () => {
+    const n = boxes.filter(b => b.checked).length, x = n ? out.dataset.t.replace('{n}', n) : ''; out.textContent = x; if (n) say.textContent = x; out.classList.toggle('on', !!n); next.classList.toggle('on', !!n); next.inert = !n;
+    cards.forEach(c => c.setAttribute('aria-pressed', boxes[+c.dataset.int].checked)); };
   ch.addEventListener('change', count); count(); addEventListener('pageshow', count);
-  $$('[data-int]').forEach(a => a.addEventListener('click', e => {
-    const b = boxes[+a.dataset.int]; if (!b) return; e.preventDefault(); b.checked = true; count();
-    const r = ch.getBoundingClientRect(), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, chip = b.parentNode; let done = 0;
-    const show = () => { if (done++) return; chip.classList.remove('hey'); void chip.offsetWidth; chip.classList.add('hey'); b.focus({ preventScroll: true }); };
-    history.replaceState(history.state, '', a.hash);
-    scrollTo({ top: scrollY + r.top - Math.max(88, (innerHeight - r.height) / 2), behavior: calm ? 'auto' : 'smooth' }); addEventListener('scrollend', show, { once: true }); setTimeout(show, calm ? 50 : 1100);
-  }));
+  cards.forEach(c => c.addEventListener('click', () => { const b = boxes[+c.dataset.int]; b.checked = !b.checked; count(); }));
 }
 
 // the gift card leans a little towards the pointer

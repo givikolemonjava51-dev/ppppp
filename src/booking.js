@@ -2,7 +2,7 @@
 import { shape, watch, watchFrame } from './cards.js';
 import { calendar, say } from './calendar.js';
 import { roll, share } from './micro.js';
-import { wants } from './find.js';
+import { wants, keepChoice } from './find.js';
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const bk = $('.bk'); if (!bk) return;
@@ -35,7 +35,7 @@ import { wants } from './find.js';
   const save = push => {
     const q = query(), url = location.pathname + (q ? '?' + q : '');
     history[push ? 'pushState' : 'replaceState']({ bk: 1 }, '', url); lang.href = langBase + (q ? '?' + q : '');
-    try { if (q) { sessionStorage.setItem('bk', q); sessionStorage.setItem('cfg', new URLSearchParams(priceQuery()).toString()); } } catch {}
+    try { if (q) { sessionStorage.setItem('bk', q); keepChoice(new URLSearchParams(priceQuery()).toString()); } } catch {}
   };
 
   const el = (tag, text, c) => { const e = document.createElement(tag); if (text) e.textContent = text; if (c) e.className = c; return e; };

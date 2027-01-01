@@ -3,7 +3,7 @@
 // The view has an address (/?training=pairs&what=pack…), so it can be shared, and the phone's back button closes it
 import { calculator } from './calc.js';
 import { handOn } from './share.js';
-import { wants } from './find.js';
+import { wants, kept, keepChoice } from './find.js';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const ka = document.documentElement.lang === 'ka', L = (a, b) => ka ? a : b, KEYS = ['training', 'what', 'players', 'time', 'group', 'program', 'step', 'days', 'date', 'at'];
 export const trainings = track => {
@@ -44,8 +44,7 @@ export const trainings = track => {
     } catch { once(); clean(); }
   };
   // what an address asks for. Links to the booking page say "program", links to the finder say "training"; the number of people wins over the name
-  // An address that asks for nothing brings back what was chosen earlier in this visit
-  const kept = () => { try { return sessionStorage.getItem('cfg') || ''; } catch { return ''; } };
+  // An address that asks for nothing brings back the private training chosen earlier in this visit
   const load = q => { if (!['training', 'program', 'what', 'players', 'group'].some(k => new URLSearchParams(q).has(k))) q = kept(); const p = new URLSearchParams(q), w = p.get('what'), g = p.get('group') || '', n = p.get('players'), id = [p.get('training'), p.get('program'), w === 'month' && g.split('-')[0], { 1: 'individual', 2: 'pairs', 3: 'group', 4: 'group' }[n]].find(x => ids.includes(x)) || 'individual'; calc.start(id); calc.read(q); return cfg.dataset.t = calc.training(); };
   const show = (q, el) => { if (cur) return; if (leaving) { next = [q, el]; return; } src = el || null; y0 = scrollY; history.pushState({ k: 1, y: y0 }, ''); dispatchEvent(new Event('tv:open')); const id = load(q); address(); set(id); };
   // Back. Opened on this page: one step back in history. Opened by a link from another page of the site: back to that page. Opened from outside: the home page
@@ -69,7 +68,7 @@ export const trainings = track => {
   const turn = () => { const j = calc.joins(); if (j === was) return; was = j; const up = () => tv.scrollTo({ top: 0, behavior: 'instant' }); tv.style.overflowAnchor = 'none'; up(); requestAnimationFrame(() => { up(); requestAnimationFrame(() => { tv.style.overflowAnchor = ''; }); }); $(j ? '.c-gm' : '[name=who]:checked', cfg)?.focus({ preventScroll: true }); };
   cfg.onchange = e => {
     const id = calc.training(); if (id !== cur) { cur = id; fill(id); } else calc.run(); turn();
-    address(); try { sessionStorage.setItem('cfg', calc.write()); } catch {} track('price_pick', { [e.target.name]: e.target.value }); };
+    address(); keepChoice(calc.write()); track('price_pick', { [e.target.name]: e.target.value }); };
   addEventListener('popstate', () => { leaving = false; y0 = history.state?.y ?? y0; const q = location.search, id = ids.includes(new URLSearchParams(q).get('training')) ? load(q) : null; if (id && id === cur) fill(id); set(id); if (id) address(); if (next) { const n = next; next = null; show(...n); } });
   const q = location.search; if (booking ? wants(q) : ids.includes(new URLSearchParams(q).get('training'))) { set(load(q), false); address(); }
 };
