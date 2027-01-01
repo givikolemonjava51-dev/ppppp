@@ -64,3 +64,10 @@ Fourth tab of the Padel Lab. Words and points: `content/challenge.json`. Where p
 ## Booking, step 2
 - Package cards: `pk()` in `src/build.mjs`, looks under "booking, step 2" in `src/style.css`. They use the outline of `src/cards.js` mirrored upwards, so the hollow corner holds the tick. `.pk-e` is the thin edge of an unchosen card.
 - Every number comes from `content/pricing.json`; `minutes` and `per_week` of a monthly package are shown as small facts.
+
+## Icons, box, questions
+- `src/icons.mjs` is the site's own icon set (24 grid, 1.75 line, one unit = one metre on the court icon). `icon('court')` in `src/build.mjs`; unknown names fall back to Lucide, used only for arrows and plain signs.
+- `incl()` draws "what the price covers"; `incl(1)` is the large one whose lines draw themselves once.
+- Class `cut` (and `cut-l`) is the brand box in plain CSS: soft corners, one cut corner, a fine edge. Colours by `--fill` and `--edge`, size by `--cut`.
+- Motion tokens: `--press --hov --sel --acc --rev`.
+- `faq()` and `.fqs` in `src/app.js`: one answer open at a time, arrow keys move between questions, without scripts all answers are open.

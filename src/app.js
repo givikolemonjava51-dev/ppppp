@@ -35,7 +35,16 @@ if (sb) {
 
 // reveal
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); if (e.target.hasAttribute('data-split')) lines(e.target); e.target.classList.add('in'); } }), { rootMargin: '0px 0px -4% 0px' });
-$$('[data-reveal],[data-mask],[data-split]').forEach(el => io.observe(el));
+$$('[data-reveal],[data-mask],[data-split],.in4-m').forEach(el => io.observe(el));
+
+// questions: one answer open at a time, the open one can close too
+$$('.fqs').forEach(box => {
+  const all = $$('.fq button', box), set = (b, on) => { b.setAttribute('aria-expanded', on); b.closest('.fq').classList.toggle('open', on); b.closest('.fq').lastElementChild.inert = !on; };
+  all.forEach((b, i) => {
+    set(b, false); b.onclick = () => { const on = b.getAttribute('aria-expanded') !== 'true'; all.forEach(o => set(o, o === b && on)); if (on) track('faq_open', { n: i + 1 }); };
+    b.onkeydown = e => { const n = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: all.length - 1 }[e.key]; if (n !== undefined) { e.preventDefault(); all[(n + all.length) % all.length].focus(); } };
+  });
+});
 
 // the picture you click becomes the picture of the next page (cross-document view transition)
 document.addEventListener('click', e => { const a = e.target.closest('.ix,.lead-a'), p = a && $('.ph', a); if (p && !e.metaKey && !e.ctrlKey) { $$('.shot').forEach(x => x.classList.remove('shot')); p.classList.add('shot'); } });
