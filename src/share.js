@@ -1,5 +1,6 @@
 // Handing a chosen training to a friend: the phone's own share sheet, or a small box with "copy the link" and WhatsApp.
 // The message is put together from the same price entry the calculator shows; the link is the calculator's own address. Nothing about the visitor is in it, and nothing is sent by itself
+import { put } from './micro.js';
 const ka = document.documentElement.lang === 'ka', L = (a, b) => ka ? a : b;
 const MARK = { ball: '📅', p1: '👤', p2: '👥', p3: '👥', p4: '👥', kid: '👥', repeat: '🔁', time: '⏱' };
 const WORD = { pairs: L('გაუზიარე პარტნიორს', 'Share with your partner'), group: L('გაუზიარე მეგობრებს', 'Share with friends') }, ANY = L('გააზიარე პაკეტი', 'Share this package');
@@ -17,10 +18,6 @@ export const handOn = (tv, now) => {
     const r = b.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight, top = r.bottom + 10 + h < innerHeight - 12 ? r.bottom + 10 : Math.max(70, r.top - h - 10);
     pop.style.left = Math.max(12, Math.min(document.documentElement.clientWidth - w - 12, r.right - w)) + 'px'; pop.style.top = top + 'px'; copy.focus({ preventScroll: true });
   };
-  const put = async text => {
-    try { await navigator.clipboard.writeText(text); return true; } catch {}
-    const t = document.createElement('textarea'); t.value = text; t.readOnly = true; t.style.cssText = 'position:fixed;top:0;left:0;opacity:0'; tv.append(t); t.select(); let ok = false; try { ok = document.execCommand('copy'); } catch {} t.remove(); return ok;
-  };
   all.forEach(b => { b.onclick = async () => {
     if (pop.matches('.on')) return hide();
     const d = now(); d.track('package_share', { training: d.id });
@@ -28,7 +25,7 @@ export const handOn = (tv, now) => {
     if (navigator.share) try { await navigator.share({ text: message(d) }); return; } catch (e) { if (e.name === 'AbortError') return; }
     open(b);
   }; if (!navigator.share) { b.setAttribute('aria-haspopup', 'dialog'); b.setAttribute('aria-expanded', 'false'); } });
-  copy.onclick = async () => { const ok = await put(now().url); hide(); from.focus({ preventScroll: true }); say(ok ? L('ბმული დაკოპირდა ✓', 'Link copied ✓') : L('ბმული ვერ დაკოპირდა', "The link wasn't copied"), ok); };
+  copy.onclick = async () => { const ok = await put(now().url, tv); hide(); from.focus({ preventScroll: true }); say(ok ? L('ბმული დაკოპირდა ✓', 'Link copied ✓') : L('ბმული ვერ დაკოპირდა', "The link wasn't copied"), ok); };
   wa.addEventListener('click', hide);
   tv.addEventListener('scroll', () => { if (Math.abs(tv.scrollTop - at) > 24) hide(); }, { passive: true }); tv.addEventListener('close', hide); addEventListener('resize', hide);
   tv.addEventListener('pointerdown', e => { if (!pop.contains(e.target) && !e.target.closest('[data-share]')) hide(); });

@@ -79,9 +79,14 @@ export const saves = after => $$('[data-save]').forEach(host => {
   draw(); host.append(b);
 });
 
+// --- the clipboard, with the old way for browsers that refuse the new one. True only if the text is really there
+export const put = async (text, host = document.body) => {
+  try { await navigator.clipboard.writeText(text); return true; } catch {}
+  const was = document.activeElement, t = document.createElement('textarea'); t.value = text; t.readOnly = true; t.style.cssText = 'position:fixed;top:0;left:0;opacity:0'; host.append(t); t.select(); let ok = false; try { ok = document.execCommand('copy'); } catch {} t.remove(); was?.focus?.({ preventScroll: true }); return ok;
+};
 // --- hand on a link: the phone's own share sheet, or the clipboard
 export const share = async (b, url, title) => {
   const say = t => { const s = $('span', b), was = b.dataset.t ||= s.textContent; s.textContent = t; clearTimeout(b._t); b._t = setTimeout(() => { s.textContent = was; }, 2200); };
   if (navigator.share && matchMedia('(pointer:coarse)').matches) { try { await navigator.share({ url, title }); } catch {} return; }
-  try { await navigator.clipboard.writeText(url); say(ka ? 'ბმული დაკოპირდა' : 'Link copied'); } catch { say(url); }
+  say(await put(url) ? ka ? 'ბმული დაკოპირდა' : 'Link copied' : url);
 };

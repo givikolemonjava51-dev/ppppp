@@ -2,8 +2,9 @@
 // Every general booking link leads here. On these two pages it opens in place; from any other page the link goes to /booking, which opens it at once.
 // The view has an address (/?training=pairs&what=pack…), so it can be shared, and the phone's back button closes it
 import { calculator } from './calc.js';
+import { dayName } from './say.js';
 import { handOn } from './share.js';
-import { wants, kept, keepChoice, lately, forget } from './find.js';
+import { wants, kept, keepChoice, lately, forget, remember, goal } from './find.js';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const ka = document.documentElement.lang === 'ka', L = (a, b) => ka ? a : b, KEYS = ['training', 'what', 'players', 'time', 'group', 'program', 'step', 'days', 'date', 'at'];
 export const trainings = track => {
@@ -45,7 +46,7 @@ export const trainings = track => {
   };
   // what an address asks for. Links to the booking page say "program", links to the finder say "training"; the number of people wins over the name
   // An address that asks for nothing brings back the private training chosen earlier in this visit
-  const load = q => { if (!['training', 'program', 'what', 'players', 'group'].some(k => new URLSearchParams(q).has(k))) q = kept(); const p = new URLSearchParams(q), w = p.get('what'), g = p.get('group') || '', n = p.get('players'), id = [p.get('training'), p.get('program'), w === 'month' && g.split('-')[0], { 1: 'individual', 2: 'pairs', 3: 'group', 4: 'group' }[n]].find(x => ids.includes(x)) || 'individual'; calc.start(id); calc.read(q); return cfg.dataset.t = calc.training(); };
+  const load = q => { if (!['training', 'program', 'what', 'players', 'group'].some(k => new URLSearchParams(q).has(k))) q = kept(); const p = new URLSearchParams(q), w = p.get('what'), g = p.get('group') || '', n = p.get('players'), id = [p.get('training'), p.get('program'), w === 'month' && g.split('-')[0], { 1: 'individual', 2: 'pairs', 3: 'group', 4: 'group' }[n]].find(x => ids.includes(x)) || 'individual'; const d = p.get('days') || ''; cfg.dataset.days = /^[1-7](\.[1-7])*$/.test(d) ? d : ''; calc.start(id); calc.read(q); return cfg.dataset.t = calc.training(); };
   const show = (q, el) => { if (cur) return; if (leaving) { next = [q, el]; return; } src = el || null; y0 = scrollY; history.pushState({ k: 1, y: y0 }, ''); dispatchEvent(new Event('tv:open')); const id = load(q); address(); set(id); };
   // Back. Opened on this page: one step back in history. Opened by a link from another page of the site: back to that page. Opened from outside: the home page
   const bye = () => {
@@ -59,11 +60,12 @@ export const trainings = track => {
     const a = e.target.closest('a[href]'); if (!a || tv.contains(a) || a.target || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.origin !== location.origin || a.pathname !== tv.dataset.book || !wants(a.search)) return;
     e.preventDefault(); e.stopPropagation(); if ($('#nav.open')) $('.burger').click(); show(a.search || (booking ? location.search : ''), a); track('service_open', { from: card?.contains(a) ? 'card' : 'button' });
   }, true);
-  // one quiet line under the cards for somebody who chose something before. It opens the finder on that choice; the cross forgets it
+  // a compact card under the two cards for somebody who chose something before. It opens the summary of that choice, where everything can be changed; the cross forgets it. The price is today's, never a stored one
   const cont = $('.cont'), again = () => {
-    if (!cont) return; const q = lately(), p = new URLSearchParams(q), o = q && JSON.parse(cfg.dataset.cfg)[`${p.get('what')}-${p.get('players')}-${p.get('time') === 'evening' ? 'eve' : 'day'}`]; cont.hidden = !o; if (!o) return;
-    const c = new Map(o.chips); $('small', cont).textContent = [c.get('p' + p.get('players')), c.get('ball'), o.any ? '' : p.get('time') === 'evening' ? L('საღამო', 'evening') : L('დღე', 'daytime')].filter(Boolean).join(' · ');
-    $('a', cont).href = `${tv.dataset.book}?training=${['individual', 'pairs', 'group', 'group'][p.get('players') - 1]}&${q}`;
+    if (!cont) return; const q = lately(), p = new URLSearchParams(q), month = p.get('what') === 'month', k = month ? 'month-' + p.get('group') : `${p.get('what')}-${p.get('players')}-${p.get('time') === 'evening' ? 'eve' : 'day'}`, o = q && JSON.parse(cfg.dataset.cfg)[k]; cont.hidden = !o; if (!o) return;
+    const c = new Map(o.chips), who = o.chips.find(x => /^p\d|^kid/.test(x[0]))?.[1], days = (p.get('days') || '').split('.').filter(Boolean).map(d => dayName(d, ka));
+    $('small', cont).textContent = [month ? p.get('program') === 'kids' ? L('ბავშვები', 'Children') : L('თვიური ჯგუფი', 'Monthly group') : who, c.get('ball'), days.length > 2 ? L(`${days.length} დღე`, `${days.length} days`) : days.join(', '), month ? '' : p.get('time') === 'evening' ? L('საღამო', 'evening') : L('დღე', 'daytime')].filter(Boolean).join(' · ');
+    $('.cont-n', cont).textContent = o.n + ' ₾'; $('a', cont).href = `${tv.dataset.book}?${q}&step=3`;
   };
   if (cont) { again(); $('button', cont).onclick = () => { forget(); cont.hidden = true; $('.bc-t', card)?.focus({ preventScroll: true }); }; addEventListener('pageshow', again); tv.addEventListener('close', again); }
   addEventListener('find', e => show(e.detail, document.activeElement)); // "change" on the booking page: src/booking.js
@@ -75,7 +77,7 @@ export const trainings = track => {
   const turn = () => { const j = calc.joins(); if (j === was) return; was = j; const up = () => tv.scrollTo({ top: 0, behavior: 'instant' }); tv.style.overflowAnchor = 'none'; up(); requestAnimationFrame(() => { up(); requestAnimationFrame(() => { tv.style.overflowAnchor = ''; }); }); $(j ? '.c-gm' : '[name=who]:checked', cfg)?.focus({ preventScroll: true }); };
   cfg.onchange = e => {
     const id = calc.training(); if (id !== cur) { cur = id; fill(id); } else calc.run(); turn();
-    address(); keepChoice(calc.write()); track('price_pick', { [e.target.name]: e.target.value }); };
+    address(); keepChoice(calc.write()); remember(calc.write() + (cfg.dataset.days ? '&days=' + cfg.dataset.days : '')); track('price_pick', { [e.target.name]: e.target.value }); };
   addEventListener('popstate', () => { leaving = false; y0 = history.state?.y ?? y0; const q = location.search, id = ids.includes(new URLSearchParams(q).get('training')) ? load(q) : null; if (id && id === cur) fill(id); set(id); if (id) address(); if (next) { const n = next; next = null; show(...n); } });
   const q = location.search; if (booking ? wants(q) : ids.includes(new URLSearchParams(q).get('training'))) { set(load(q), false); address(); }
 };

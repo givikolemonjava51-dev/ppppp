@@ -6,7 +6,8 @@
     "node": ">=20"
   },
   "scripts": {
-    "build": "node src/build.mjs"
+    "build": "node src/build.mjs",
+    "test": "node --test"
   },
   "dependencies": {
     "@sveltia/cms": "5.26.3",
