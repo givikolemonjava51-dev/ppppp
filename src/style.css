@@ -1074,3 +1074,10 @@ main>.pick{padding-top:0}.pick .k1{padding-top:0}main>.pick+.faq{padding-top:0}
 @media(min-width:861px){.nx .cvs .cv:nth-child(n+2) .bc-b{padding-right:42%}.pn:nth-child(2),.pn:nth-child(3){grid-template-rows:minmax(0,1fr) auto}.pn:is(:nth-child(2),:nth-child(3)):not(:nth-child(1)) .pn-p{height:auto;min-height:clamp(260px,24vw,360px)}}
 @media(min-width:600px) and (max-width:860px){.cvs-h .cv:nth-child(n+2) b.cv-m:not(.cv-v){font-size:min(15rem,calc(60cqw/var(--w)))}}
 @media(min-width:600px) and (max-width:719px){.cvs-h .cv:nth-child(n+2) .who{height:50%}}
+/* a phone held sideways: the line under the headline stays off the people */
+@media(max-height:500px) and (orientation:landscape){.hero .h-p{max-width:min(21em,36vw)}}
+@media(min-width:861px) and (max-width:1180px) and (min-aspect-ratio:1301/1000){.hero .h-p{max-width:36vw}.hero .h-c{flex-direction:column;align-items:flex-start}}
+@media(min-width:861px) and (max-width:1000px){.ath-p .ball{top:-10%}}
+/* the path above an article: a full-size tap area around small links */
+.meta a{position:relative}.meta a::after{content:"";position:absolute;inset:-11px -6px}
+.q-e{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px}.q-e .more{position:relative;color:#fff}.q-t .score:focus{outline:none}

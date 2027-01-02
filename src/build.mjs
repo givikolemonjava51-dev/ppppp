@@ -389,7 +389,7 @@ ${(A.timeline || []).filter(x => t(x, 'title')).length ? `<section class="tl on-
 
  /* hub */
  const used = categories.filter(c => articles.some(a => a.category === c.id) || videos.some(v => v.category === c.id));
- const q = { t: { next: u.next, result: u.result, again: u.again }, items: quiz.items.map(x => ({ q: t(x, 'q'), o: t(x, 'options'), c: x.correct - 1, w: t(x, 'why') })) };
+ const q = { t: { next: u.next, result: u.result, again: u.again, read: articles.some(a => a.slug === 'rules-basics') && [to('padel-hub/rules-basics'), ka ? 'გაიმეორე წესები' : 'Go over the rules'], lab: [`${to('')}#learn-by-trying`, ka ? 'სცადე Padel Lab' : 'Try Padel Lab'] }, items: quiz.items.map(x => ({ q: t(x, 'q'), o: t(x, 'options'), c: x.correct - 1, w: t(x, 'why') })) };
  page('hub', 'padel-hub', `<section class="hm"><div class="wrap"><div class="hm-c on-dark"><div class="hm-g" data-frame="40,-110,40,40" aria-hidden="true"><i></i><svg class="c-bg" viewBox="0 0 320 180" preserveAspectRatio="xMaxYMid slice"><path d="M120 200 190 20H300L390 200M138 154H367M168 76H328M245 76 252 154M100 112H400"/></svg></div>
 <h1 lang="en"><span>Padel</span> <span>${dot('Hub')}</span></h1><p class="lead">${u.hubP}</p>
 <div class="hm-w" aria-hidden="true"><img src="/img/cut/ready.webp" srcset="/img/cut/ready-s.webp 400w, /img/cut/ready.webp 499w" sizes="(max-width:860px) 130px, 270px" width="499" height="896" alt="" fetchpriority="high"></div><img class="ball" src="/img/cut/ball.webp" alt="" width="240" height="240" aria-hidden="true"></div>
