@@ -53,7 +53,7 @@ import { wants, keepChoice } from './find.js';
     $('.bk-1').hidden = S.step !== 1; $('.bk-2').hidden = S.step === 1; $('.bk-q').hidden = S.step !== 1; form.hidden = S.step !== 2;
     $$('.bk-1 .bc').forEach(c => c.classList.toggle('on', c.dataset.p === S.program));
     if (!S.program) { bar.hidden = true; return; }
-    const o = X.deals[key()], pic = card().dataset.ph, title = $('.bc-t', card()).textContent;
+    const o = X.deals[key()], pic = card().dataset.ph, title = S.program === 'group' ? (monthly() ? X.monthly : X.own) : $('.bc-t', card()).textContent;
     // step 2: only what belongs to this training
     const show = { fmt: S.program === 'group', kid: S.program === 'kids', what: !monthly(), when: !monthly(), cal: cal.live && !monthly(), days: !cal.live || monthly() || S.flex };
     $$('fieldset', form).forEach(f => { f.hidden = f.disabled = !show[f.dataset.f]; });
@@ -80,7 +80,7 @@ import { wants, keepChoice } from './find.js';
     const href = `https://wa.me/${phone}?text=${encodeURIComponent(sl ? o.msg.replace(/🕐.*\n/, '').replace('{d}', (pk ? X.slot1 : X.slot).replace('{t}', say(sl.date, sl.at)) + '\n').replace(/[^\n]+$/, X.ask + (pk ? ' ' + X.rest : '')) : o.msg.replace('{d}', days.length ? X.dayLine + days.join(', ') + '\n' : ''))}`;
     $$('.bk-w').forEach(a => { a.href = href; a.hidden = S.step !== 3; });
     $$('.btn[data-go="3"]').forEach(b => { b.hidden = S.step !== 2; });
-    $('.bk-x', sum).hidden = $('.bk-o', sum).hidden = $('.bk-sh', sum).hidden = S.step !== 3;
+    $('.bk-x', sum).hidden = $('.bk-o', sum).hidden = $('.bk-k', sum).hidden = S.step !== 3;
     $('.bk-dy').hidden = S.step !== 3 || days.length > 0;
     roll($('b', bar), o.n + ' ₾'); $('small', bar).textContent = monthly() ? X.monthFee : X.sum; $('p>span', bar).textContent = monthly() ? o.total : +o.players > 1 ? X.each.replace('{x}', o.money[0][1]) : o.pack;
     bar.hidden = S.step === 1 || (S.step === 3 && seen);
@@ -108,7 +108,17 @@ import { wants, keepChoice } from './find.js';
   $$('.bc,.pk').forEach(watch); watchFrame($('.bk-p'));
 
   // the address already holds the whole choice, so sharing it is sharing the choice
-  $('.bk-sh').onclick = e => { share(e.currentTarget, location.href, document.title); track('booking_share', { choice: key() }); };
+  // or a picture of it: src/pass/main.js is fetched on the first press, and a picture once drawn is kept until the choice changes
+  const im = $('.bk-im'), sh = $('.bk-sh'); let had = '', made = null;
+  const tell = (b, t, stay) => { const s = $('span', b), was = b.dataset.t ||= s.textContent; clearTimeout(b._t); s.textContent = t || was; if (t && !stay) b._t = setTimeout(() => { s.textContent = was; }, 2600); };
+  const pass = async () => { const o = X.deals[key()], w = $('.bk-l .w', sum), id = location.search; if (had === id && made) return made; const m = await import('/pass.js'), q = s => $(s, sum).textContent;
+    const f = await m.draw({ ...X.pass, title: q('h2'), facts: [...o.facts.slice(0, w ? 3 : 4), ...(w ? [[$('dt', w).textContent, $('dd', w).textContent]] : [])], total: o.total, n: o.n, money: o.money, incl: q('.in4 p'), items: $$('.in4 li', sum).map(l => l.textContent.trim()).join(', ').toLowerCase(), host: location.host, photo: $('.bk-i img').src });
+    had = id; return made = { m, f: new File([f], `${X.pass.file}-${key()}.png`, { type: 'image/png' }) }; };
+  const words = () => [$('h2', sum).textContent, X.deals[key()].facts.slice(0, 3).map(f => f[1]).join(' · '), `${X.deals[key()].total}: ${X.deals[key()].n} ₾`, location.href].join('\n');
+  const act = async (b, go) => { if (b.getAttribute('aria-busy') === 'true') return; b.setAttribute('aria-busy', 'true'); const slow = made && had === location.search ? 0 : setTimeout(() => tell(b, X.pass.busy, 1), 150); let r; try { const x = await pass(); r = await go(x.m, x.f); } catch { r = 'bad'; } clearTimeout(slow); b.removeAttribute('aria-busy'); tell(b, { saved: X.pass.saved, shared: X.pass.shared, again: X.pass.again, bad: X.pass.bad }[r]); b.classList.toggle('ok', r === 'saved' || r === 'shared'); setTimeout(() => b.classList.remove('ok'), 2600); return r; };
+  im.onclick = () => { act(im, (m, f) => m.save(f)); track('pass_save', { choice: key() }); };
+  // a browser that cannot send pictures shares the address, as before
+  sh.onclick = async () => { track('booking_share', { choice: key() }); const phone = navigator.share && matchMedia('(pointer:coarse)').matches; if (!phone || !navigator.canShare) return share(sh, location.href, document.title); const r = await act(sh, (m, f) => m.send(f, words())); if (r === 'link' || r === 'bad') share(sh, location.href, document.title); };
   // arriving with the package already chosen (from the calculator), the time is the only thing left to say, if they want to
   $('.bk-dy').onclick = () => { go(2); if (!cal.live || monthly()) unfold(true); const to = cal.live && !monthly() ? $('.cal') : $('.bk-d'); setTimeout(() => to.scrollIntoView({ block: 'center', behavior: still.matches ? 'auto' : 'smooth' }), 450); };
   form.onchange = e => { const { name, value } = e.target; if (name === 'days') S.days = $$('[name=days]:checked', form).map(i => i.value); else S[name] = value; if (name === 'when' && S.slot && (S.slot.at >= X.evening ? 'eve' : 'day') !== value) S.slot = null; save(); if (name === 'fmt') check(); draw(name !== 'days'); track('price_pick', { [name]: value }); };
