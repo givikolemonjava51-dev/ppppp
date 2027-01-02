@@ -103,10 +103,18 @@ Never put a class on `<html>` that is also a component: `html.sb` once matched t
 - The order of the questions is fixed: who, how many, day or evening, then the packages with their prices, because the prices depend on the first answers. On `/pricing` the two questions above the packages rest while a monthly group is chosen; pressing one of them goes back to private training.
 - With the monthly group chosen the finder shows `groupView()` instead of the questions. It opens only from links that name the group.
 - The last private choice is kept for the visit in `sessionStorage` (`keepChoice`, `kept` in `src/find.js`). An address always wins. A monthly group or the academy is never brought back from memory. Nothing personal is stored.
+- For the next visit the same choice (what, how many, when) is kept for 30 days in `localStorage` under `last` (`lately`, `forget`). It only feeds the quiet "continue your choice" line under the home cards (`.cont`, `src/training.js`); nothing opens by itself. The first answers and a monthly group are not kept.
+- `versus()` compares a group of your own with the monthly group. It is shown only while somebody looks at groups, and every price there says whether it is for the whole group or one person, one lesson or a month.
+
+## The training pass
+
+`src/pass/main.js` draws the chosen training as a 1080 × 1350 picture on a canvas. It is a separate file, fetched on the first press of "save as image" or "share" on the last booking step, so it costs nothing before that. Every word and price on it is read from the summary on the page (`src/booking.js`, `pass()`), and the site's own address is at the bottom. It always says that the training awaits confirmation, and it never holds anything about the visitor.
+
+On an iPhone "save" opens the share sheet, which has "Save image"; elsewhere the picture is downloaded. Where a browser cannot send pictures, "share" sends or copies the link.
 
 ## Sections that wait for real content
 
-- Player stories: `stories()` shows nothing while `content/testimonials.json` is empty. To look at it locally: `STORIES=/path/test.json npm run build`. Never commit made-up stories.
+- Player stories: `stories()` shows nothing while `content/testimonials.json` is empty. To look at it locally: `STORIES=/path/test.json npm run build`. Each story can have a type (first lesson, one month, eight lessons, video, then and now), the number of lessons and a comparison of two photos or two films, which shows only when both files are there. Never commit made-up stories.
 - "My way" on the About page: `timeline` in `content/about.json`, hidden while empty.
 
 ## Trainings, prices, community, contact
