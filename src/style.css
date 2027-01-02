@@ -1069,3 +1069,8 @@ main>.pick{padding-top:0}.pick .k1{padding-top:0}main>.pick+.faq{padding-top:0}
 /* where the training takes place, right under what the price covers */
 .cfg-c>.plc{margin:-14px 0 0}@media(max-width:860px){.cfg-c>.plc{margin-top:-16px}}
 @media(max-width:860px){.c-pc{top:8px}}
+/* covers: no face over a headline, no text at the edge of a low card. Two trainings side by side: the spare height goes to the photo */
+@container (min-width:560px){.cv[data-save=warm-up] .who{max-width:53%;right:-1%}}
+@media(min-width:861px){.nx .cvs .cv:nth-child(n+2) .bc-b{padding-right:42%}.pn:nth-child(2),.pn:nth-child(3){grid-template-rows:minmax(0,1fr) auto}.pn:is(:nth-child(2),:nth-child(3)):not(:nth-child(1)) .pn-p{height:auto;min-height:clamp(260px,24vw,360px)}}
+@media(min-width:600px) and (max-width:860px){.cvs-h .cv:nth-child(n+2) b.cv-m:not(.cv-v){font-size:min(15rem,calc(60cqw/var(--w)))}}
+@media(min-width:600px) and (max-width:719px){.cvs-h .cv:nth-child(n+2) .who{height:50%}}
