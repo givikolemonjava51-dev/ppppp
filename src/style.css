@@ -1193,3 +1193,4 @@ main>.final,body:not(.home) main>.final{padding:clamp(56px,5.4vw,88px) 0 clamp(5
 @media(max-width:599px){.sg-c.bc{height:max(244px,15.25rem)}.gr-c.bc{height:max(180px,11.25rem)}.sg-c .who{max-height:272px}.mag .sh>div{min-width:0}.hq-t .row{flex-wrap:wrap}.ch .key{flex-wrap:wrap}.c-bar>*{min-width:0}.c-bar .btn{flex:0 1 auto}}
 @media(max-width:359px){.sg-c.bc{height:max(266px,16.7rem)}:lang(en) .sg-c.bc{height:max(236px,14.8rem)}.gr-c.bc{height:max(186px,11.7rem)}.sg-c .who{max-height:226px}.services .k-p .more{font-size:.9375rem}}
 @media(max-width:430px){.bk-tg{white-space:nowrap}.bk-tg .i{display:none}:lang(ka) .bk-l:has(>:nth-child(3):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:359px){.bk-tg{font-size:.6875rem;padding-inline:6px}}
+@media(min-width:861px) and (max-width:1279px){.pg-t{min-height:91px}}
