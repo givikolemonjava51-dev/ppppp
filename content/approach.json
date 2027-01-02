@@ -1,5 +1,22 @@
-{"items":[
-{"title_ka":"ჯერ გიყურებ, მერე გასწავლი","title_en":"I watch first, then I teach","text_ka":"პირველ გაკვეთილს მარტივი გათამაშებით ვიწყებთ. ვნახავ, რა გამოგდის უკვე და საიდან ჯობს დაწყება.","text_en":"We open the first lesson with easy rallies. I see what already works for you and where it makes sense to begin."},
-{"title_ka":"ერთ ჯერზე ერთი რამ","title_en":"One thing at a time","text_ka":"ათი შენიშვნის ნაცვლად ერთ ან ორ მთავარს ვირჩევთ და იმდენს ვიმეორებთ, რომ თამაშშიც გამოგივიდეს.","text_en":"Instead of ten corrections we pick the one or two that matter and repeat them until they hold up in a real point."},
-{"title_ka":"ტექნიკა თამაშისთვის","title_en":"Technique that serves the game","text_ka":"დარტყმას იმ სიტუაციაში ვსწავლობთ, სადაც გამოგადგება: ბადესთან, მინასთან, პარტნიორთან ერთად.","text_en":"You learn each shot in the situation where you'll need it: at the net, off the glass, next to a partner."}
-]}
+{
+ "items": [
+  {
+   "title_ka": "შენს ტემპში",
+   "title_en": "At your pace",
+   "text_ka": "პირველ გაკვეთილს მარტივი გათამაშებით ვიწყებთ. ვნახავ, რა გამოგდის უკვე და საიდან ჯობს დაწყება. ერთ ჯერზე ერთ ან ორ მთავარს ვირჩევთ.",
+   "text_en": "We open the first lesson with easy rallies. I see what already works for you and where it makes sense to begin. We pick one or two things at a time."
+  },
+  {
+   "title_ka": "გაიგე, რატომ",
+   "title_en": "Understand why",
+   "text_ka": "მხოლოდ იმას კი არ გეტყვი, როგორ დაარტყა, არამედ იმასაც, რატომ ამ დარტყმას და რატომ აქედან.",
+   "text_en": "I tell you not only how to hit the ball, but why this shot and why from here."
+  },
+  {
+   "title_ka": "თამაშით ისწავლე",
+   "title_en": "Learn by playing",
+   "text_ka": "დარტყმას იმ სიტუაციაში ვსწავლობთ, სადაც გამოგადგება: ბადესთან, მინასთან, პარტნიორთან ერთად.",
+   "text_en": "You learn each shot in the situation where you will need it: at the net, off the glass, next to a partner."
+  }
+ ]
+}

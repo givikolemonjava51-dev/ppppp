@@ -176,6 +176,10 @@ if (t3d && root.classList.contains('can3d')) {
   if (root.classList.contains('j3d')) on();
 }
 
+// "I want to work on this" on an article: the topic goes along to booking as a note that can be taken off (src/find.js, goal)
+$$('a[data-goal]').forEach(a => a.addEventListener('click', () => { try { sessionStorage.setItem('goal', a.dataset.goal); } catch {} }));
+// an article opened from the challenge offers the way back to it
+const labB = $('.lab-b'); if (labB) try { labB.hidden = sessionStorage.getItem('lab') !== '1'; } catch {}
 // the challenge tab brings its own code and words when it is opened (or about to be)
 const duel = $('#play');
 if (duel) {
@@ -267,8 +271,11 @@ if (ch) {
   const boxes = $$('input', ch), cards = $$('[data-int]'), next = $('.am-n'), out = $('.jf-c', ch), say = $('p', next), count = () => {
     const n = boxes.filter(b => b.checked).length, x = n ? out.dataset.t.replace('{n}', n) : ''; out.textContent = x; if (n) say.textContent = x; out.classList.toggle('on', !!n); next.classList.toggle('on', !!n); next.inert = !n;
     cards.forEach(c => c.setAttribute('aria-pressed', boxes[+c.dataset.int].checked)); };
-  ch.addEventListener('change', count); count(); addEventListener('pageshow', count);
-  cards.forEach(c => c.addEventListener('click', () => { const b = boxes[+c.dataset.int]; b.checked = !b.checked; count(); }));
+  // somebody who has already chosen sees one line with the choice; the full list opens on "change"
+  const short = $('.jf-s', ch), list = $('.jf-x', ch), edit = $('button', short), fold = on => { const l = boxes.filter(b => b.checked).map(b => b.value); on &&= l.length > 0; short.hidden = !on; list.hidden = on; $('b', short).textContent = l.join(', '); edit.setAttribute('aria-expanded', !on); };
+  edit.onclick = () => { fold(false); (boxes.find(b => b.checked) || boxes[0]).focus({ preventScroll: true }); };
+  ch.addEventListener('change', count); count(); fold(true); addEventListener('pageshow', () => { count(); if (!ch.contains(document.activeElement)) fold(true); });
+  cards.forEach(c => c.addEventListener('click', () => { const b = boxes[+c.dataset.int]; b.checked = !b.checked; count(); fold(true); }));
 }
 
 // the gift card leans a little towards the pointer

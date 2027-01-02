@@ -42,6 +42,8 @@ Real films: put a muted MP4 of 7-8 s in a part's `video` field (or in /admin). T
 
 Fourth tab of the Padel Lab. Words and points: `content/challenge.json`. Where players stand and how the ball flies: `src/challenge/plays.js` (same ids). `main.js` runs the game, the 3D court (`src/journey/stage.js`) or the light canvas (`flat.js`) draws it. Nothing of it loads before the tab is opened. The result stays in the visitor's browser. A link ending in `#play` opens the tab.
 
+The same court also works without points ("court simulator": any situation, every decision). Each situation in `content/challenge.json` lists the skills it tests and its main principle. The result names a strength and a skill to improve only when at least two situations tested it, as a count, never a percentage. "I want to work on this" carries the skill to booking as a goal (`goal` in `src/find.js`): a removable note and one line in the WhatsApp text, never a change of training or price. Reading an article from the challenge and coming back continues from the same place.
+
 ## Motion
 
 `src/depth.js` card layers, `src/micro.js` small interactions, page transitions: `REVEAL` in `src/build.mjs` and the click handler in `src/app.js`. Everything is off with "reduce motion".
@@ -128,3 +130,8 @@ On an iPhone "save" opens the share sheet, which has "Save image"; elsewhere the
 
 - The header turns only after a clear move (24 px down, 10 px up). When it gets lower, a margin gives the height back, so the page under it does not move. Keep the two in step.
 - Timings are the variables `--press --hov --sel --acc --rev` and `--ease` at the top of `src/style.css`. No bouncing curves.
+
+## Home page, hero photo
+
+Order: hero, two training cards and the line for parents, first lesson, Giviko, student stories (only real ones), Padel Lab, community, Padel Hub, place, last call. Words of the cards: `content/services.json`; prices come from `content/pricing.json`.
+To change the hero photo fill in `hero_photo` in `content/site.json` (or in /admin). It replaces every built-in file at once: computer, tablet, phone, AVIF and WebP, the preload. `hero_photo_tablet` and `hero_photo_phone` are for a different crop, `hero_focus` and `hero_focus_phone` say which part stays in view, `share_photo` is the picture of a shared link. Files named `photo-780.webp`, `photo-1280.webp`, `photo-1920.webp` next to `photo.webp` are used as sizes when they exist.

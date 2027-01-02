@@ -21,6 +21,8 @@ export const trainings = track => {
   const query = () => `training=${cfg.dataset.t}&${calc.write()}`, link = q => { if (q && !held) held = lang.map(a => a.getAttribute('href')); lang.forEach((a, i) => { a.href = q ? `${base}?${q}` : held?.[i] || base; }); if (!q) held = null; };
   const address = () => { const q = query(); link(q); history.replaceState(history.state, '', `${location.pathname}?${q}${rest.size ? '&' + rest : ''}`); };
   // the four original cards lie on one another and only the one that fits is seen; style.css moves from one to the next
+  // a goal brought from Padel Lab is shown above the choice and can be taken off. It changes neither the training nor the price
+  const aim = $('.gl', tv), showAim = () => { const g = goal.get(); aim.hidden = !g; $('b', aim).textContent = g; }; $('button', aim).onclick = () => { goal.set(''); showAim(); $('input,button', cfg)?.focus({ preventScroll: true }); };
   const fill = id => { cfg.dataset.t = id; heads.forEach(c => { c.hidden = c.dataset.c !== id; }); calc.run(); hand.name(id); };
   const name = (e, v) => { const x = e && $('.bc-s', e); if (x) x.style.viewTransitionName = v ? 'k-box' : ''; };
   // closing leaves the page exactly where it was. The browser puts its own remembered place after popstate, so this looks once more a frame later
@@ -29,7 +31,7 @@ export const trainings = track => {
     if (id === cur) return;
     const from = cur, t = ++on; cur = id;
     const act = () => {
-      if (id) { fill(id); was = calc.joins(); if (!tv.open) { root.style.setProperty('--sw', innerWidth - root.clientWidth + 'px'); tv.showModal(); } tv.scrollTop = 0; tv.focus({ preventScroll: true }); }
+      if (id) { showAim(); fill(id); was = calc.joins(); if (!tv.open) { root.style.setProperty('--sw', innerWidth - root.clientWidth + 'px'); tv.showModal(); } tv.scrollTop = 0; tv.focus({ preventScroll: true }); }
       else { tv.close(); link(''); (src?.isConnected ? src : card && $('.bc-t', card) || $('.bk h1'))?.focus({ preventScroll: true }); back(); }
     };
     // from the big card the panel travels into the view and back; from a plain button the view just slides in
@@ -58,6 +60,7 @@ export const trainings = track => {
   };
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href]'); if (!a || tv.contains(a) || a.target || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.origin !== location.origin || a.pathname !== tv.dataset.book || !wants(a.search)) return;
+    if (a.dataset.goal) goal.set(a.dataset.goal);
     e.preventDefault(); e.stopPropagation(); if ($('#nav.open')) $('.burger').click(); show(a.search || (booking ? location.search : ''), a); track('service_open', { from: card?.contains(a) ? 'card' : 'button' });
   }, true);
   // a compact card under the two cards for somebody who chose something before. It opens the summary of that choice, where everything can be changed; the cross forgets it. The price is today's, never a stored one

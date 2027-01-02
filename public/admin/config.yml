@@ -78,6 +78,14 @@ collections:
     label: დიდი ნიშანი ყდაზე (English)
     widget: string
     required: false
+  - name: goal_ka
+    label: 'ვარჯიშის მიზანი ღილაკისთვის „ამაზე მინდა ვივარჯიშო“ (ქართული)'
+    widget: string
+    required: false
+  - name: goal_en
+    label: 'ვარჯიშის მიზანი ღილაკისთვის „ამაზე მინდა ვივარჯიშო“ (English)'
+    widget: string
+    required: false
   - name: date
     label: თარიღი
     widget: datetime
@@ -328,6 +336,12 @@ collections:
     - name: title_en
       label: სათაური (English)
       widget: string
+    - name: text_ka
+      label: 'ტექსტი სათაურის ქვეშ (ქართული)'
+      widget: string
+    - name: text_en
+      label: 'ტექსტი სათაურის ქვეშ (English)'
+      widget: string
     - name: meta_ka
       label: პატარა ინფორმაცია (ქართული)
       widget: string
@@ -338,11 +352,11 @@ collections:
       label: ფოტო
       widget: image
       hint: ამოჭრილი ფიგურა გამჭვირვალე ფონით.
-    - name: group_label_ka
-      label: აბონემენტი, პატარა წარწერა (ქართული)
+    - name: group_text_ka
+      label: 'ჯგუფი, ტექსტი სათაურის ქვეშ (ქართული)'
       widget: string
-    - name: group_label_en
-      label: აბონემენტი, პატარა წარწერა (English)
+    - name: group_text_en
+      label: 'ჯგუფი, ტექსტი სათაურის ქვეშ (English)'
       widget: string
     - name: group_title_ka
       label: აბონემენტი, სათაური (ქართული)
@@ -353,6 +367,12 @@ collections:
     - name: group_photo
       label: აბონემენტი, ფოტო
       widget: image
+    - name: kids_ka
+      label: 'ბმული მშობლებისთვის (ქართული)'
+      widget: string
+    - name: kids_en
+      label: 'ბმული მშობლებისთვის (English)'
+      widget: string
   - name: videos
     label: ვიდეოები
     file: content/videos.json
@@ -439,6 +459,34 @@ collections:
         label: 'ვიდეოს გარეკანი: ახლა'
         widget: image
         hint: ატვირთე დიდი ფოტო, სასურველია 1500 პიქსელზე განიერი.
+        required: false
+      - name: lesson_before
+        label: 'პირველი კადრი: გაკვეთილის ნომერი'
+        widget: number
+        required: false
+      - name: lesson_after
+        label: 'მეორე კადრი: გაკვეთილის ნომერი'
+        widget: number
+        required: false
+      - name: lessons
+        label: 'სულ რამდენი გაკვეთილი'
+        widget: number
+        required: false
+      - name: skills_ka
+        label: 'რას ვავარჯიშებდით (ქართული)'
+        widget: list
+        required: false
+      - name: skills_en
+        label: 'რას ვავარჯიშებდით (English)'
+        widget: list
+        required: false
+      - name: coach_ka
+        label: 'გივიკოს შენიშვნა (ქართული)'
+        widget: text
+        required: false
+      - name: coach_en
+        label: 'გივიკოს შენიშვნა (English)'
+        widget: text
         required: false
       - name: text_ka
         label: რა შეიცვალა (ქართული)
@@ -785,18 +833,6 @@ collections:
       - name: alt_en
         label: რა ჩანს ფოტოზე (English)
         widget: string
-    - name: end_title_ka
-      label: ბოლო სათაური (ქართული)
-      widget: string
-    - name: end_title_en
-      label: ბოლო სათაური (English)
-      widget: string
-    - name: end_text_ka
-      label: ბოლო ტექსტი (ქართული)
-      widget: string
-    - name: end_text_en
-      label: ბოლო ტექსტი (English)
-      widget: string
     - name: cta_ka
       label: ღილაკი (ქართული)
       widget: string
@@ -852,6 +888,35 @@ collections:
     - name: text_en
       label: ტექსტი (English)
       widget: text
+    - name: free_ka
+      label: 'სიმულატორის ღილაკი (ქართული)'
+      widget: string
+    - name: free_en
+      label: 'სიმულატორის ღილაკი (English)'
+      widget: string
+    - name: skills
+      label: 'უნარები და რჩევები შედეგში'
+      widget: list
+      summary: '{{title_ka}}'
+      allow_add: false
+      allow_remove: false
+      fields:
+      - {name: id, label: ID, widget: hidden}
+      - name: title_ka
+        label: 'სახელი (ქართული)'
+        widget: string
+      - name: title_en
+        label: 'სახელი (English)'
+        widget: string
+      - name: advice_ka
+        label: 'გივიკოს რჩევა (ქართული)'
+        widget: text
+      - name: advice_en
+        label: 'გივიკოს რჩევა (English)'
+        widget: text
+      - name: article
+        label: 'სტატია (მისამართი)'
+        widget: string
     - name: items
       label: სიტუაციები
       widget: list
@@ -868,6 +933,13 @@ collections:
         widget: string
       - name: topic_en
         label: თემა (English)
+        widget: string
+      - {name: skills, label: 'რომელ უნარს ამოწმებს', widget: select, multiple: true, options: [position, defence, net, shots, tactics]}
+      - name: principle_ka
+        label: 'მთავარი პრინციპი (ქართული)'
+        widget: string
+      - name: principle_en
+        label: 'მთავარი პრინციპი (English)'
         widget: string
       - name: article
         label: სტატია (მისამართი)
@@ -1096,6 +1168,45 @@ collections:
     - name: hero_line_en
       label: სათაურის მეორე ხაზი (English)
       widget: string
+    - name: hero_place_ka
+      label: 'ადგილი სათაურის ზემოთ (ქართული)'
+      widget: string
+    - name: hero_place_en
+      label: 'ადგილი სათაურის ზემოთ (English)'
+      widget: string
+    - name: hero_photo
+      label: 'მთავარი ფოტო (კომპიუტერი, 2400 პიქსელი და მეტი)'
+      widget: image
+      hint: 'ერთი ფოტო ცვლის ყველა ზომას. ტელეფონისა და პლანშეტის ფოტო მხოლოდ მაშინაა საჭირო, თუ კადრი სხვა უნდა იყოს.'
+      required: false
+    - name: hero_photo_tablet
+      label: 'მთავარი ფოტო (პლანშეტი)'
+      widget: image
+      required: false
+    - name: hero_photo_phone
+      label: 'მთავარი ფოტო (ტელეფონი, ვერტიკალური)'
+      widget: image
+      required: false
+    - name: hero_focus
+      label: 'რა ჩანდეს კომპიუტერზე (მაგ. 60% 40%)'
+      widget: string
+      required: false
+    - name: hero_focus_phone
+      label: 'რა ჩანდეს ტელეფონზე (მაგ. 50% 25%)'
+      widget: string
+      required: false
+    - name: hero_alt_ka
+      label: 'რა ჩანს ფოტოზე (ქართული)'
+      widget: string
+      required: false
+    - name: hero_alt_en
+      label: 'რა ჩანს ფოტოზე (English)'
+      widget: string
+      required: false
+    - name: share_photo
+      label: 'ფოტო ბმულის გაზიარებისას (1200x630)'
+      widget: image
+      required: false
     - name: hero_text_ka
       label: მთავარი ტექსტი (ქართული)
       widget: text
@@ -1113,6 +1224,12 @@ collections:
       widget: text
     - name: intro_en
       label: გივიკოს წარდგენა (English)
+      widget: text
+    - name: intro_short_ka
+      label: 'მოკლე შესავალი მთავარ გვერდზე (ქართული)'
+      widget: text
+    - name: intro_short_en
+      label: 'მოკლე შესავალი მთავარ გვერდზე (English)'
       widget: text
     - name: about_ka
       label: გივიკოს შესახებ (ქართული)
