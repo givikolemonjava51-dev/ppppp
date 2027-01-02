@@ -598,6 +598,36 @@ collections:
           value: group
         - label: ბავშვების აკადემია
           value: kids
+      - name: kind
+        label: ისტორიის ტიპი
+        widget: select
+        required: false
+        options:
+        - label: პირველი გაკვეთილი
+          value: first
+        - label: ერთი თვის შემდეგ
+          value: month
+        - label: რა ვისწავლე 8 გაკვეთილში
+          value: eight
+        - label: ვიდეო ისტორია
+          value: video
+        - label: აქამდე და ახლა
+          value: change
+      - name: lessons
+        label: რამდენი გაკვეთილი ჩაატარა
+        widget: number
+        value_type: int
+        min: 1
+        required: false
+      - name: before
+        label: 'შედარება: აქამდე (ფოტო ან MP4)'
+        widget: file
+        hint: შედარება მხოლოდ მაშინ ჩანს, როცა ორივე ფაილი ატვირთულია.
+        required: false
+      - name: after
+        label: 'შედარება: ახლა (ფოტო ან MP4)'
+        widget: file
+        required: false
       - name: about_ka
         label: რამდენი ხანია ვარჯიშობს (მაგ. 6 თვე) (ქართული)
         widget: string

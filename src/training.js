@@ -3,7 +3,7 @@
 // The view has an address (/?training=pairs&what=pack…), so it can be shared, and the phone's back button closes it
 import { calculator } from './calc.js';
 import { handOn } from './share.js';
-import { wants, kept, keepChoice } from './find.js';
+import { wants, kept, keepChoice, lately, forget } from './find.js';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const ka = document.documentElement.lang === 'ka', L = (a, b) => ka ? a : b, KEYS = ['training', 'what', 'players', 'time', 'group', 'program', 'step', 'days', 'date', 'at'];
 export const trainings = track => {
@@ -59,6 +59,13 @@ export const trainings = track => {
     const a = e.target.closest('a[href]'); if (!a || tv.contains(a) || a.target || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.origin !== location.origin || a.pathname !== tv.dataset.book || !wants(a.search)) return;
     e.preventDefault(); e.stopPropagation(); if ($('#nav.open')) $('.burger').click(); show(a.search || (booking ? location.search : ''), a); track('service_open', { from: card?.contains(a) ? 'card' : 'button' });
   }, true);
+  // one quiet line under the cards for somebody who chose something before. It opens the finder on that choice; the cross forgets it
+  const cont = $('.cont'), again = () => {
+    if (!cont) return; const q = lately(), p = new URLSearchParams(q), o = q && JSON.parse(cfg.dataset.cfg)[`${p.get('what')}-${p.get('players')}-${p.get('time') === 'evening' ? 'eve' : 'day'}`]; cont.hidden = !o; if (!o) return;
+    const c = new Map(o.chips); $('small', cont).textContent = [c.get('p' + p.get('players')), c.get('ball'), o.any ? '' : p.get('time') === 'evening' ? L('საღამო', 'evening') : L('დღე', 'daytime')].filter(Boolean).join(' · ');
+    $('a', cont).href = `${tv.dataset.book}?training=${['individual', 'pairs', 'group', 'group'][p.get('players') - 1]}&${q}`;
+  };
+  if (cont) { again(); $('button', cont).onclick = () => { forget(); cont.hidden = true; $('.bc-t', card)?.focus({ preventScroll: true }); }; addEventListener('pageshow', again); tv.addEventListener('close', again); }
   addEventListener('find', e => show(e.detail, document.activeElement)); // "change" on the booking page: src/booking.js
   tv.addEventListener('cancel', e => { if (e.target !== tv) return; e.preventDefault(); bye(); });
   tv.addEventListener('close', () => { if (cur) { cur = null; link(''); bye(); } });

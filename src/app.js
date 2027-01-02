@@ -291,3 +291,6 @@ $$('[data-copy]').forEach(b => { const s = $('span', b), was = s.textContent; le
   try { await navigator.clipboard.writeText(b.dataset.copy); } catch { const f = document.createElement('textarea'); f.value = b.dataset.copy; f.style.cssText = 'position:fixed;opacity:0'; document.body.append(f); f.select(); document.execCommand('copy'); f.remove(); b.focus(); }
   b.classList.add('ok'); s.textContent = b.dataset.done; clearTimeout(t); t = setTimeout(() => { b.classList.remove('ok'); s.textContent = was; }, 2200);
 }; });
+
+// the other language opens the same part of the page
+$$('.lang').forEach(a => a.addEventListener('click', () => { if (location.hash && !a.hash) a.hash = location.hash; }));

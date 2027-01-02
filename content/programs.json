@@ -6,8 +6,8 @@
    "price": "single",
    "title_ka": "ინდივიდუალური ვარჯიში",
    "title_en": "Individual lessons",
-   "short_ka": "ერთი მოთამაშე, ერთი მწვრთნელი, შენზე მორგებული გეგმა.",
-   "short_en": "One player, one coach, a plan built around you.",
+   "short_ka": "კორტზე მხოლოდ შენ და მე ვართ. გეგმას შენზე ვაწყობ.",
+   "short_en": "Just you and me on court. I build the plan around you.",
    "duration_ka": "1 საათი",
    "duration_en": "1 hour",
    "photo_wide": "/img/ph/lesson.webp"
@@ -18,8 +18,8 @@
    "price": "pairs",
    "title_ka": "ვარჯიში წყვილისთვის",
    "title_en": "Lessons for two",
-   "short_ka": "ორი მოთამაშე, ერთი მწვრთნელი.",
-   "short_en": "Two players, one coach.",
+   "short_ka": "თქვენ ორნი და მე. ერთად სწავლობთ და ერთმანეთს ეთამაშებით.",
+   "short_en": "The two of you and me. You learn together and play each other.",
    "duration_ka": "1 საათი",
    "duration_en": "1 hour",
    "photo_wide": "/img/ph/pair.webp"
@@ -30,8 +30,8 @@
    "price": "group",
    "title_ka": "ჯგუფური ვარჯიში",
    "title_en": "Group lessons",
-   "short_ka": "4-კაციანი ჯგუფი, კვირაში 2 ვარჯიში.",
-   "short_en": "Groups of 4, two sessions a week.",
+   "short_ka": "4-კაციანი ჯგუფი, კვირაში 2 ვარჯიში. თუ მარტო ხარ, ჯგუფს მე შეგირჩევ.",
+   "short_en": "Groups of 4, two sessions a week. If you're on your own, I find the group for you.",
    "duration_ka": "კვირაში 2 დღე, თვეში 8 გაკვეთილი, თითო 1 საათი",
    "duration_en": "2 days a week, 8 lessons a month, 1 hour each",
    "photo_wide": "/img/ph/drill.webp"
