@@ -2,12 +2,16 @@
  "label": "Find your session",
  "title_ka": "ააწყვე შენი ვარჯიში",
  "title_en": "Build your training",
- "meta_ka": "1–4 მოთამაშე · ყველა დონე",
- "meta_en": "1–4 players · all levels",
+ "meta_ka": "1–4 მოთამაშე · 60 წუთი",
+ "meta_en": "1–4 players · 60 minutes",
  "photo": "/img/cut/duo.webp",
- "group_label_ka": "ჯგუფური აბონემენტი",
- "group_label_en": "Monthly group",
  "group_title_ka": "ჯგუფს ეძებ?",
  "group_title_en": "Looking for a group?",
- "group_photo": "/img/ph/drill.webp"
+ "group_photo": "/img/ph/drill.webp",
+ "text_ka": "მარტო ან მეგობრებთან ერთად",
+ "text_en": "On your own or with friends",
+ "group_text_ka": "შეუერთდი სხვა მოთამაშეებს",
+ "group_text_en": "Join other players",
+ "kids_ka": "ბავშვისთვის ეძებ? 5 წლიდან",
+ "kids_en": "Looking for a child? From age 5"
 }

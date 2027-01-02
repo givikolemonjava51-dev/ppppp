@@ -1,52 +1,76 @@
 {
  "label": "Your first session",
- "title_ka": "შენი პირველი 60 წუთი.",
- "title_en": "Your first 60 minutes.",
- "text_ka": "პირველად თამაშობ? ნახე, როგორ ჩაივლის შენი პირველი ვარჯიში ჩემთან ერთად.",
- "text_en": "Never played before? See how your first session with me will go.",
+ "title_ka": "პირველად მოდიხარ?",
+ "title_en": "Coming for the first time?",
+ "text_ka": "აი, როგორ ჩაივლის ჩვენი პირველი 60 წუთი.",
+ "text_en": "Here is how our first 60 minutes will go.",
  "phases": [
   {
-   "from": 0, "to": 10,
-   "title_ka": "გაცნობა და გახურება", "title_en": "Meet and warm up",
-   "text_ka": "გავიცნობთ ერთმანეთს, გავიგებ შენს გამოცდილებას, მიზნებს და გავაკეთებთ მსუბუქ გახურებას.",
-   "text_en": "We get to know each other, I learn about your experience and goals, and we do a light warm-up.",
-   "photo": "/img/ph/stretch.webp", "focus": "60% 40%", "video": "",
-   "alt_ka": "მწვრთნელი და ორი მოსწავლე კორტზე ხურდებიან", "alt_en": "The coach and two students warming up on court"
+   "from": 0,
+   "to": 5,
+   "title_ka": "გავიცნოთ ერთმანეთი",
+   "title_en": "Let's meet",
+   "text_ka": "მომიყევი, გითამაშია თუ არა და რა გინდა ისწავლო. გამოცდილება არ არის საჭირო.",
+   "text_en": "Tell me if you have played before and what you want to learn. You need no experience.",
+   "photo": "/img/ph/wait.webp",
+   "focus": "50% 40%",
+   "video": "",
+   "alt_ka": "მოსწავლე ჩოგნით ხელში, ვარჯიშის წინ",
+   "alt_en": "A student with a racket before the session"
   },
   {
-   "from": 10, "to": 25,
-   "title_ka": "პირველი დარტყმები", "title_en": "First shots",
-   "text_ka": "ვისწავლით ჩოგნის სწორად დაჭერას, ბურთის კონტროლს და ძირითად დარტყმებს.",
-   "text_en": "You learn how to hold the racket, control the ball and play the basic shots.",
-   "photo": "/img/ph/lesson.webp", "focus": "35% 40%", "video": "",
-   "alt_ka": "მწვრთნელი ბურთებს აწვდის მოსწავლეს ბადის მეორე მხარეს", "alt_en": "The coach feeding balls to a student across the net"
+   "from": 5,
+   "to": 15,
+   "title_ka": "გახურება და კორტი",
+   "title_en": "Warm-up and the court",
+   "text_ka": "მსუბუქად გავხურდებით და კორტს გაგაცნობ: ხაზებს, ბადეს და მინას, რომელიც აქ შენი მოკავშირეა.",
+   "text_en": "We warm up lightly and I show you the court: the lines, the net and the glass, which is on your side here.",
+   "photo": "/img/ph/stretch.webp",
+   "focus": "60% 40%",
+   "video": "",
+   "alt_ka": "მწვრთნელი და ორი მოსწავლე კორტზე ხურდებიან",
+   "alt_en": "The coach and two students warming up on court"
   },
   {
-   "from": 25, "to": 40,
-   "title_ka": "გაიცანი მინა", "title_en": "Meet the glass",
-   "text_ka": "გაიგებ, როგორ გამოიყენო მინა შენს სასარგებლოდ და როგორ დაუბრუნდე სწორ პოზიციას.",
-   "text_en": "You find out how to use the glass to your advantage and how to get back into position.",
-   "photo": "/img/ph/side.webp", "focus": "50% 52%", "video": "",
-   "alt_ka": "ვარჯიში მინის კედელთან, კორტის კუთხიდან დანახული", "alt_en": "Training by the glass wall, seen from the corner of the court"
+   "from": 15,
+   "to": 30,
+   "title_ka": "პირველი დარტყმები",
+   "title_en": "First shots",
+   "text_ka": "გაჩვენებ, როგორ დაიჭირო ჩოგანი, და ძირითად დარტყმებს ნელ ტემპში გავივლით.",
+   "text_en": "I show you how to hold the racket and we go through the basic shots at a slow pace.",
+   "photo": "/img/ph/lesson.webp",
+   "focus": "35% 40%",
+   "video": "",
+   "alt_ka": "მწვრთნელი ბურთებს აწვდის მოსწავლეს ბადის მეორე მხარეს",
+   "alt_en": "The coach feeding balls to a student across the net"
   },
   {
-   "from": 40, "to": 55,
-   "title_ka": "დროა, ვითამაშოთ!", "title_en": "Time to play!",
-   "text_ka": "ნასწავლ მოძრაობებს რეალურ სათამაშო სიტუაციებში გამოცდი და პირველ ქულებსაც გაითამაშებ.",
-   "text_en": "You try what you have learned in real game situations and play your first points.",
-   "photo": "/img/ph/hit.webp", "focus": "62% 30%", "video": "",
-   "alt_ka": "მოთამაშე ბურთს თავს ზემოთ ურტყამს", "alt_en": "A player hitting the ball overhead"
+   "from": 30,
+   "to": 50,
+   "title_ka": "დროა, ვითამაშოთ",
+   "title_en": "Time to play",
+   "text_ka": "ნასწავლს თამაშში ვცდით და პირველ ქულებსაც გაითამაშებ. შეცდომები ნორმალურია.",
+   "text_en": "We try it all in a game and you play your first points. Mistakes are fine.",
+   "photo": "/img/ph/hit.webp",
+   "focus": "62% 30%",
+   "video": "",
+   "alt_ka": "მოთამაშე ბურთს თავს ზემოთ ურტყამს",
+   "alt_en": "A player hitting the ball overhead"
   },
   {
-   "from": 55, "to": 60,
-   "title_ka": "შენი შემდეგი ნაბიჯი", "title_en": "Your next step",
-   "text_ka": "შევაჯამებთ ვარჯიშს, მიიღებ ინდივიდუალურ რჩევებს და ერთად დავგეგმავთ შემდეგ ნაბიჯებს.",
-   "text_en": "We sum up the session, you get personal advice and we plan the next steps together.",
-   "photo": "/img/ph/group.webp", "focus": "70% 30%", "video": "",
-   "alt_ka": "მწვრთნელი ჩოგნით ხელში მოსწავლეებს დარტყმას უხსნის", "alt_en": "The coach explaining a shot to students with a racket in hand"
+   "from": 50,
+   "to": 60,
+   "title_ka": "შენი შემდეგი ნაბიჯი",
+   "title_en": "Your next step",
+   "text_ka": "გეტყვი, რა გამოგივიდა კარგად და რაზე ვიმუშაოთ შემდეგზე.",
+   "text_en": "I tell you what went well and what to work on next time.",
+   "photo": "/img/ph/trio.webp",
+   "focus": "60% 30%",
+   "video": "",
+   "alt_ka": "მწვრთნელი მოსწავლეებს დარტყმას უხსნის",
+   "alt_en": "The coach explaining a shot to two students"
   }
  ],
- "end_title_ka": "ახლა შენი ჯერია.", "end_title_en": "Now it is your turn.",
- "end_text_ka": "პირველი ნაბიჯი ყველაზე მარტივია. შევხვდეთ კორტზე!", "end_text_en": "The first step is the easiest one. See you on court!",
- "cta_ka": "დაჯავშნე პირველი გაკვეთილი", "cta_en": "Book your first lesson"
+ "cta_ka": "მზად ვარ პირველი გაკვეთილისთვის",
+ "cta_en": "I'm ready for my first lesson"
 }

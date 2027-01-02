@@ -281,7 +281,7 @@ const gift = $('.gf'); if (gift && matchMedia('(hover:hover) and (pointer:fine) 
 // the hero photo in depth: once the page has loaded, the people are laid over the photo as a layer of their own, exactly in place, so nothing changes until the page scrolls.
 // Left out where the browser has no scroll-driven animation, with reduced motion, or on a saving connection: the plain photo is complete by itself
 const photo = $('.h-bg picture');
-if (photo && !calm && CSS.supports('animation-timeline:scroll()') && !navigator.connection?.saveData) addEventListener('load', () => (window.requestIdleCallback || setTimeout)(async () => {
+if (photo && !photo.parentElement.hasAttribute('data-plain') && !calm && CSS.supports('animation-timeline:scroll()') && !navigator.connection?.saveData) addEventListener('load', () => (window.requestIdleCallback || setTimeout)(async () => {
   const at = matchMedia('(max-width:600px)').matches ? 'm' : matchMedia('(max-width:1100px) and (max-aspect-ratio:13/10)').matches ? 't' : 'd', get = src => { const i = new Image(); i.src = src; return i.decode().then(() => i); };
   try {
     const near = photo.cloneNode(true), rim = document.createElement('picture'), im = $('img', near); near.className = 'h-near'; rim.className = 'h-rim';
