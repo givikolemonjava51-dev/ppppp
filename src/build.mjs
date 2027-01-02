@@ -3,6 +3,8 @@ import fs from 'node:fs'; import { build as esbuild } from 'esbuild';
 import { ICONS } from './icons.mjs';
 import { prices, money, unitOf } from './prices.mjs';
 import path from 'node:path'; import { fileURLToPath } from 'node:url'; import { marked } from 'marked';
+// a number keeps its unit or currency on the same line; only visible text, never attributes or scripts
+const glue = h => h.replace(/(<(script|style|textarea)\b[\s\S]*?<\/\2>)|>([^<]+)(?=<)/g, (m, skip, _, t) => skip ? m : '>' + t.replace(/(\d) (₾|წუთ|საათ|წლ|ვარჯიშ|გაკვეთილ|ადამიან|მოთამაშ|ბავშვ|min|hour|lesson|player|people|student|year)/g, '$1\u00a0$2'));
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), OUT = path.join(ROOT, 'dist'), ORIGIN = 'https://padelcoach.ge';
 const J = f => JSON.parse(fs.readFileSync(path.join(ROOT, 'content', f + '.json'), 'utf8'));
 const site = process.env.SITE ? JSON.parse(fs.readFileSync(process.env.SITE, 'utf8')) : J('site'), pricing = J('pricing'), quiz = J('quiz');
@@ -295,7 +297,7 @@ ${o.home ? HERO.map(([k]) => `<link rel="preload" as="image"${NEW ? '' : ' type=
 <script src="/app.js" defer onerror="document.documentElement.classList.remove('js')"></script>${o.script === 'booking' ? `<script src="/booking.js" onerror="document.documentElement.classList.remove('js')"></script><i id="ready" hidden></i>` : o.script ? o.script.split(' ').map(x => `<script src="/${x}.js" defer></script>`).join('') : ''}
 </body></html>`;
   const f = path.join(OUT, (href(s) === '/' ? '/index' : href(s) === '/en' ? '/en/index' : href(s)) + '.html');
-  fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, html.replace(/src="(\/img\/(?:cover|obj)\/[\w-]+)\.webp"([^>]*? width="(\d+)")/g, (m, b, rest, w) => fs.existsSync(path.join(ROOT, 'public', b + '-s.webp')) ? `src="${b}.webp" srcset="${b}-s.webp ${w >> 1}w, ${b}.webp ${w}w" sizes="(max-width:860px) 46vw, 32vw"${rest}` : m)); // figures and objects: half size for phones
+  fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, glue(html).replace(/src="(\/img\/(?:cover|obj)\/[\w-]+)\.webp"([^>]*? width="(\d+)")/g, (m, b, rest, w) => fs.existsSync(path.join(ROOT, 'public', b + '-s.webp')) ? `src="${b}.webp" srcset="${b}-s.webp ${w >> 1}w, ${b}.webp ${w}w" sizes="(max-width:860px) 46vw, 32vw"${rest}` : m)); // figures and objects: half size for phones
   if (!o.noindex && lang === 'ka') sitemap.push({ s, date: o.date });
  }
 
