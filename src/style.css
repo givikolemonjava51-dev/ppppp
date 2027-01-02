@@ -1189,3 +1189,6 @@ main>.final,body:not(.home) main>.final{padding:clamp(56px,5.4vw,88px) 0 clamp(5
 /* room for the last line before the fonts arrive, so nothing under it jumps */
 @media(min-width:861px){.hm .lead{min-height:4.6em;min-height:3lh}.contact{min-height:408px}}
 @media(min-width:1060px) and (max-width:1149px){.hc>div{padding-right:50px}}
+/* larger text chosen by the reader: fixed card heights grow with it, the price bar lets its words wrap */
+@media(max-width:599px){.sg-c.bc{height:max(244px,15.25rem)}.gr-c.bc{height:max(180px,11.25rem)}.sg-c .who{max-height:272px}.mag .sh>div{min-width:0}.hq-t .row{flex-wrap:wrap}.ch .key{flex-wrap:wrap}.bk-tg{white-space:normal}.c-bar>*{min-width:0}.c-bar .btn{flex:0 1 auto}}
+@media(max-width:359px){.sg-c.bc{height:max(266px,16.7rem)}:lang(en) .sg-c.bc{height:max(236px,14.8rem)}.gr-c.bc{height:max(186px,11.7rem)}.sg-c .who{max-height:226px}.services .k-p .more{font-size:.9375rem}}

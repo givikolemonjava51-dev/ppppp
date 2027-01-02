@@ -305,3 +305,5 @@ $$('[data-copy]').forEach(b => { const s = $('span', b), was = s.textContent; le
 
 // the other language opens the same part of the page
 $$('.lang').forEach(a => a.addEventListener('click', () => { if (location.hash && !a.hash) a.hash = location.hash; }));
+// a page change cut short by the browser (turned phone, resized window) is not an error
+for (const n of ['pagereveal', 'pageswap']) addEventListener(n, e => e.viewTransition?.ready.catch(() => {}));
