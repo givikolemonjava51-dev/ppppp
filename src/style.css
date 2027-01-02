@@ -1180,7 +1180,7 @@ main>.final,body:not(.home) main>.final{padding:clamp(56px,5.4vw,88px) 0 clamp(5
 /* a photo from the editor has no navy edge of its own: the words get one */
 .h-bg[data-plain]::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--deep) 12%,rgba(13,23,56,.86) 34%,rgba(13,23,56,0) 62%)}@media(max-width:1100px) and (max-aspect-ratio:13/10),(max-width:600px){.h-bg[data-plain]::after{background:linear-gradient(0deg,var(--deep),rgba(13,23,56,0) 30%)}}
 /* ---------- 2027-01-02, phase 4: fine detail ---------- */
-.mag .lbl{white-space:nowrap}.me-h .b1{left:38.5%}
+.mag .lbl{white-space:nowrap}@media(min-width:861px){.me-h .b1{left:38.5%}}
 @media(min-width:861px){.cvs-h .cv:nth-child(1) b.cv-m{transform:translateY(7%)}}
 @media(max-width:600px){.court canvas,.still,.court::before,.spots{top:112px}.court canvas{height:calc(100% - 112px)}.grab{top:150px}.court-h{padding-top:34px}.ch{padding-top:428px}main>.mag{padding-top:10px}main>.crew{padding-bottom:30px}main>.final,body:not(.home) main>.final{margin-top:6px}main>.services{padding-bottom:40px}}
 @media(max-width:600px){.duel .flat,.pl-t{top:130px;height:calc(100% - 130px)}.ch.duel{padding-top:534px}}
@@ -1190,5 +1190,6 @@ main>.final,body:not(.home) main>.final{padding:clamp(56px,5.4vw,88px) 0 clamp(5
 @media(min-width:861px){.hm .lead{min-height:4.6em;min-height:3lh}.contact{min-height:408px}}
 @media(min-width:1060px) and (max-width:1149px){.hc>div{padding-right:50px}}
 /* larger text chosen by the reader: fixed card heights grow with it, the price bar lets its words wrap */
-@media(max-width:599px){.sg-c.bc{height:max(244px,15.25rem)}.gr-c.bc{height:max(180px,11.25rem)}.sg-c .who{max-height:272px}.mag .sh>div{min-width:0}.hq-t .row{flex-wrap:wrap}.ch .key{flex-wrap:wrap}.bk-tg{white-space:normal}.c-bar>*{min-width:0}.c-bar .btn{flex:0 1 auto}}
+@media(max-width:599px){.sg-c.bc{height:max(244px,15.25rem)}.gr-c.bc{height:max(180px,11.25rem)}.sg-c .who{max-height:272px}.mag .sh>div{min-width:0}.hq-t .row{flex-wrap:wrap}.ch .key{flex-wrap:wrap}.c-bar>*{min-width:0}.c-bar .btn{flex:0 1 auto}}
 @media(max-width:359px){.sg-c.bc{height:max(266px,16.7rem)}:lang(en) .sg-c.bc{height:max(236px,14.8rem)}.gr-c.bc{height:max(186px,11.7rem)}.sg-c .who{max-height:226px}.services .k-p .more{font-size:.9375rem}}
+@media(max-width:430px){.bk-tg{white-space:nowrap}.bk-tg .i{display:none}:lang(ka) .bk-l:has(>:nth-child(3):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:359px){.bk-tg{font-size:.6875rem;padding-inline:6px}}
